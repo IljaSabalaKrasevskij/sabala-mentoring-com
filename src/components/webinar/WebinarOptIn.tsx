@@ -6,8 +6,9 @@ import { WEBINAR, WEBINAR_KNOPF, WEBINAR_TERMIN } from "./config";
 
 /* ─────────────────────────────────────────────────────────────────────────
    WebinarOptIn — der Anmelde-Block (#anmelden). Mit Termin postet er nach
-   /api/webinar. Nach der Bestätigungsmail startet der ActiveCampaign-Tag die
-   Webinar-Automation (Zugangslink, Erinnerung, Aufzeichnung). Ohne Termin sammelt
+   /api/webinar. Nach dem Klick in der Bestätigungsmail startet das Merkmal
+   „Webinar Second Brain“ die Webinar-Strecke (src/lib/strecken.ts, Inhalt und
+   Schalter in Sabala Mail: Zugangslink, Erinnerung, Aufzeichnung). Ohne Termin sammelt
    er die Warteliste, damit niemand die Mail-Strecke zum alten Datum bekommt.
    ───────────────────────────────────────────────────────────────────────── */
 
