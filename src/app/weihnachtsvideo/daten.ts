@@ -8,8 +8,13 @@ export const SEITE = "/weihnachtsvideo";
 export const KASSE = "https://sabala-mentoring.thrivecart.com/workshop-weihnachtsvideo/";
 export const PREIS = 97;
 /* ponytail: null, wenn es keinen Frühbucherpreis gibt. Dann zeigt die Seite nur PREIS. */
-export const FRUEH: { preis: number; bis: string } | null = { preis: 77, bis: "[Datum]" };
+export const FRUEH: { preis: number; bis: string } | null = { preis: 77, bis: "Fr 11.12." };
 export const PREIS_JETZT = FRUEH?.preis ?? PREIS;
+
+/* Termine bestätigt von Ilja am 1.12.2026 („Okay, die Daten“), alle drei um 16 Uhr deutscher Zeit. */
+export const KOPF_TERMIN = "Do 17. Dezember, 16 Uhr";
+export const WORKSHOP_START = "2026-12-17T16:00:00+01:00";
+export const WORKSHOP_ENDE = "2026-12-17T18:30:00+01:00";
 
 /* Festes Leerzeichen: Zahl und € brechen nie getrennt um. */
 export const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
@@ -18,19 +23,19 @@ export const TERMINE = [
   {
     name: "Technik-Check",
     dauer: "30 Minuten",
-    wann: "[Tag, Datum, Uhrzeit]",
+    wann: "Mo 14.12., 16:00 bis 16:30 Uhr",
     text: "Claude Code läuft, deine Konten sind angelegt, der Bausatz startet auf deinem Laptop.",
   },
   {
     name: "Workshop",
     dauer: "2,5 Stunden",
-    wann: "[Tag, Datum, Uhrzeit]",
+    wann: "Do 17.12., 16:00 bis 18:30 Uhr",
     text: "Wir bauen deinen Gruß gemeinsam, Schritt für Schritt. Am Ende ist er fertig.",
   },
   {
     name: "Feinschliff",
     dauer: "60 Minuten",
-    wann: "[Tag, Datum, Uhrzeit]",
+    wann: "Fr 18.12., 16:00 bis 17:00 Uhr",
     text: "Du zeigst dein Video, wir machen es richtig gut. Danach geht es raus, vor Weihnachten.",
   },
 ] as const;

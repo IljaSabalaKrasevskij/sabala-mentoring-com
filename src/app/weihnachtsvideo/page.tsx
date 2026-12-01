@@ -29,6 +29,7 @@ import {
   FRAGEN,
   FRUEH,
   KASSE,
+  KOPF_TERMIN,
   MITGABEN,
   NAECHSTE,
   PASST,
@@ -41,6 +42,8 @@ import {
   VORHER_NACHHER,
   WEGE,
   WERKZEUGE,
+  WORKSHOP_ENDE,
+  WORKSHOP_START,
   euro,
 } from "./daten";
 import "./weihnachtsvideo.css";
@@ -49,7 +52,7 @@ import "./weihnachtsvideo.css";
    output, der gleich für die eigenen Kunden genutzt werden kann und gleichzeitig ist es auch das ganze setup für ein
    erklärvideo“. Zwei Wege (Iljas Wunsch): mit eigener Aufnahme oder ganz ohne Kamera. Workshop 2,5 Stunden.
    Hell und dunkel wechseln sich ab. Alle Werte und Texte stehen in daten.ts.
-   ponytail: kein JSON-LD und kein llms.txt-Eintrag, solange die Termine fehlen; beides mit den Terminen nachziehen.
+   Event-Daten (JSON-LD) für Google aus den Terminen in daten.ts. ponytail: kein llms.txt-Eintrag, das Angebot ist nach dem 18.12. vorbei.
    Nach dem Workshop: Seite auf die Aufzeichnung umstellen oder per 301 auf /akademie-hub schicken. */
 
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
@@ -129,7 +132,7 @@ function Kopf() {
       <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-6 pb-14 pt-24 sm:px-[6vw] min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:pb-[7vh] min-[56.25rem]:pt-[max(8vh,5.4rem)]">
         <div>
           <p className="cs-rise pr-14 font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.2em] text-gold sm:pr-0 sm:tracking-[0.24em]" style={EIN(0)}>
-            Live-Workshop · {TERMINE[1].wann} · online
+            Live-Workshop · {KOPF_TERMIN} · online
           </p>
           <h1 className="cs-rise mt-4 font-serif text-cream" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.45rem)", lineHeight: 1.04, ...EIN(0.05) }}>
             <span className="block">Dein Weihnachtsgruß als Video.</span>{" "}
@@ -599,9 +602,26 @@ function Fragen() {
   );
 }
 
+/* Event-Strukturdaten: Google zeigt Termin und Preis direkt in der Suche. Online-Event, darum VirtualLocation. */
+const eventJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: "Dein Weihnachtsgruß als Video: Live-Workshop",
+  description,
+  startDate: WORKSHOP_START,
+  endDate: WORKSHOP_ENDE,
+  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: { "@type": "VirtualLocation", url: `https://sabala-mentoring.com${SEITE}` },
+  image: [`https://sabala-mentoring.com/weihnachtsvideo/og.jpg`],
+  organizer: { "@type": "Person", name: "Ilja Krasevskij", url: "https://sabala-mentoring.com" },
+  offers: { "@type": "Offer", price: String(PREIS_JETZT), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `https://sabala-mentoring.com${SEITE}` },
+};
+
 export default function WeihnachtsvideoPage() {
   return (
     <main className="flex-1">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
       <Kopf />
       <Fakten />
       <VorherNachher />
