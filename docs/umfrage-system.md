@@ -2,6 +2,10 @@
 
 > Gebaut am 21.7.2026. Ziel: herausfinden, was deine Menschen mit KI wirklich wollen,
 > die Daten sammeln, auswerten und in Trainings + Content verwandeln.
+>
+> **Stand 1.12.2026: ActiveCampaign ist gekündigt.** Der AC-Tag „Umfrage ausgefuellt“ und
+> `src/lib/activecampaign.ts` sind raus. Einladungen gehen künftig als Rundmail aus Sabala Mail.
+> Turso, Dashboard und ntfy laufen unverändert. Die AC-Abschnitte unten sind Geschichte.
 
 ---
 

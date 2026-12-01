@@ -17,13 +17,13 @@ import { randomBytes } from "node:crypto";
      keine Willkommens-Strecke. Von test auf an fallen die Testläufe weg: Wer im Test kam, läuft dann echt los.
      Pause ohne Verlust: auf test stellen. Auf aus stellen heißt: Wer in der Pause kommt, läuft nie los.
    - Jeder läuft eine Strecke höchstens einmal.
-   - Vor jeder Mail: Einwilligung noch aktiv? Stopp-Merkmal da (Kauf)? Bei ActiveCampaign abgemeldet? Dann ist Schluss.
+   - Vor jeder Mail: Einwilligung noch aktiv? Stopp-Merkmal da (Kauf)? Dann ist Schluss.
    - Eine Mail geht höchstens einmal raus: Der Schritt wird erst genommen (UPDATE mit Bedingung), dann verschickt.
      Scheitert der Versand, wird er zurückgegeben und eine Stunde später neu versucht. Nach dem dritten Fehler ist Schluss.
    - Was passiert, steht in nl_ereignisse. Sabala Mail zeigt es am Kontakt.
 
-   Ohne App-Importe, damit strecken.test.mjs die Datei direkt mit Node laden kann. Versand und Rückfrage bei
-   ActiveCampaign werden hineingereicht (takt), im Test sind es Attrappen.
+   Ohne App-Importe, damit strecken.test.mjs die Datei direkt mit Node laden kann. Der Versand wird hineingereicht
+   (takt), im Test ist er eine Attrappe.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** Dieselbe Liste wie LISTE.schluessel in einwilligung.ts: der Sabala Newsletter, dazu sagen alle Formulare Ja. */
@@ -84,8 +84,6 @@ export const SCHEMA_STRECKEN = [
 
 /** Was der Takt verschickt. an: wohin die Mail geht (im Test das Test-Postfach), fuer: der Kontakt. abmelden: Token, im Test null. */
 export type StreckenMail = { an: string; fuer: string; vorname: string; betreff: string; vorschau: string; inhalt: string; abmelden: string | null; test: boolean };
-/** Stand einer Adresse bei ActiveCampaign, solange es parallel läuft. */
-export type AcStand = "aktiv" | "abgemeldet" | "unbekannt" | "fehler";
 export type Ergebnis = { eingetragen: number; gesendet: number; gestoppt: number; uebersprungen: number; fehler: number };
 
 type Schritt = { nr: number; warten_minuten: number; am: string | null; betreff: string; vorschau: string; inhalt: string };
@@ -164,7 +162,7 @@ async function beenden(db: Client, einwilligung_id: number, ip: string, grund: s
 }
 
 /** Klick auf „Jetzt abmelden“ oder Ein-Klick-Abmeldung im Mailprogramm. Gilt sofort. null: Token unbekannt.
- *  Die Adresse kommt zurück, damit die Abmeldung auch ActiveCampaign erreicht. Ein zweiter Klick ändert nichts mehr (neu: false). */
+ *  Ein zweiter Klick ändert nichts mehr (neu: false). */
 export async function abmelden(db: Client, token: string, ip: string, grund: string): Promise<{ email: string; einwilligung_id: number; neu: boolean } | null> {
   await streckenVorbereiten(db);
   const e = await eine<{ id: number; email: string }>(
@@ -178,11 +176,11 @@ export async function abmelden(db: Client, token: string, ip: string, grund: str
 
 /**
  * Ein Takt: neue Läufe eintragen, fällige Schritte verschicken. Vercel ruft ihn alle fünf Minuten auf (api/strecken/takt).
- * senden: verschickt eine Mail, wirft bei Fehlern. testAn: Test-Postfach. pruefen: Stand bei ActiveCampaign (fehlt: keine Rückfrage).
+ * senden: verschickt eine Mail, wirft bei Fehlern. testAn: Test-Postfach.
  */
 export async function takt(
   db: Client,
-  o: { senden: (m: StreckenMail) => Promise<void>; testAn: string; pruefen?: (email: string) => Promise<AcStand>; jetzt?: Date },
+  o: { senden: (m: StreckenMail) => Promise<void>; testAn: string; jetzt?: Date },
 ): Promise<Ergebnis> {
   await streckenVorbereiten(db);
   const jetzt = zeit(o.jetzt ?? new Date());
@@ -274,21 +272,6 @@ export async function takt(
         r.uebersprungen++;
       }
       continue;
-    }
-
-    if (!l.test && o.pruefen) {
-      const ac = await o.pruefen(l.email);
-      if (ac === "fehler") {
-        r.fehler++; // ActiveCampaign gestört: nicht raten, im nächsten Takt neu fragen
-        continue;
-      }
-      if (ac === "abgemeldet") {
-        // Nur diesen Lauf stoppen, die Einwilligung hier bleibt: Der Stand dort kann älter sein als das Ja hier.
-        await schliessen("gestoppt", "in ActiveCampaign abgemeldet");
-        await ereignis("strecke-stopp", `${l.strecke}: Schluss, in ActiveCampaign abgemeldet`);
-        r.gestoppt++;
-        continue;
-      }
     }
 
     const token = l.test ? null : await abmeldeToken(db, l.einwilligung_id);

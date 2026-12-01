@@ -7,13 +7,14 @@ export const metadata = {
 /* Stand August 2026. Gegen den echten Stack geprueft, nicht gegen eine Vorlage.
  *
  * Im Einsatz und hier beschrieben: Vercel (Hosting), Umami (selbst gehostet,
- * cookiefrei), ActiveCampaign (Newsletter), ThriveCart (Checkout), TidyCal
+ * cookiefrei), eigenes Postfach (Newsletter), ThriveCart (Checkout), TidyCal
  * (Termine), Zoom (Calls), WhatsApp, Notion (Audit-Anfragen), eigene Datenbank.
+ * Seit Dezember 2026 ohne ActiveCampaign (Konto am 1.12.2026 gekuendigt, die Webseite gibt nichts mehr dorthin).
  * Seit November 2026: Sabala Social (Instagram-Stichworte, Abschnitt 11, Loeschweg /daten-loeschen).
  * Seit November 2026: Formulare mit Telefon (Pflicht, wird geprueft), Botschutz ohne fremden Dienst (Abschnitt 4)
- * und Haekchen fuer Mails. Double-Opt-in laeuft ueber
- * das eigene Postfach und die eigene Datenbank (src/lib/anmeldung.ts), ActiveCampaign bekommt den Kontakt
- * erst nach dem Bestaetigungsklick. Abschnitte 4 (Formulare) und 6 (Newsletter) beschreiben genau das.
+ * und Haekchen fuer Mails. Double-Opt-in und Versand laufen ueber
+ * das eigene Postfach und die eigene Datenbank (src/lib/anmeldung.ts, src/lib/strecken.ts).
+ * Abschnitte 4 (Formulare) und 6 (Newsletter) beschreiben genau das.
  * Schriften kommen ueber next/font/google und werden beim Build heruntergeladen,
  * zur Laufzeit also von unserer eigenen Domain ausgeliefert. Keine Verbindung
  * zu Google beim Seitenaufruf.
@@ -33,7 +34,7 @@ export default function DatenschutzPage() {
 
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-refined-gold mb-4">Rechtliches</p>
         <h1 className="font-instrument text-4xl sm:text-5xl text-deep-charcoal mb-4 leading-tight">Datenschutzerklärung</h1>
-        <p className="text-deep-charcoal/50 text-sm mb-16">SABALA MENTORING LLC · Stand: November&nbsp;2026</p>
+        <p className="text-deep-charcoal/50 text-sm mb-16">SABALA MENTORING LLC · Stand: Dezember&nbsp;2026</p>
 
         <div className="space-y-12 text-deep-charcoal/80 leading-relaxed">
 
@@ -264,7 +265,7 @@ export default function DatenschutzPage() {
               des Links allein bestätigt nichts. Erst nach dem Klick auf den Knopf versenden wir den
               Newsletter. Die
               Bestätigungs-E-Mail verschicken wir über unser eigenes E-Mail-Postfach. Sie enthält
-              keine Werbung.
+              keine Werbung. Auch den Newsletter selbst verschicken wir über unser eigenes Postfach.
             </p>
             <p className="mt-4">
               Zum Nachweis Ihrer Einwilligung speichern wir in unserer eigenen Datenbank den Wortlaut,
@@ -274,20 +275,11 @@ export default function DatenschutzPage() {
               (berechtigtes Interesse, die Einwilligung belegen zu können).
             </p>
 
-            <h3 className="font-medium text-deep-charcoal mt-6 mb-2">Versand über ActiveCampaign</h3>
+            <h3 className="font-medium text-deep-charcoal mt-6 mb-2">Abmeldung</h3>
             <p>
-              Für den Versand unserer Newsletter nutzen wir ActiveCampaign, LLC, 1 North Dearborn,
-              Chicago, Illinois 60602, USA. Erst nachdem Sie Ihre Anmeldung bestätigt haben,
-              speichern wir Ihre E-Mail-Adresse sowie Ihren Vor- und Nachnamen bei ActiveCampaign.
-            </p>
-            <p className="mt-4">
-              ActiveCampaign wertet aus, ob und wann Newsletter geöffnet und welche Links darin
-              angeklickt werden. Wir nutzen das, um unsere Inhalte an den Interessen unserer Leser
-              auszurichten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung), die Sie
-              jederzeit für die Zukunft widerrufen können. Der Abmeldelink steht in jeder E-Mail.
-              Nach der Abmeldung speichern wir Ihre Adresse auf einer Sperrliste, damit Sie keine
-              weiteren Mailings erhalten. Mit ActiveCampaign besteht ein Auftragsverarbeitungsvertrag
-              nach Art. 28 DSGVO.
+              Ihre Einwilligung können Sie jederzeit für die Zukunft widerrufen. Der Abmeldelink
+              steht in jeder E-Mail. Nach der Abmeldung speichern wir Ihre Adresse auf einer
+              Sperrliste, damit Sie keine weiteren Mailings erhalten.
             </p>
           </section>
 
