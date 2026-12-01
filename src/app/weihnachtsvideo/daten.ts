@@ -74,8 +74,8 @@ export const WEGE = [
     name: "Ganz ohne Kamera",
     satz: "Kein Dreh. Bilder und Clips kommen echt aus dem Pexels-Archiv oder erzeugt über KIE.ai.",
     punkte: ["Dazu deine Stimme, echt eingesprochen oder als Klon", "Dein eigenes Lied unter dem Ganzen", "Ideal, wenn du nicht gern vor der Kamera stehst"],
-    bild: "/weihnachtsvideo/tuer.jpg",
-    alt: "Winterabend: Holztür mit Tannenkranz und goldener Schleife, Laterne, fallender Schnee",
+    bild: "/weihnachtsvideo/kerze-hoch.jpg",
+    alt: "Kerzenflamme in Nahaufnahme: Standbild aus Iljas Weihnachtsgruß-Video",
     rec: false,
   },
 ] as const;

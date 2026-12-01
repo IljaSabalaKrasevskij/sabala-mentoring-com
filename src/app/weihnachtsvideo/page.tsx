@@ -161,14 +161,15 @@ function Kopf() {
           </div>
         </div>
         <div className="cs-rise relative pb-12 pl-[16%]" style={EIN(0.15)}>
-          <Videofenster
-            bild="/weihnachtsvideo/gasse.jpg"
-            alt="Verschneite Altstadtgasse am Abend, warmes Licht aus den Fenstern: Standbild aus einem Weihnachtsgruß-Video"
-            untertitel="Danke, dass du dieses Jahr dabei warst."
-            zeit="0:12 / 0:50"
-            priority
-            platzLinks="22%"
-          />
+          <a href="#muster" aria-label="Muster-Video ansehen" className="block">
+            <Videofenster
+              bild="/weihnachtsvideo/gruss-quer.jpg"
+              alt="Erstes Bild aus Iljas Weihnachtsgruß-Video: ein goldenes „Danke.“ über einem verschneiten Dorf am Abend"
+              zeit="0:00 / 0:47"
+              priority
+              platzLinks="22%"
+            />
+          </a>
           <div className="absolute bottom-0 left-0 w-[30%] min-w-[96px] max-w-[190px]">
             <Handy bild="/akademie/ilja-trainer-2026.jpg" alt="Ilja Krasevskij nimmt seinen Gruß mit dem Handy auf" rec />
           </div>
@@ -228,10 +229,10 @@ function VorherNachher() {
             </div>
             <div className="relative -mt-8 ml-auto w-[80%]">
               <Videofenster
-                bild="/weihnachtsvideo/daecher.jpg"
-                alt="Verschneite Dächer einer Altstadt zur blauen Stunde: Standbild aus einem Weihnachtsgruß-Video"
+                bild="/weihnachtsvideo/festtafel.jpg"
+                alt="Festtafel mit Kerzen und Tannengrün: Standbild aus Iljas Weihnachtsgruß-Video"
                 marke="Danach"
-                zeit="0:41 / 0:50"
+                zeit="0:24 / 0:47"
               />
             </div>
           </Reveal>
@@ -254,6 +255,51 @@ function VorherNachher() {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const ETIKETTEN = ["Drehbuch: Claude", "Stimme: mein KI-Stimmklon", "Lied: Suno", "Bilder: echte Clips von Pexels", "Schnitt: Remotion"];
+const VIDEO_RAHMEN = { border: "1px solid rgba(212,174,90,0.45)", boxShadow: "0 40px 90px rgba(0,0,0,0.5)" };
+
+/* Iljas Muster-Gruß (Fassung 2, von Ilja freigegeben am 1.12.2026). Quer ab md, hoch am Handy;
+   preload="none", darum lädt das jeweils verborgene Video nichts. Untertitel sind ins Bild gerendert. */
+function MusterVideo() {
+  return (
+    <section id="muster" className="relative scroll-mt-20 overflow-hidden px-6 py-[7vh]" style={{ background: "var(--tech-bg)" }}>
+      <div aria-hidden className="wv-licht pointer-events-none absolute -right-[12%] top-[8%] h-[80%] w-[55%]" style={{ background: "radial-gradient(closest-side, rgba(184,150,62,0.16), transparent)" }} />
+      <div className="relative mx-auto max-w-5xl">
+        <SektionsKopf
+          zeile="So sieht es aus"
+          titel={
+            <>
+              Das ist mein Gruß an meine Kunden. <span className="text-gold-light">Deinen baust du im Workshop.</span>
+            </>
+          }
+        />
+        <Reveal className="mt-10">
+          <div className="hidden overflow-hidden rounded-[18px] md:block" style={VIDEO_RAHMEN}>
+            <video className="block aspect-video w-full bg-black" controls playsInline preload="none" poster="/weihnachtsvideo/gruss-quer.jpg" aria-label="Iljas Weihnachtsgruß-Video an seine Kunden, quer">
+              <source src="/weihnachtsvideo/gruss-quer.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div className="mx-auto max-w-[340px] overflow-hidden rounded-[22px] md:hidden" style={VIDEO_RAHMEN}>
+            <video className="block aspect-[9/16] w-full bg-black" controls playsInline preload="none" poster="/weihnachtsvideo/gruss-hoch.jpg" aria-label="Iljas Weihnachtsgruß-Video an seine Kunden, hoch">
+              <source src="/weihnachtsvideo/gruss-hoch.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </Reveal>
+        <ul className="mt-6 flex list-none flex-wrap justify-center gap-2.5 p-0">
+          {ETIKETTEN.map((e) => (
+            <li key={e} className="rounded-full px-3.5 py-1.5 text-[0.92rem] text-cream" style={{ border: "1px solid rgba(212,174,90,0.45)", background: "rgba(250,248,245,0.04)" }}>
+              {e}
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-[0.95rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
+          47 Sekunden mit Ton. Die Stimme ist mein KI-Stimmklon, im Video gekennzeichnet.
+        </p>
       </div>
     </section>
   );
@@ -625,6 +671,7 @@ export default function WeihnachtsvideoPage() {
       <Kopf />
       <Fakten />
       <VorherNachher />
+      <MusterVideo />
       <ZweiWege />
       <Ablauf />
       <Werkzeuge />
