@@ -179,7 +179,7 @@ function Fakten() {
   const fakten: [LucideIcon, string][] = [
     [Video, "Live per Zoom"],
     [CalendarDays, TERMINE[1].wann],
-    [Clock, "3 Termine, gut 4 Stunden live"],
+    [Clock, "3 Termine, 4 Stunden live"],
     [Gift, FRUEH ? `${euro(FRUEH.preis)} netto bis ${FRUEH.bis}` : `${euro(PREIS)} netto`],
     [Package, "Aufzeichnung und Skill-Paket"],
   ];

@@ -17,7 +17,7 @@ export const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
 export const TERMINE = [
   {
     name: "Technik-Check",
-    dauer: "45 Minuten",
+    dauer: "30 Minuten",
     wann: "[Tag, Datum, Uhrzeit]",
     text: "Claude Code läuft, deine Konten sind angelegt, der Bausatz startet auf deinem Laptop.",
   },
