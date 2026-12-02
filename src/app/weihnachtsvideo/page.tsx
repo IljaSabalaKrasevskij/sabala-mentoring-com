@@ -26,7 +26,6 @@ import Kaufleiste from "./Kaufleiste";
 import {
   ABLAUF,
   FRAGEN,
-  FRUEH,
   KASSE,
   KOPF_TERMIN,
   MITGABEN,
@@ -34,7 +33,7 @@ import {
   PASST,
   PASST_NICHT,
   PREIS,
-  PREIS_JETZT,
+  preisJetzt,
   SEITE,
   TERMINE,
   UNABHAENGIG,
@@ -179,11 +178,12 @@ function Kopf() {
 }
 
 function Fakten() {
+  const { frueh } = preisJetzt();
   const fakten: [LucideIcon, string][] = [
     [Video, "Live per Zoom"],
     [CalendarDays, TERMINE[1].wann],
     [Clock, "2,5 Stunden live plus Technik-Check"],
-    [Gift, FRUEH ? `${euro(FRUEH.preis)} netto bis ${FRUEH.bis}` : `${euro(PREIS)} netto`],
+    [Gift, frueh ? `${euro(frueh.preis)} netto bis ${frueh.bis}` : `${euro(PREIS)} netto`],
     [Package, "Aufzeichnung und Skill-Paket"],
   ];
   return (
@@ -554,6 +554,7 @@ function FuerWen() {
 }
 
 function Preis() {
+  const { frueh, preis } = preisJetzt();
   const drin = ["Workshop live per Zoom, dazu der Technik-Check am Abend vorher", "Aufzeichnung zum Nachschauen", "Skill-Paket und alle Prompts", "Dein fertiges Video in zwei Formaten"];
   return (
     <section id="preis" className="relative scroll-mt-20 overflow-hidden px-6 py-[8vh]" style={{ background: "var(--tech-bg)" }}>
@@ -572,13 +573,13 @@ function Preis() {
           <h3 className="mt-2 font-serif text-[1.7rem] leading-tight text-cream">Dein Weihnachtsgruß als Video</h3>
           <div className="mt-5 flex flex-wrap items-end gap-x-3 gap-y-1">
             <span className="font-serif leading-none text-gold-light" style={{ fontSize: "clamp(2.8rem, 6vw, 3.6rem)" }}>
-              {euro(PREIS_JETZT)}
+              {euro(preis)}
             </span>
             <span className="pb-1.5 text-[1rem] text-cream">netto</span>
           </div>
-          {FRUEH && (
+          {frueh && (
             <p className="mt-2 text-[1rem] text-cream">
-              Frühbucherpreis bis {FRUEH.bis}, danach {euro(PREIS)}.
+              Frühbucherpreis bis {frueh.bis}, danach {euro(PREIS)}.
             </p>
           )}
           <p className="mt-1 text-[0.9rem]" style={{ color: TEXT_AUF_DUNKEL }}>
@@ -607,6 +608,7 @@ function Preis() {
 }
 
 function Fragen() {
+  const { preis } = preisJetzt();
   return (
     <section className="relative overflow-hidden px-6 pb-[14vh] pt-[7vh]" style={{ background: HELL_GRUND }}>
       <div className="mx-auto max-w-3xl">
@@ -632,7 +634,7 @@ function Fragen() {
           </p>
           <div className="mt-6 flex justify-center">
             <Knopf href={KASSE} neuerTab>
-              Platz sichern · {euro(PREIS_JETZT)}
+              Platz sichern · {euro(preis)}
             </Knopf>
           </div>
           <p className="mt-3 text-[0.9rem]" style={{ color: TEXT_AUF_HELL }}>
@@ -648,7 +650,7 @@ function Fragen() {
 }
 
 /* Event-Strukturdaten: Google zeigt Termin und Preis direkt in der Suche. Online-Event, darum VirtualLocation. */
-const eventJsonLd = {
+const eventJsonLd = (preis: number) => ({
   "@context": "https://schema.org",
   "@type": "Event",
   name: "Dein Weihnachtsgruß als Video: Live-Workshop",
@@ -660,13 +662,17 @@ const eventJsonLd = {
   location: { "@type": "VirtualLocation", url: `https://sabala-mentoring.com${SEITE}` },
   image: [`https://sabala-mentoring.com/weihnachtsvideo/og.jpg`],
   organizer: { "@type": "Person", name: "Ilja Krasevskij", url: "https://sabala-mentoring.com" },
-  offers: { "@type": "Offer", price: String(PREIS_JETZT), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `https://sabala-mentoring.com${SEITE}` },
-};
+  offers: { "@type": "Offer", price: String(preis), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `https://sabala-mentoring.com${SEITE}` },
+});
+
+/* Stündlich neu bauen, damit der Frühbucherpreis nach Fr 11.12. von selbst verschwindet. */
+export const revalidate = 3600;
 
 export default function WeihnachtsvideoPage() {
+  const { preis } = preisJetzt();
   return (
     <main className="flex-1">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(preis)) }} />
       <Kopf />
       <Fakten />
       <VorherNachher />
@@ -679,7 +685,7 @@ export default function WeihnachtsvideoPage() {
       <AboutIlja />
       <Preis />
       <Fragen />
-      <Kaufleiste />
+      <Kaufleiste preis={preis} />
     </main>
   );
 }

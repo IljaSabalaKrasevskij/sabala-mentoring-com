@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KASSE, PREIS_JETZT, euro } from "./daten";
+import { KASSE, euro } from "./daten";
 
 /* Mitlaufende Kaufleiste: erscheint nach dem Kopf, verschwindet am Seitenende, wo der Schluss den Knopf zeigt.
    Gleiches Muster wie die Kaufleiste des Special Offer 2026. */
-export default function Kaufleiste() {
+export default function Kaufleiste({ preis }: { preis: number }) {
   const [zeigen, setZeigen] = useState(false);
   useEffect(() => {
     let rahmen = 0;
@@ -39,7 +39,7 @@ export default function Kaufleiste() {
           tabIndex={zeigen ? 0 : -1}
           className="flex min-h-[48px] flex-1 items-center justify-center bg-gold px-5 text-center text-[0.95rem] font-semibold text-tech-bg transition-colors hover:bg-gold-light md:flex-none"
         >
-          Platz sichern · {euro(PREIS_JETZT)}
+          Platz sichern · {euro(preis)}
         </a>
       </div>
     </div>

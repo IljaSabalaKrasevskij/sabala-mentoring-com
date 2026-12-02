@@ -7,9 +7,14 @@ export const SEITE = "/weihnachtsvideo";
 /* ThriveCart-Kasse: genau diese Adresse beim Anlegen vergeben, vor dem Livegang auf 200 prüfen. */
 export const KASSE = "https://sabala-mentoring.thrivecart.com/workshop-weihnachtsvideo/";
 export const PREIS = 97;
-/* ponytail: null, wenn es keinen Frühbucherpreis gibt. Dann zeigt die Seite nur PREIS. */
-export const FRUEH: { preis: number; bis: string } | null = { preis: 67, bis: "Fr 11.12." };
-export const PREIS_JETZT = FRUEH?.preis ?? PREIS;
+/* Frühbucher 67 € bis Fr 11.12. (deutsche Zeit), danach 97 € (Ilja, 2.12.2026). Die Seite stellt sich selbst um:
+   page.tsx baut sich stündlich neu (revalidate), und preisJetzt() rechnet bei jedem Bauen.
+   ponytail: Funktion statt Konstante, sonst behält ein warmer Server den Preis vom ersten Laden des Moduls. */
+const FRUEH_ENDE = Date.parse("2026-12-12T00:00:00+01:00");
+export function preisJetzt() {
+  const frueh = Date.now() < FRUEH_ENDE ? { preis: 67, bis: "Fr 11.12." } : null;
+  return { frueh, preis: frueh?.preis ?? PREIS };
+}
 
 /* Termine von Ilja (1.12. und 2.12.2026): Workshop Do 17.12. um 16 Uhr, Technik-Check als 30 Minuten Q&A am Abend
    vorher um 18 Uhr, kein dritter Termin („viel zu viel Zeitaufwand“). Deutsche Zeit. */
