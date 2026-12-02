@@ -8,7 +8,7 @@ export const SEITE = "/weihnachtsvideo";
 export const KASSE = "https://sabala-mentoring.thrivecart.com/workshop-weihnachtsvideo/";
 export const PREIS = 97;
 /* ponytail: null, wenn es keinen Frühbucherpreis gibt. Dann zeigt die Seite nur PREIS. */
-export const FRUEH: { preis: number; bis: string } | null = { preis: 77, bis: "Fr 11.12." };
+export const FRUEH: { preis: number; bis: string } | null = { preis: 67, bis: "Fr 11.12." };
 export const PREIS_JETZT = FRUEH?.preis ?? PREIS;
 
 /* Termine von Ilja (1.12. und 2.12.2026): Workshop Do 17.12. um 16 Uhr, Technik-Check als 30 Minuten Q&A am Abend
