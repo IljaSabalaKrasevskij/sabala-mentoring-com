@@ -21,6 +21,8 @@ export function preisJetzt() {
 export const KOPF_TERMIN = "Do 17. Dezember, 16 Uhr";
 export const WORKSHOP_START = "2026-12-17T16:00:00+01:00";
 export const WORKSHOP_ENDE = "2026-12-17T18:30:00+01:00";
+/* Nach dem Workshop: Hinweise auf anderen Seiten fallen weg. Beim Bauen gerechnet, wie preisJetzt(). */
+export const workshopVorbei = () => Date.now() > Date.parse(WORKSHOP_ENDE);
 
 /* Festes Leerzeichen: Zahl und € brechen nie getrennt um. */
 export const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
