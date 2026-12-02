@@ -88,7 +88,7 @@ const organizationSchema = {
   sameAs: [
     "https://www.linkedin.com/in/sabala-mentoring/",
     "https://www.instagram.com/sabala.mentoring/",
-    "https://www.youtube.com/@sabalamentoring",
+    "https://www.youtube.com/@sabala-mentoring",
     "https://github.com/IljaSabalaKrasevskij",
   ],
 };
