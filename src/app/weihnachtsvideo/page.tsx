@@ -59,16 +59,18 @@ const RAND_HELL = "1px solid rgba(184,150,62,0.35)";
 const HELL_GRUND = "linear-gradient(180deg, var(--cream) 0%, #faf2dd 70%, var(--cream) 100%)";
 const SCHATTEN_HELL = "0 14px 36px rgba(46,43,38,0.08)";
 
-const title = "Weihnachtsgruß-Video für Kunden: Live-Workshop mit Claude Code";
+/* Titel samt Vorlage „· Sabala Studios“ höchstens 60 Zeichen, Beschreibung höchstens 160. TEILEN ist die längere Zeile für Vorschauen. */
+const title = "Weihnachtsgruß-Video für Kunden: Workshop";
+const TEILEN = "Weihnachtsgruß-Video für Kunden: Live-Workshop mit Claude Code";
 const description =
-  "Live-Workshop im Dezember: Du baust deinen Weihnachtsgruß als Video für deine Kunden, mit deiner Stimme und deinem eigenen Lied. Danach machst du mit demselben Setup dein Erklärvideo.";
+  "Live-Workshop am 17. Dezember: Du baust dein Weihnachtsgruß-Video für deine Kunden, mit deiner Stimme und eigenem Lied. Das Setup bleibt dir fürs Erklärvideo.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: SEITE },
   openGraph: {
-    title,
+    title: TEILEN,
     description,
     url: SEITE,
     type: "website",
@@ -76,6 +78,7 @@ export const metadata: Metadata = {
     siteName: "Sabala Studios",
     images: [{ url: "/weihnachtsvideo/og.jpg", width: 1200, height: 630, alt: "Dein Weihnachtsgruß als Video: Live-Workshop" }],
   },
+  twitter: { card: "summary_large_image", title: TEILEN, description, images: ["/weihnachtsvideo/og.jpg"] },
 };
 
 /* Videofenster: Standbild mit Spielleiste und echtem Untertitel als Text (keine Schrift im Bild). */
