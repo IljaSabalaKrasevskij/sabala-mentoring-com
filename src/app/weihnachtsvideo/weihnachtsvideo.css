@@ -1,0 +1,15 @@
+/* Workshop „Dein Weihnachtsgruß als Video“: Bewegung der Seite. Alle Klassen tragen die Vorsilbe wv-.
+   Bei „Bewegung reduzieren“ steht alles still, der Inhalt bleibt sichtbar. */
+
+@keyframes wv-licht { 0%, 100% { transform: translate(-8%, -6%) scale(1) } 50% { transform: translate(10%, 8%) scale(1.18) } }
+@keyframes wv-rec { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0.25 } }
+@keyframes wv-spiel { from { width: 6% } to { width: 94% } }
+
+.wv-licht { animation: wv-licht 18s ease-in-out infinite }
+.wv-rec { animation: wv-rec 1.6s step-end infinite }
+/* Spielleiste im Videofenster: läuft langsam durch, als würde das Video gerade abspielen. */
+.wv-spiel { width: 38%; animation: wv-spiel 16s linear infinite }
+
+@media (prefers-reduced-motion: reduce) {
+  .wv-licht, .wv-rec, .wv-spiel { animation: none }
+}
