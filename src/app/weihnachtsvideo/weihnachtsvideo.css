@@ -1,15 +1,440 @@
-/* Workshop „Dein Weihnachtsgruß als Video“: Bewegung der Seite. Alle Klassen tragen die Vorsilbe wv-.
-   Bei „Bewegung reduzieren“ steht alles still, der Inhalt bleibt sichtbar. */
+/* Workshop „Dein Weihnachtsgruß als Video“: Material, Tiefe und Bewegung der Seite. Alle Klassen tragen die Vorsilbe wv-.
+   Aufbau der Tiefe (Ilja, 2.12.2026: „richtig moderne Kacheln und viel mehr Tiefe“):
+   - Platten haben einen Körper: helle Fase oben, dunkle Kante unten, darunter Schlagschatten. Mulden liegen tiefer.
+   - Die Maus-Bewegung der Platten kommt von TiltCard (Kursseite), hier steht nur das Material.
+   - Schrift wird nie unter Perspektive gedreht, sonst wird sie weich. Im Raum gedreht werden nur Bilder.
+   - Schatten bleiben unter 64 px Weichzeichnung, große Flächen bewegen sich nicht (Safari, Grafikspeicher).
+   Bei „Bewegung reduzieren“ steht alles still. Inhalt und Tiefe bleiben sichtbar. */
 
 @keyframes wv-licht { 0%, 100% { transform: translate(-8%, -6%) scale(1) } 50% { transform: translate(10%, 8%) scale(1.18) } }
 @keyframes wv-rec { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0.25 } }
 @keyframes wv-spiel { from { width: 6% } to { width: 94% } }
+@keyframes wv-schweben { 0%, 100% { translate: 0 0 } 50% { translate: 0 -9px } }
+@keyframes wv-funkeln { 0%, 100% { opacity: 0.3 } 50% { opacity: 1 } }
+/* Die Bühne kommt aus der Tiefe. Start bei 0.01 statt 0: Das Bild darin ist der größte Inhalt der Seite und soll sofort zählen. */
+@keyframes wv-auftritt { from { opacity: 0.01; transform: rotateY(-27deg) rotateX(12deg) translateZ(-190px) } }
+@keyframes wv-glanz { 0%, 60% { translate: -140% 0 } 90%, 100% { translate: 330% 0 } }
+@keyframes wv-tippen { 0% { width: 0 } 22%, 100% { width: 25ch } }
+@keyframes wv-ausgabe-1 { 0%, 25% { opacity: 0; translate: 0 5px } 28%, 96% { opacity: 1; translate: 0 0 } 100% { opacity: 0 } }
+@keyframes wv-ausgabe-2 { 0%, 31% { opacity: 0; translate: 0 5px } 34%, 96% { opacity: 1; translate: 0 0 } 100% { opacity: 0 } }
+@keyframes wv-ausgabe-3 { 0%, 37% { opacity: 0; translate: 0 5px } 40%, 96% { opacity: 1; translate: 0 0 } 100% { opacity: 0 } }
+@keyframes wv-blinken { 50% { opacity: 0 } }
+@keyframes wv-schiene { from { scale: 1 0 } to { scale: 1 1 } }
+
+@layer components {
+  /* ---------- Räume: dunkle Abschnitte mit Lichtfeldern, helle mit Schattenkante von oben ---------- */
+  .wv-nacht {
+    background:
+      radial-gradient(58% 46% at 90% 4%, rgba(184, 150, 62, 0.2), transparent 72%),
+      radial-gradient(46% 42% at 2% 98%, rgba(132, 96, 38, 0.2), transparent 72%),
+      var(--tech-bg);
+    box-shadow: inset 0 1px 0 rgba(212, 174, 90, 0.32);
+  }
+  .wv-nacht-b {
+    background:
+      radial-gradient(52% 44% at 6% 6%, rgba(184, 150, 62, 0.19), transparent 72%),
+      radial-gradient(48% 44% at 96% 96%, rgba(132, 96, 38, 0.2), transparent 72%),
+      var(--tech-bg);
+    box-shadow: inset 0 1px 0 rgba(212, 174, 90, 0.32);
+  }
+  .wv-tag {
+    background:
+      radial-gradient(48% 34% at 10% 6%, rgba(212, 174, 90, 0.22), transparent 70%),
+      radial-gradient(46% 40% at 94% 94%, rgba(212, 174, 90, 0.2), transparent 70%),
+      linear-gradient(180deg, var(--cream) 0%, #faf2dd 70%, var(--cream) 100%);
+    box-shadow: inset 0 24px 30px -24px rgba(46, 43, 38, 0.34);
+  }
+  /* Kulisse: das echte Dorf aus dem Gruß, weich und dunkel, links ruhig für die Schrift. */
+  .wv-kulisse {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--tech-bg) 0%, rgba(10, 8, 6, 0.94) 36%, rgba(10, 8, 6, 0.4) 74%, rgba(10, 8, 6, 0.58) 100%),
+      linear-gradient(180deg, rgba(10, 8, 6, 0.25) 0%, rgba(10, 8, 6, 0.1) 45%, var(--tech-bg) 97%),
+      url("/weihnachtsvideo/kulisse.jpg") center / cover no-repeat;
+  }
+  .wv-funke {
+    position: absolute;
+    border-radius: 9999px;
+    background: #ffe6b0;
+    box-shadow: 0 0 9px 2px rgba(255, 206, 120, 0.55), 0 0 24px 7px rgba(255, 190, 90, 0.2);
+    animation: wv-funkeln 5s ease-in-out infinite;
+    animation-delay: var(--sd, 0s);
+  }
+
+  /* ---------- Platten: Kacheln mit Körper ---------- */
+  .wv-platte {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(158deg, #2f2514 0%, #1b150b 46%, #110d07 100%) padding-box,
+      linear-gradient(150deg, rgba(246, 214, 138, 0.9) 0%, rgba(184, 150, 62, 0.32) 30%, rgba(92, 72, 30, 0.28) 62%, rgba(212, 174, 90, 0.62) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 190, 0.22),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 1px 0 #2e2412, 0 2px 0 #281f10, 0 3px 0 #21190d, 0 4px 0 #1a140a, 0 5px 0 #130e07,
+      0 16px 22px -8px rgba(0, 0, 0, 0.8),
+      0 34px 54px -20px rgba(0, 0, 0, 0.65);
+  }
+  /* Freiwilliges liegt flacher als Nötiges. */
+  .wv-platte-leise {
+    background:
+      linear-gradient(158deg, #221b0f 0%, #16110a 50%, #0f0b06 100%) padding-box,
+      linear-gradient(150deg, rgba(212, 174, 90, 0.5) 0%, rgba(184, 150, 62, 0.2) 34%, rgba(92, 72, 30, 0.2) 64%, rgba(184, 150, 62, 0.36) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 190, 0.14),
+      0 1px 0 #241c0e, 0 2px 0 #1b150a, 0 3px 0 #120d06,
+      0 12px 18px -8px rgba(0, 0, 0, 0.75),
+      0 24px 36px -18px rgba(0, 0, 0, 0.55);
+  }
+  .wv-platte-hell {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(180deg, #ffffff 0%, #fdf8ec 100%) padding-box,
+      linear-gradient(150deg, rgba(212, 174, 90, 0.95) 0%, rgba(184, 150, 62, 0.3) 36%, rgba(184, 150, 62, 0.22) 64%, rgba(184, 150, 62, 0.72) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 0 #eadfc6, 0 2px 0 #e3d5b6, 0 3px 0 #dbcba6, 0 4px 0 #d2bf95, 0 5px 0 #c8b384,
+      0 16px 22px -10px rgba(74, 56, 18, 0.3),
+      0 36px 54px -24px rgba(74, 56, 18, 0.32);
+  }
+  .wv-mulde {
+    border-radius: 18px;
+    background: linear-gradient(180deg, #090705, #0d0a06);
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 236, 190, 0.16);
+  }
+  .wv-mulde-hell {
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ebe1cb, #f1e9d6);
+    box-shadow: inset 0 2px 6px rgba(74, 56, 18, 0.3), inset 0 0 0 1px rgba(74, 56, 18, 0.1), 0 1px 0 #fff;
+  }
+  .wv-papier {
+    border-radius: 10px;
+    border: 1px solid rgba(46, 43, 38, 0.12);
+    background: linear-gradient(180deg, #fbf7ee, #f1eadb);
+    box-shadow: 0 1px 0 #e6dcc6, 0 2px 0 #dccfb4, 0 14px 22px -10px rgba(46, 43, 38, 0.36);
+  }
+
+  /* ---------- Kleinteile aus Messing ---------- */
+  .wv-muenze {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: #1a1206;
+    background: radial-gradient(120% 120% at 28% 22%, #fbe7ae 0%, #dcb65c 34%, #b8963e 62%, #7c6024 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 230, 0.75),
+      inset 0 -2px 3px rgba(74, 52, 10, 0.5),
+      0 2px 0 #6f5620, 0 3px 0 #5a4519,
+      0 9px 14px -4px rgba(0, 0, 0, 0.5);
+  }
+  .wv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0.4rem 0.95rem 0.4rem 0.45rem;
+    color: var(--cream);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    background:
+      linear-gradient(180deg, rgba(50, 39, 20, 0.96), rgba(20, 15, 8, 0.96)) padding-box,
+      linear-gradient(150deg, rgba(246, 214, 138, 0.85), rgba(184, 150, 62, 0.28) 45%, rgba(212, 174, 90, 0.6)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.22), 0 2px 0 #171108, 0 3px 0 #0f0b05, 0 14px 18px -8px rgba(0, 0, 0, 0.85);
+  }
+  .wv-zeit {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 3.3rem;
+    border-radius: 9999px;
+    padding: 0.28rem 0;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1;
+    color: #1a1206;
+    background: linear-gradient(180deg, #f1d68f, #c9a54b 55%, #a5832f);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.7), 0 1px 0 #7c6024, 0 2px 0 #5a4519, 0 6px 9px -4px rgba(74, 56, 18, 0.55);
+  }
+  /* Die Schiene verbindet die Zeiten. Sie wächst beim Scrollen, wo der Browser das kann. */
+  .wv-schiene {
+    position: absolute;
+    left: calc(1.65rem - 1px);
+    top: 0.7rem;
+    bottom: 0.7rem;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #c9a54b, #8a6a1f);
+    transform-origin: 50% 0;
+  }
+  .wv-schiene-2 { left: calc(50% + 2.9rem - 1px); }
+
+  /* ---------- Kopf: Bühne im Raum ---------- */
+  .wv-buehne { perspective: 1300px; perspective-origin: 38% 44%; }
+  .wv-szene {
+    position: relative;
+    padding: 0 0 3rem 16%;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(-13deg + var(--mx, 0) * 7deg)) rotateX(calc(4deg - var(--my, 0) * 5deg));
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: wv-auftritt 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .wv-schirm { display: block; transform: translateZ(0); }
+  .wv-handy {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 25%;
+    min-width: 90px;
+    max-width: 166px;
+    transform: translateZ(100px) rotateY(22deg) rotateX(-2deg);
+  }
+  .wv-handy > * { animation: wv-schweben 7s ease-in-out infinite; }
+  /* Schildchen liegen flach vor der Bühne (scharfe Schrift) und wandern mit der Maus unterschiedlich weit. */
+  .wv-schwebe {
+    position: absolute;
+    z-index: 3;
+    translate: calc(var(--mx, 0) * var(--tx, 12px)) calc(var(--my, 0) * var(--ty, 8px));
+    transition: translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wv-schwebe > * { animation: wv-schweben 6s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+  .wv-spiegel {
+    position: absolute;
+    right: 4%;
+    bottom: -1.2rem;
+    left: 22%;
+    height: 4.2rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(212, 174, 90, 0.34), transparent);
+  }
+  .wv-leiste {
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background:
+      linear-gradient(180deg, #241c0f, #130e07) padding-box,
+      linear-gradient(150deg, rgba(246, 214, 138, 0.85), rgba(184, 150, 62, 0.28) 40%, rgba(212, 174, 90, 0.6)) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 190, 0.2),
+      0 2px 0 #171108, 0 4px 0 #100b05,
+      0 20px 26px -12px rgba(0, 0, 0, 0.6),
+      0 42px 56px -28px rgba(46, 43, 38, 0.6);
+  }
+
+  /* ---------- Muster-Video: Messingrahmen mit Lichtschein darunter ---------- */
+  .wv-rahmen {
+    position: relative;
+    isolation: isolate;
+    border-radius: 22px;
+    padding: 9px;
+    background: linear-gradient(145deg, #f6dc98 0%, #c9a54b 18%, #8a6a22 38%, #d9b862 56%, #7a5c1c 78%, #caa64c 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 225, 0.7),
+      inset 0 -1px 0 rgba(60, 40, 5, 0.6),
+      0 3px 0 #5a4519, 0 6px 0 #3d2f10,
+      0 30px 44px -14px rgba(0, 0, 0, 0.85);
+  }
+  .wv-rahmen > :first-child { overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75); }
+  .wv-rahmen::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 6%;
+    bottom: -3.2rem;
+    left: 6%;
+    height: 4.6rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(212, 174, 90, 0.4), transparent);
+  }
+
+  /* ---------- Zwei Wege: Handys stehen aus der Platte heraus ---------- */
+  .wv-steher { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .wv-steher-l { transform: perspective(900px) rotateY(15deg) rotateZ(-2.2deg); }
+  .wv-steher-r { transform: perspective(900px) rotateY(-15deg) rotateZ(2.2deg); }
+  .wv-oder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    width: 3.5rem;
+    height: 3.5rem;
+    translate: -50% -50%;
+    font-size: 1.05rem;
+  }
+
+  /* ---------- Ablauf: Kalenderblatt ---------- */
+  .wv-kalender {
+    width: 4.75rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fffdf7;
+    text-align: center;
+    rotate: -3deg;
+    box-shadow: 0 1px 0 #e9dfc8, 0 2px 0 #fffdf7, 0 3px 0 #e2d6bb, 0 4px 0 #fffdf7, 0 5px 0 #d9cba9, 0 14px 18px -6px rgba(74, 56, 18, 0.42);
+  }
+  .wv-kalender-kopf {
+    display: block;
+    padding: 0.32rem 0 0.26rem;
+    font-size: 12.5px;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #1a1206;
+    background: linear-gradient(180deg, #d9b862, #a5832f);
+    box-shadow: inset 0 -1px 0 rgba(74, 52, 10, 0.4);
+  }
+
+  /* ---------- Werkzeuge: Regiepult ---------- */
+  .wv-terminal { overflow: hidden; border-radius: 14px; padding: 0.85rem 0.9rem 1rem; }
+  .wv-tipp { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+  .wv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--gold-light); }
+
+  /* ---------- Karten zum Umdrehen (Mechanik .dreh in globals.css) ---------- */
+  .wv-wende,
+  .wv-wende-vorn {
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, #ffffff 0%, #fdf8ec 100%) padding-box,
+      linear-gradient(150deg, rgba(212, 174, 90, 0.95) 0%, rgba(184, 150, 62, 0.3) 36%, rgba(184, 150, 62, 0.22) 64%, rgba(184, 150, 62, 0.72) 100%) border-box;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 0 #eadfc6, 0 2px 0 #e3d5b6, 0 3px 0 #dbcba6, 0 4px 0 #d2bf95, 0 14px 20px -10px rgba(74, 56, 18, 0.3);
+  }
+  .wv-wende { padding: 1rem 1.1rem; }
+  .wv-wende-vorn { border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .wv-wende-hinten { color: rgba(46, 43, 38, 0.82); }
+
+  /* ---------- Preis: Eintrittskarte ---------- */
+  .wv-karte-pose { rotate: -2.5deg; animation: wv-schweben 8s ease-in-out infinite; }
+  .wv-karte {
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid rgba(212, 174, 90, 0.62);
+    border-radius: 18px;
+    background: radial-gradient(120% 90% at 0% 0%, #5a4520 0%, #2c210f 38%, #140e07 72%, #0e0a05 100%);
+    box-shadow: 0 5px 0 #0b0805, 0 36px 54px -18px rgba(0, 0, 0, 0.8), 0 0 60px rgba(184, 150, 62, 0.2), inset 0 1px 0 rgba(255, 230, 170, 0.28);
+  }
+  .wv-karte-glanz {
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 34%;
+    background: linear-gradient(100deg, transparent, rgba(255, 240, 200, 0.16), transparent);
+    animation: wv-glanz 7s ease-in-out infinite;
+  }
+  .wv-perforation {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: -2px;
+    width: 4px;
+    background: radial-gradient(circle, rgba(212, 174, 90, 0.7) 1.5px, transparent 2px) center / 4px 11px repeat-y;
+  }
+  .wv-loch {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #0b0906;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+  }
+
+  /* ---------- Fragen: Tasten, die sich beim Öffnen eindrücken ---------- */
+  .wv-frage {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, #ffffff, #fbf6ea) padding-box,
+      linear-gradient(150deg, rgba(212, 174, 90, 0.85), rgba(184, 150, 62, 0.25) 40%, rgba(184, 150, 62, 0.6)) border-box;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 0 #e7dbc0, 0 2px 0 #dccdab, 0 3px 0 #cfbd95, 0 10px 16px -8px rgba(74, 56, 18, 0.3);
+    transition: box-shadow 0.3s, translate 0.3s;
+  }
+  .wv-frage[open] {
+    translate: 0 3px;
+    box-shadow: inset 0 2px 6px rgba(74, 56, 18, 0.2), 0 0 0 #dccdab, 0 4px 8px -5px rgba(74, 56, 18, 0.22);
+  }
+}
 
 .wv-licht { animation: wv-licht 18s ease-in-out infinite }
 .wv-rec { animation: wv-rec 1.6s step-end infinite }
 /* Spielleiste im Videofenster: läuft langsam durch, als würde das Video gerade abspielen. */
 .wv-spiel { width: 38%; animation: wv-spiel 16s linear infinite }
+/* Regiepult: Der Befehl tippt sich, dann melden sich die drei Schritte. Läuft alle 12 Sekunden neu. */
+.wv-tipp { width: 25ch; animation: wv-tippen 12s steps(25, end) infinite }
+.wv-cursor { animation: wv-blinken 1s step-end infinite }
+.wv-ausgabe { animation: wv-ausgabe-1 12s ease-out infinite }
+.wv-ausgabe:nth-child(2) { animation-name: wv-ausgabe-2 }
+.wv-ausgabe:nth-child(3) { animation-name: wv-ausgabe-3 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wv-schiene { animation: wv-schiene linear both; animation-timeline: view(); animation-range: entry 25% cover 50%; }
+  }
+}
+
+/* Nur mit Maus: Platten bekommen beim Darüberfahren mehr Luft unter sich, Handys richten sich auf. */
+@media (hover: hover) and (pointer: fine) {
+  .wv-platte:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 190, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 1px 0 #2e2412, 0 2px 0 #281f10, 0 3px 0 #21190d, 0 4px 0 #1a140a, 0 5px 0 #130e07,
+      0 28px 30px -10px rgba(0, 0, 0, 0.85),
+      0 56px 62px -24px rgba(0, 0, 0, 0.75),
+      0 0 46px rgba(212, 174, 90, 0.14);
+  }
+  .wv-platte-hell:hover {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 0 #eadfc6, 0 2px 0 #e3d5b6, 0 3px 0 #dbcba6, 0 4px 0 #d2bf95, 0 5px 0 #c8b384,
+      0 28px 30px -12px rgba(74, 56, 18, 0.36),
+      0 56px 60px -26px rgba(74, 56, 18, 0.4);
+  }
+  .group\/karte:hover .wv-steher-l { transform: perspective(900px) rotateY(6deg) rotateZ(-0.8deg) translateY(-10px) scale(1.05); }
+  .group\/karte:hover .wv-steher-r { transform: perspective(900px) rotateY(-6deg) rotateZ(0.8deg) translateY(-10px) scale(1.05); }
+  .wv-vorn { transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .wv-vorn:hover { scale: 1.03; }
+
+  /* Karten zum Umdrehen: mit Maus trägt jede Seite ihr eigenes Material, die Rückseite ist dunkel mit Goldrand. */
+  .wv-wende { border: 0; padding: 0; background: none; box-shadow: none; }
+  .wv-wende-vorn,
+  .wv-wende-hinten { display: flex; align-items: center; border: 1px solid transparent; border-radius: 18px; padding: 1.05rem 1.25rem; }
+  .wv-wende-vorn {
+    background:
+      linear-gradient(180deg, #ffffff 0%, #fdf8ec 100%) padding-box,
+      linear-gradient(150deg, rgba(212, 174, 90, 0.95) 0%, rgba(184, 150, 62, 0.3) 36%, rgba(184, 150, 62, 0.22) 64%, rgba(184, 150, 62, 0.72) 100%) border-box;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 0 #eadfc6, 0 2px 0 #e3d5b6, 0 3px 0 #dbcba6, 0 4px 0 #d2bf95, 0 14px 20px -10px rgba(74, 56, 18, 0.3);
+  }
+  .wv-wende-hinten {
+    color: var(--cream);
+    background:
+      linear-gradient(158deg, #2f2514 0%, #1b150b 46%, #110d07 100%) padding-box,
+      linear-gradient(150deg, rgba(246, 214, 138, 0.9) 0%, rgba(184, 150, 62, 0.4) 40%, rgba(212, 174, 90, 0.7) 100%) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.22), 0 1px 0 #2e2412, 0 2px 0 #21190d, 0 3px 0 #130e07, 0 18px 24px -10px rgba(46, 43, 38, 0.6);
+  }
+}
+
+/* Mit Maus, aber ohne Bewegung: TiltCard bleibt dann still. Die Platte hebt sich trotzdem ein Stück. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .wv-platte:hover, .wv-platte-hell:hover { translate: 0 -4px; }
+}
+
+/* Flache Laptop-Fenster (zum Beispiel 1147 × 650): weniger Luft um die Abschnitte. Die Schrift bleibt gleich groß. */
+@media (min-width: 56.25rem) and (max-height: 720px) {
+  .wv-abschnitt { padding-top: max(1.6rem, 3.6vh); padding-bottom: max(1.6rem, 3.6vh); }
+  .wv-abschnitt-erster { padding-top: calc(max(1.6rem, 3.6vh) + 3rem); }
+  .wv-nach-kopf { margin-top: 1.4rem; }
+}
+
+/* Schmale Fenster: die Bühne steht ruhiger, sonst wird das Bild zu schmal. */
+@media (max-width: 56.24rem) {
+  .wv-szene { transform: rotateY(-8deg) rotateX(3deg); }
+  .wv-handy { transform: translateZ(70px) rotateY(16deg); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .wv-licht, .wv-rec, .wv-spiel { animation: none }
+  .wv-licht, .wv-rec, .wv-spiel, .wv-funke, .wv-handy > *, .wv-schwebe > *, .wv-karte-pose, .wv-karte-glanz, .wv-cursor, .wv-szene { animation: none }
+  .wv-tipp, .wv-ausgabe { animation: none }
+  .wv-szene, .wv-schwebe, .wv-steher { transition: none }
 }
