@@ -47,6 +47,8 @@ export const FORMULARE = {
   "Warteliste Kurs": { nische: "second-brain" },
   "Warteliste Webinar": { nische: "second-brain" },
   "Warteliste Webseiten-Kurs": { nische: "webseiten-selbst-bauen" },
+  // Live-Workshop „Dein Weihnachtsgruß als Video“ (Dezember 2026): wer den 17.12. nicht schafft, erfährt den nächsten Termin.
+  "Warteliste Workshop": { nische: "claude-code" },
   "Webinar Second Brain": { nische: "second-brain" },
   "Mooni Voice": { nische: null },
   Kontaktformular: { nische: null },
