@@ -1,6 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { acStand, activeCampaignConfigured } from "@/lib/activecampaign";
 import { BASIS } from "@/lib/anmeldung";
 import { vorbereiten } from "@/lib/einwilligung";
 import { getClient } from "@/lib/leads";
@@ -40,7 +39,6 @@ export async function GET(req: Request) {
     const ergebnis = await takt(db, {
       senden: (m) => streckenMailSenden(m, BASIS),
       testAn: process.env.STRECKEN_TEST_AN || process.env.SMTP_USER!,
-      pruefen: activeCampaignConfigured() ? acStand : undefined,
     });
     if (ergebnis.eingetragen || ergebnis.gesendet || ergebnis.gestoppt || ergebnis.fehler) console.info("[strecken] Takt:", ergebnis);
     return NextResponse.json({ ok: true, ...ergebnis });

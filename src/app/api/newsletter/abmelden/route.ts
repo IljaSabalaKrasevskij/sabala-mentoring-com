@@ -1,7 +1,6 @@
-import { after, NextResponse } from "next/server";
-import { acAbmelden } from "@/lib/activecampaign";
+import { NextResponse } from "next/server";
 import { ipAus } from "@/lib/botschutz";
-import { ipNormal, vermerken } from "@/lib/einwilligung";
+import { ipNormal } from "@/lib/einwilligung";
 import { getClient } from "@/lib/leads";
 import { abmelden } from "@/lib/strecken";
 
@@ -32,20 +31,7 @@ export async function POST(req: Request) {
     const db = getClient();
     try {
       const r = db ? await abmelden(db, t, ipNormal(ipAus(req)), einKlick ? "Ein-Klick-Abmeldung im Mailprogramm" : "Abmelde-Knopf auf der Webseite") : null;
-      if (r && db) {
-        ok = true;
-        // Auch bei ActiveCampaign, solange es parallel läuft. Nach der Antwort: Der Klick wartet nicht auf fremde Server.
-        // Drei Versuche gegen kurze Störungen. Scheitern alle, steht „error“ im Protokoll (Sabala Mail zeigt es am Kontakt).
-        after(async () => {
-          let stand = await acAbmelden(r.email);
-          for (const warten of [2000, 6000]) {
-            if (stand !== "error") break;
-            await new Promise((ok) => setTimeout(ok, warten));
-            stand = await acAbmelden(r.email);
-          }
-          await vermerken(db, r.einwilligung_id, "werkzeug", `Abmeldung im Newsletter-Werkzeug: ${stand}`).catch(() => {});
-        });
-      }
+      if (r) ok = true;
     } catch (err) {
       console.error("[newsletter/abmelden] Fehler:", err);
     }

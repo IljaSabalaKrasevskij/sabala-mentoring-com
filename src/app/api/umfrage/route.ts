@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { insertSurveyResponse } from "@/lib/survey";
-import { tagContact } from "@/lib/activecampaign";
 import { FELDER } from "@/lib/anmeldung";
 import { ipAus, jsonAus, siegelAbsage, siegelPruefen } from "@/lib/botschutz";
 
@@ -12,8 +11,6 @@ export const runtime = "nodejs";
    - Nimmt eine strukturierte Antwort entgegen (Rolle, Modelle, Themen, Ziele,
      Freitext-Problem) + E-Mail.
    - Schreibt in Turso (survey_responses) → Dashboard-Analyse.
-   - Taggt den Kontakt in ActiveCampaign ("Umfrage ausgefuellt") — best effort,
-     ohne Listen-Zwang (auch fuer Bestandskunden sauber).
    - Pusht eine ntfy-Notification, damit Ilja neue Antworten sofort mitbekommt.
    - Erfolgreich, sobald der Turso-Write greift.
    - Botschutz: unsichtbares Feld, Stempel und Obergrenze (src/lib/botschutz.ts).
@@ -97,12 +94,8 @@ export async function POST(req: Request) {
     console.error("[umfrage] Turso-Fehler:", err);
   }
 
-  // 2) AC-Tag + 3) ntfy — best effort, parallel, blockieren den Erfolg nicht
-  const tag = process.env.AC_UMFRAGE_TAG || "Umfrage ausgefuellt";
-  await Promise.allSettled([
-    tagContact(d.email, tag).catch((e) => console.error("[umfrage] AC-Fehler:", e)),
-    pushNtfy(d.email, d.vorname, d.rolle, d.quelle),
-  ]);
+  // 2) ntfy — best effort, blockiert den Erfolg nicht (pushNtfy fängt Fehler selbst)
+  await pushNtfy(d.email, d.vorname, d.rolle, d.quelle);
 
   if (stored) return NextResponse.json({ ok: true });
   return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });

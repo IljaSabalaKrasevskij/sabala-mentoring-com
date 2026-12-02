@@ -1,32 +1,30 @@
 import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { wahlMerkmale, type Wahl } from "@/components/skill-pakete/daten";
-import { subscribeLeadmagnet, subscribeMooniVoice, subscribeToAcademy, subscribeWarteliste, subscribeWebinar, tagContact } from "@/lib/activecampaign";
-import { anmelden, bestaetigen, lastDerStunde, vermerken, type Bestaetigt } from "@/lib/einwilligung";
+import { anmelden, bestaetigen, lastDerStunde, vermerken } from "@/lib/einwilligung";
 import { EINWILLIGUNG_VERSION, EINWILLIGUNGEN } from "@/lib/einwilligung-text";
 import { getClient } from "@/lib/leads";
 import { bestaetigungSenden, downloadSenden, mailBereit } from "@/lib/mail";
-import { FORMULARE, istLeadmagnet, istQuelle, LEADMAGNETE, NISCHEN, nischeVon, type Quelle } from "@/lib/quellen";
+import { istQuelle, NISCHEN, nischeVon, type Quelle } from "@/lib/quellen";
 import { merkmalSetzen } from "@/lib/strecken";
 import { TELEFON_MELDUNG, telefonPruefen } from "@/lib/telefon";
 
 /* ──────────────────────────────────────────────────────────────────────────
    Was alle Formulare gemeinsam haben: dieselben Felder, dasselbe Häkchen, derselbe Weg.
 
-   Mit Häkchen: Nachweis speichern → Bestätigungsmail → Klick → erst dann der Eintrag
-   ins Newsletter-Werkzeug (ActiveCampaign). Ohne Klick steht dort niemand.
+   Mit Häkchen: Nachweis speichern → Bestätigungsmail → Klick → erst dann gilt die Einwilligung,
+   und die Merkmale für die Strecken (strecken.ts) werden gesetzt. Ohne Klick bekommt niemand Werbung.
    Ohne Häkchen: Die Anfrage landet nur im Briefkasten, Werbung gibt es keine.
 
    Was im Formular steht, hat irgendwer getippt, auch mit fremder Adresse. Darum:
    - Die Antwort ist immer dieselbe, egal ob die Adresse schon bestätigt ist. Niemand kann abfragen, wer Abonnent ist.
-   - Ins Newsletter-Werkzeug gehen nur Daten aus der Datenbank, und nur nach einem Klick im Postfach.
    - Die Mail-Adresse besteht aus einem engen Zeichensatz. Kommas, Klammern und spitze Klammern würde ein Mailprogramm
      als mehrere Empfänger lesen, und die Sperre je Adresse liefe ins Leere.
    ────────────────────────────────────────────────────────────────────────── */
 
 /* Namen: Wörter aus Buchstaben aller Sprachen, getrennt durch Leerzeichen, Bindestrich oder Apostroph. Ein Punkt geht nur
    am Wortende (Dr. Hans, J. R.), nie mitten im Wort: Sonst käme „www.irgendwas.de“ als Vorname durch.
-   Der Name landet im CRM und nach dem Klick im Newsletter-Werkzeug, dort soll kein fremder Werbetext stehen. */
+   Der Name landet im CRM und in der Anrede unserer Mails, dort soll kein fremder Werbetext stehen. */
 const NAME = /^['’]?[\p{L}\p{M}]+\.?(?:[ '’-]+[\p{L}\p{M}]+\.?)*$/u;
 
 /* Die Meldungen sind für Menschen geschrieben: Die Route schickt die erste zurück, das Formular zeigt sie am Feld an. */
@@ -63,36 +61,6 @@ export function eingabeAbsage(fehler: z.ZodError) {
 /** Aus welchem Formular oder von welchem Leadmagneten die Einwilligung kam (src/lib/quellen.ts). Steht als Quelle im Nachweis und entscheidet, was nach dem Klick passiert. */
 export type Formular = Quelle;
 
-/* Der Eintrag ins Newsletter-Werkzeug je Formular. Tag startet dort die passende Mail-Strecke (Willkommen, Webinar-Zugang).
-   Leadmagnete stehen nicht hier: Sie laufen alle gleich, auf die Akademie-Liste mit dem Tag „Leadmagnet: <Name>“. */
-const NACH_KLICK: Record<keyof typeof FORMULARE, (b: Bestaetigt) => Promise<"ok" | "skipped" | "error">> = {
-  "Akademie-Newsletter": (b) => subscribeToAcademy(b.email, b.vorname, b.nachname),
-  Kontaktformular: (b) => subscribeToAcademy(b.email, b.vorname, b.nachname),
-  "Warteliste Kurs": (b) => subscribeWarteliste(b.email, b.vorname, "Warteliste Second Brain Kurs", b.nachname),
-  "Warteliste Webinar": (b) => subscribeWarteliste(b.email, b.vorname, "Warteliste Webinar", b.nachname),
-  "Warteliste Webseiten-Kurs": (b) => subscribeWarteliste(b.email, b.vorname, "Warteliste Webseiten-Kurs", b.nachname),
-  "Webinar Second Brain": (b) => subscribeWebinar(b.email, b.vorname, b.nachname),
-  "Mooni Voice": (b) => subscribeMooniVoice(b.email, b.vorname, b.nachname),
-};
-
-async function insWerkzeug(b: Bestaetigt, formular: string): Promise<void> {
-  const db = getClient();
-  if (!istQuelle(formular)) return;
-  const magnet = istLeadmagnet(formular) ? LEADMAGNETE[formular].name : null;
-  const nische = nischeVon(formular);
-  let stand: string;
-  try {
-    stand = magnet ? await subscribeLeadmagnet(b.email, b.vorname, b.nachname, magnet) : await NACH_KLICK[formular as keyof typeof FORMULARE](b);
-    // Die Nische als eigener Tag: Daran lassen sich im Newsletter-Werkzeug Gruppen für passende Mails bilden.
-    if (stand === "ok" && nische && (await tagContact(b.email, `Nische: ${NISCHEN[nische]}`)) !== "ok") stand = "ok, aber der Nische-Tag fehlt";
-  } catch (err) {
-    console.error("[einwilligung] Newsletter-Werkzeug nicht erreichbar:", err);
-    stand = "error";
-  }
-  // Der Nachweis steht unabhaengig davon. Der Vermerk zeigt, ob der Eintrag nachgeholt werden muss.
-  if (db) await vermerken(db, b.einwilligung_id, "werkzeug", `${formular}: ${stand}`).catch(() => {});
-}
-
 /** gesendet: Mail ist raus, oder an diese Adresse ging eben erst eine. fehlt: Datenbank oder Postfach nicht eingerichtet, Obergrenze erreicht oder Versand gescheitert. */
 export type Bestaetigung = "gesendet" | "fehlt";
 
@@ -128,7 +96,7 @@ export async function einwilligungStarten(d: { formular: Formular; email: string
       return "fehlt";
     }
     const stand = await anmelden(db, { email: d.email, vorname: d.vorname, nachname: d.nachname, quelle: d.formular, ip: d.ip, text: EINWILLIGUNGEN[version], version });
-    // Auch wer schon bestätigt ist, bekommt nur eine Mail mit Link. Erst der Klick löst im Newsletter-Werkzeug etwas aus.
+    // Auch wer schon bestätigt ist, bekommt nur eine Mail mit Link. Erst der Klick löst etwas aus.
     // Ging eben erst eine Mail an diese Adresse, sieht die Antwort trotzdem gleich aus: Von außen lässt sich nichts über die Adresse ablesen.
     if (!stand.senden) return "gesendet";
     if (!(await bestaetigungSenden(d.email, bestaetigungsLink(stand.token, d.zusatz), d.formular))) return "fehlt";
@@ -150,13 +118,12 @@ export async function einwilligungBestaetigen(token: string, ip: string, wahl: W
   const b = await bestaetigen(db, token, ip);
   if (!b) return null;
   if (b.neu) {
-    // Die Nische auch als Merkmal, wie der Tag im Newsletter-Werkzeug. Daran können Strecken hängen (strecken.ts).
+    // Die Nische als Merkmal. Daran können Strecken hängen (strecken.ts).
     const nische = istQuelle(b.quelle) ? nischeVon(b.quelle) : null;
     if (nische) await merkmalSetzen(db, b.email, `Nische: ${NISCHEN[nische]}`).catch((err) => console.error("[einwilligung] Nische nicht gemerkt:", err));
     // Skill-Pakete: je Paket ein Merkmal und eins für den Beruf („Skill-Paket: Texte“, „Beruf: Texter“). Daran hängen Strecken und Update-Mails.
     const paketWahl = b.quelle === "skill-paket" ? wahl : null;
     for (const m of paketWahl ? wahlMerkmale(paketWahl) : []) await merkmalSetzen(db, b.email, m).catch((err) => console.error("[einwilligung] Merkmal nicht gemerkt:", m, err));
-    await insWerkzeug(b, b.quelle);
     // Wer ein Paket angefordert hat, bekommt es genau einmal per Mail zum Aufheben (nur beim ersten Klick, neu).
     // Erst nach der Antwort: Der Klick landet sofort auf der Dankeseite, auch wenn der Mailserver trödelt.
     // Adresse und Paket kommen aus der Datenbank, nie aus der Anfrage.
