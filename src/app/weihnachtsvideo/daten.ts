@@ -30,12 +30,16 @@ export const TERMINE = [
     name: "Technik-Check",
     dauer: "30 Minuten Q&A",
     wann: "Mi 16.12., 18:00 bis 18:30 Uhr",
+    wt: "Mi",
+    tag: "16",
     text: "Am Abend vorher: Q&A für alle, die noch Hilfe brauchen, damit Claude Code bei ihnen läuft. Die Checkliste bekommst du vorab.",
   },
   {
     name: "Workshop",
     dauer: "2,5 Stunden",
     wann: "Do 17.12., 16:00 bis 18:30 Uhr",
+    wt: "Do",
+    tag: "17",
     text: "Wir bauen deinen Gruß gemeinsam, Schritt für Schritt. Am Ende ist er fertig.",
   },
 ] as const;

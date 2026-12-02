@@ -24,12 +24,17 @@ export function Reveal({
   children,
   delay = 0,
   y = 22,
+  tief = false,
   className,
   style,
 }: {
   children: React.ReactNode;
   delay?: number;
   y?: number;
+  /* Kommt aus der Tiefe nach vorn: liegt erst nach hinten geneigt und kleiner da und stellt sich dann auf.
+     Am Ende steht `transform: none`, die Schrift ist also scharf. Bei „Bewegung reduzieren“ setzt globals.css
+     `--reveal-tief` auf ein leises Hochrücken. */
+  tief?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -61,8 +66,9 @@ export function Reveal({
       className={className}
       style={{
         opacity: hidden ? 0 : 1,
-        transform: hidden ? `translateY(${y}px)` : "none",
-        transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+        transform: hidden ? (tief ? `var(--reveal-tief, perspective(1100px) translateY(${y + 26}px) rotateX(16deg) scale(0.93))` : `translateY(${y}px)`) : "none",
+        transformOrigin: tief ? "50% 100%" : undefined,
+        transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform ${tief ? 1 : 0.7}s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
         ...style,
       }}
     >

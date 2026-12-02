@@ -288,4 +288,6 @@ body {
   .dreh-innen,
   .dreh-vorn,
   .dreh-hinten { transition: none; }
+  /* Reveal mit `tief` (shared.tsx): ohne Bewegung nur leise hochrücken statt aus der Tiefe kommen. */
+  :root { --reveal-tief: translateY(22px); }
 }
