@@ -4,7 +4,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   CalendarDays,
   Check,
-  Clapperboard,
   Clock,
   Film,
   Gift,
@@ -183,7 +182,7 @@ function Fakten() {
   const fakten: [LucideIcon, string][] = [
     [Video, "Live per Zoom"],
     [CalendarDays, TERMINE[1].wann],
-    [Clock, "3 Termine, 4 Stunden live"],
+    [Clock, "2,5 Stunden live plus Technik-Check"],
     [Gift, FRUEH ? `${euro(FRUEH.preis)} netto bis ${FRUEH.bis}` : `${euro(PREIS)} netto`],
     [Package, "Aufzeichnung und Skill-Paket"],
   ];
@@ -260,7 +259,7 @@ function VorherNachher() {
   );
 }
 
-const ETIKETTEN = ["Drehbuch: Claude", "Stimme: mein KI-Stimmklon", "Lied: Suno", "Bilder: echte Clips von Pexels", "Schnitt: Remotion"];
+const ETIKETTEN = ["Drehbuch: Claude", "Stimme: mein KI-Stimmklon", "Lied: Suno", "Bilder: echte Clips von Pexels", "Schnitt: Claude Code"];
 const VIDEO_RAHMEN = { border: "1px solid rgba(212,174,90,0.45)", boxShadow: "0 40px 90px rgba(0,0,0,0.5)" };
 
 /* Iljas Muster-Gruß (Fassung 2, von Ilja freigegeben am 1.12.2026). Quer ab md, hoch am Handy;
@@ -365,11 +364,11 @@ function Ablauf() {
           zeile="So läuft es ab"
           titel={
             <>
-              Drei Termine, ein fertiges Video. <span style={{ color: GOLD_AUF_HELL }}>Rechtzeitig vor Weihnachten.</span>
+              Zweieinhalb Stunden, ein fertiges Video. <span style={{ color: GOLD_AUF_HELL }}>Rechtzeitig vor Weihnachten.</span>
             </>
           }
         />
-        <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-3">
+        <ol className="mx-auto mt-8 grid max-w-4xl list-none gap-5 p-0 md:grid-cols-2">
           {TERMINE.map((t, i) => (
             <li key={t.name}>
               <Reveal delay={i * 0.08} className="h-full rounded-2xl bg-white p-6" style={{ border: RAND_HELL, boxShadow: SCHATTEN_HELL }}>
@@ -408,7 +407,7 @@ function Ablauf() {
   );
 }
 
-const WERKZEUG_SYMBOL: Record<string, LucideIcon> = { "Claude Code": Terminal, Suno: Music, Remotion: Clapperboard, "KIE.ai": Images, Pexels: Film, ElevenLabs: Mic };
+const WERKZEUG_SYMBOL: Record<string, LucideIcon> = { "Claude Code": Terminal, "Skill-Paket": Package, Suno: Music, "KIE.ai": Images, Pexels: Film, ElevenLabs: Mic };
 
 function Werkzeuge() {
   return (
@@ -421,7 +420,7 @@ function Werkzeuge() {
               Sechs Werkzeuge. <span className="text-gold-light">Claude Code führt Regie.</span>
             </>
           }
-          text="Du richtest alles im Technik-Check ein. Hier siehst du, was es kostet."
+          text="Du richtest alles mit der Checkliste ein. Hier siehst du, was es kostet."
         />
         <ul className="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {WERKZEUGE.map((w, i) => {
@@ -555,7 +554,7 @@ function FuerWen() {
 }
 
 function Preis() {
-  const drin = ["Technik-Check, Workshop und Feinschliff live per Zoom", "Aufzeichnung aller drei Termine", "Bausatz, Skill-Paket und alle Prompts", "Dein fertiges Video in zwei Formaten"];
+  const drin = ["Workshop live per Zoom, dazu der Technik-Check am Abend vorher", "Aufzeichnung zum Nachschauen", "Skill-Paket und alle Prompts", "Dein fertiges Video in zwei Formaten"];
   return (
     <section id="preis" className="relative scroll-mt-20 overflow-hidden px-6 py-[8vh]" style={{ background: "var(--tech-bg)" }}>
       <div aria-hidden className="wv-licht pointer-events-none absolute left-[10%] top-[10%] h-[80%] w-[80%]" style={{ background: "radial-gradient(closest-side, rgba(212,174,90,0.18), transparent)" }} />

@@ -11,7 +11,8 @@ export const PREIS = 97;
 export const FRUEH: { preis: number; bis: string } | null = { preis: 77, bis: "Fr 11.12." };
 export const PREIS_JETZT = FRUEH?.preis ?? PREIS;
 
-/* Termine bestätigt von Ilja am 1.12.2026 („Okay, die Daten“), alle drei um 16 Uhr deutscher Zeit. */
+/* Termine von Ilja (1.12. und 2.12.2026): Workshop Do 17.12. um 16 Uhr, Technik-Check als 30 Minuten Q&A am Abend
+   vorher um 18 Uhr, kein dritter Termin („viel zu viel Zeitaufwand“). Deutsche Zeit. */
 export const KOPF_TERMIN = "Do 17. Dezember, 16 Uhr";
 export const WORKSHOP_START = "2026-12-17T16:00:00+01:00";
 export const WORKSHOP_ENDE = "2026-12-17T18:30:00+01:00";
@@ -22,21 +23,15 @@ export const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
 export const TERMINE = [
   {
     name: "Technik-Check",
-    dauer: "30 Minuten",
-    wann: "Mo 14.12., 16:00 bis 16:30 Uhr",
-    text: "Claude Code läuft, deine Konten sind angelegt, der Bausatz startet auf deinem Laptop.",
+    dauer: "30 Minuten Q&A",
+    wann: "Mi 16.12., 18:00 bis 18:30 Uhr",
+    text: "Am Abend vorher: Q&A für alle, die noch Hilfe brauchen, damit Claude Code bei ihnen läuft. Die Checkliste bekommst du vorab.",
   },
   {
     name: "Workshop",
     dauer: "2,5 Stunden",
     wann: "Do 17.12., 16:00 bis 18:30 Uhr",
     text: "Wir bauen deinen Gruß gemeinsam, Schritt für Schritt. Am Ende ist er fertig.",
-  },
-  {
-    name: "Feinschliff",
-    dauer: "60 Minuten",
-    wann: "Fr 18.12., 16:00 bis 17:00 Uhr",
-    text: "Du zeigst dein Video, wir machen es richtig gut. Danach geht es raus, vor Weihnachten.",
   },
 ] as const;
 
@@ -47,7 +42,7 @@ export const ABLAUF: [string, string][] = [
   ["0:35", "Dein eigenes Lied über den Suno-MCP"],
   ["0:50", "Pause"],
   ["1:00", "Bilder und Clips: echt aus dem Pexels-Archiv oder erzeugt über KIE.ai"],
-  ["1:25", "Schnitt mit Remotion"],
+  ["1:25", "Schnitt mit Claude und meinen Skills"],
   ["1:55", "Untertitel, KI-Hinweis und zwei Formate: quer und hoch"],
   ["2:15", "Verschicken und vom Gruß zum Erklärvideo"],
   ["2:25", "Deine Fragen"],
@@ -80,11 +75,11 @@ export const WEGE = [
   },
 ] as const;
 
-export type Werkzeug = { name: string; rolle: string; kosten: string; art: "nötig" | "für den KI-Weg" | "freiwillig" };
+export type Werkzeug = { name: string; rolle: string; kosten: string; art: "nötig" | "inklusive" | "für den KI-Weg" | "freiwillig" };
 export const WERKZEUGE: Werkzeug[] = [
   { name: "Claude Code", rolle: "Führt Regie: Drehbuch, Aufbau und Schnitt", kosten: "mit Claude Pro, 20 $ im Monat", art: "nötig" },
+  { name: "Skill-Paket", rolle: "Meine Skills für Drehbuch, Lied, Bilder und Schnitt, ganz ohne Schnittprogramm", kosten: "im Workshop dabei", art: "inklusive" },
   { name: "Suno", rolle: "Dein eigenes Lied, über den neuen Suno-MCP", kosten: "Pro ab 10 $ im Monat, geschäftlich nutzbar", art: "nötig" },
-  { name: "Remotion", rolle: "Macht aus Code ein fertiges Video", kosten: "kostenlos für Einzelne und Firmen bis drei Mitarbeitende", art: "nötig" },
   { name: "KIE.ai", rolle: "Bilder und KI-Clips, ein Schlüssel für viele Modelle", kosten: "Guthaben ab 5 $, ein Gruß kostet rund 1 bis 3 $", art: "für den KI-Weg" },
   { name: "Pexels", rolle: "Echte Videoclips aus dem Archiv", kosten: "kostenlos, auch geschäftlich", art: "freiwillig" },
   { name: "ElevenLabs", rolle: "Deine Stimme als Klon", kosten: "6 $ im Monat", art: "freiwillig" },
@@ -92,11 +87,11 @@ export const WERKZEUGE: Werkzeug[] = [
 
 export const MITGABEN = [
   "Dein fertiges Video in zwei Formaten: quer für Mail und Webseite, hoch für Handy und Instagram",
-  "Der Bausatz: meine Remotion-Vorlage zum Wiederverwenden",
   "Das Skill-Paket: meine eigenen Skills für Drehbuch, Lied, Bilder, Clips und Schnitt",
   "Alle Prompts aus dem Workshop",
-  "Die Aufzeichnung aller drei Termine",
-  "Mein Muster-Video als Projekt zum Nachbauen",
+  "Die Aufzeichnung zum Nachschauen",
+  "Mein Muster-Video als Vorlage zum Nachbauen",
+  "Die Checkliste zum Einrichten",
 ];
 
 export const NAECHSTE: [string, string][] = [
@@ -113,15 +108,16 @@ export const PASST = [
 export const PASST_NICHT = "Du willst ein fertiges Video bestellen, ohne selbst Hand anzulegen.";
 
 export const FRAGEN: [string, string][] = [
-  ["Muss ich programmieren können?", "Nein. Claude Code schreibt den Code, du sagst in normalen Sätzen, was du willst. Im Technik-Check richten wir vorher alles gemeinsam ein."],
+  ["Muss ich programmieren können?", "Nein. Claude Code schreibt den Code, du sagst in normalen Sätzen, was du willst. Mit der Checkliste richtest du vorher alles ein. Wer Hilfe braucht, kommt am Abend vorher zum Technik-Check, 30 Minuten Q&A."],
   ["Was kostet mich das zusätzlich?", "Rund 35 $ im ersten Monat: Claude Pro, Suno Pro und ein kleines KIE-Guthaben. Mit Stimmklon kommen 6 $ dazu. Alles ist monatlich kündbar."],
   ["Mac oder Windows?", "Beides geht. Wichtig ist ein Laptop, auf dem du Programme installieren darfst, und rund 10 GB freier Platz. Für die Aufnahme reicht dein Handy."],
-  ["Was, wenn ich einen Termin nicht schaffe?", "Du bekommst die Aufzeichnung aller drei Termine und baust in deinem Tempo nach."],
+  ["Was, wenn ich den Termin nicht schaffe?", "Du bekommst die Aufzeichnung und baust in deinem Tempo nach."],
+  ["Brauche ich ein Schnittprogramm?", "Nein. Claude schneidet mit meinen Skills, du brauchst kein Schnittprogramm und musst nichts davon bedienen können."],
   ["Darf ich Lied, Bilder und Clips geschäftlich nutzen?", "Ja. Mit Suno Pro darfst du dein Lied geschäftlich nutzen. Pexels-Clips sind kostenlos, auch geschäftlich. Bei KIE.ai nehmen wir Modelle, deren Bilder du geschäftlich nutzen darfst."],
   ["Was, wenn ich noch keinen Zugang zum Suno-MCP habe?", "Der Suno-MCP ist noch in der Testphase mit Warteliste. Melde dich gleich nach dem Kauf an. Ohne Zugang machst du dein Lied direkt auf suno.com, das Ergebnis ist dasselbe."],
   ["Muss mein Gesicht ins Video?", "Nein. Beim Weg ohne Kamera brauchst du kein Bild von dir. Als Ausblick zeige ich dir, wie dein Foto deinen Gruß spricht."],
   ["Brauche ich OpenRouter oder andere Schnittstellen?", "Nein. Claude Code läuft über dein Claude-Abo, Bilder und Clips kommen über KIE.ai."],
-  ["Muss ich das Video als KI kennzeichnen?", "Ja, sobald Stimme oder Bilder künstlich erzeugt sind, gehört ein sichtbarer Hinweis ins Video (EU-KI-Verordnung). Wie das unaufdringlich aussieht, ist im Bausatz schon drin."],
+  ["Muss ich das Video als KI kennzeichnen?", "Ja, sobald Stimme oder Bilder künstlich erzeugt sind, gehört ein sichtbarer Hinweis ins Video (EU-KI-Verordnung). Wie das unaufdringlich aussieht, ist in meinen Skills schon drin."],
   ["Bekomme ich eine Rechnung?", "Ja, die Kasse schickt sie dir direkt nach dem Kauf. Die Preise sind netto, die Mehrwertsteuer rechnet die Kasse dazu."],
 ];
 
