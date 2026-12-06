@@ -438,3 +438,24 @@
   .wv-tipp, .wv-ausgabe { animation: none }
   .wv-szene, .wv-schwebe, .wv-steher { transition: none }
 }
+
+
+/* Eigene Reels: ruhige Rahmen, damit die nativen Videoknöpfe verlässlich bedienbar bleiben. */
+.wv-reel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.wv-reel { min-width: 0; }
+.wv-reel-bild { display: flex; justify-content: center; }
+.wv-reel-video {
+  display: block;
+  width: min(100%, calc(clamp(19rem, 42svh, 26rem) * 9 / 16));
+  aspect-ratio: 9 / 16;
+  border: 1px solid rgba(184, 150, 62, 0.55);
+  border-radius: 16px;
+  background: #0a0806;
+  box-shadow: 0 4px 0 #2e2412, 0 18px 28px -14px rgba(46, 43, 38, 0.5);
+}
+.wv-reel-video:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.wv-reel-text { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid rgba(122, 92, 23, 0.26); }
+@media (max-width: 639px) {
+  .wv-reel-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 22rem; margin-inline: auto; }
+  .wv-reel-video { width: min(100%, 15rem); }
+}
