@@ -20,7 +20,7 @@ export function preisJetzt() {
    vorher um 18 Uhr, kein dritter Termin („viel zu viel Zeitaufwand“). Deutsche Zeit. */
 export const KOPF_TERMIN = "Do 17. Dezember, 16 Uhr";
 export const WORKSHOP_START = "2026-12-17T16:00:00+01:00";
-export const WORKSHOP_ENDE = "2026-12-17T18:30:00+01:00";
+export const WORKSHOP_ENDE = "2026-12-17T18:00:00+01:00";
 /* Nach dem Workshop: Hinweise auf anderen Seiten fallen weg. Beim Bauen gerechnet, wie preisJetzt(). */
 export const workshopVorbei = () => Date.now() > Date.parse(WORKSHOP_ENDE);
 
@@ -37,32 +37,32 @@ export const TERMINE = [
     text: "Am Abend vorher: Q&A für alle, die noch Hilfe brauchen, damit Claude Code bei ihnen läuft. Die Checkliste bekommst du vorab.",
   },
   {
-    name: "Workshop",
-    dauer: "2,5 Stunden",
-    wann: "Do 17.12., 16:00 bis 18:30 Uhr",
+    name: "Live-Training",
+    dauer: "2 Stunden live",
+    wann: "Do 17.12., 16:00 bis 18:00 Uhr",
     wt: "Do",
     tag: "17",
-    text: "Wir bauen deinen Gruß gemeinsam, Schritt für Schritt. Am Ende ist er fertig.",
+    text: "Wir bauen deinen Gruß gemeinsam mit meiner Vorlage. Du lernst die Schritte und wie du sie für deine nächsten Videos wiederholst.",
   },
 ] as const;
 
 export const ABLAUF: [string, string][] = [
-  ["0:00", "Das Ergebnis zuerst: mein Gruß an meine Kunden"],
-  ["0:05", "Drehbuch mit Claude: dein Gruß in 60 Sekunden"],
-  ["0:20", "Aufnahme: du vor der Handykamera oder nur deine Stimme"],
-  ["0:35", "Dein eigenes Lied über den Suno-MCP"],
-  ["0:50", "Pause"],
-  ["1:00", "Bilder und Clips: echt aus dem Pexels-Archiv oder erzeugt über KIE.ai"],
-  ["1:25", "Schnitt mit Claude und meinen Skills"],
-  ["1:55", "Untertitel, KI-Hinweis und zwei Formate: quer und hoch"],
-  ["2:15", "Verschicken und vom Gruß zum Erklärvideo"],
-  ["2:25", "Deine Fragen"],
+  ["0:00", "Beispiel ansehen, Vorlage öffnen und deinen Gruß planen"],
+  ["0:10", "Drehbuch mit Claude: dein Gruß in 60 Sekunden"],
+  ["0:25", "Deine Aufnahme oder Stimme für den Gruß vorbereiten"],
+  ["0:35", "Dein eigenes Lied mit Suno erstellen"],
+  ["0:45", "Bilder und Clips für deine Geschichte auswählen"],
+  ["0:55", "Fünf Minuten Pause"],
+  ["1:00", "Das Video mit Claude Code und meinen Skills zusammensetzen"],
+  ["1:25", "Untertitel, KI-Hinweis und Export in quer und hoch"],
+  ["1:40", "Den Ablauf für Reels und Erklärvideos weiterverwenden"],
+  ["1:50", "Deine Fragen und letzte Anpassungen bis 18 Uhr"],
 ];
 
 export const VORHER_NACHHER: [string, string][] = [
   ["Eine Karte oder Rundmail, die im Stapel landet", "60 Sekunden mit deiner Stimme und deinem eigenen Lied"],
   ["Video heißt Agentur oder ein Wochenende Schnitt", "Claude schneidet, du sagst, was du willst"],
-  ["Ein Video, einmal gemacht", "Ein Setup für Erklärvideo, Produktvideo und Neujahrsgruß"],
+  ["Ein Video, einmal gemacht", "Ein Ablauf für Reels, Erklärvideos und dein Angebot"],
 ];
 
 export const WEGE = [
@@ -88,8 +88,8 @@ export const WEGE = [
 
 export type Werkzeug = { name: string; rolle: string; kosten: string; art: "nötig" | "inklusive" | "für den KI-Weg" | "freiwillig" };
 export const WERKZEUGE: Werkzeug[] = [
-  { name: "Claude Code", rolle: "Führt Regie: Drehbuch, Aufbau und Schnitt", kosten: "mit Claude Pro, 20 $ im Monat", art: "nötig" },
-  { name: "Skill-Paket", rolle: "Meine Skills für Drehbuch, Lied, Bilder und Schnitt, ganz ohne Schnittprogramm", kosten: "im Workshop dabei", art: "inklusive" },
+  { name: "Claude Code", rolle: "Deine Grundausstattung: Drehbuch, Aufbau und Schnitt. Vor dem Training eingerichtet.", kosten: "Claude Pro oder höher, ab 20 $ im Monat (US-Preis)", art: "nötig" },
+  { name: "Skill-Paket", rolle: "Meine Skills für Drehbuch, Lied, Bilder und Schnitt, ganz ohne Schnittprogramm", kosten: "im Training dabei", art: "inklusive" },
   { name: "Suno", rolle: "Dein eigenes Lied, über den neuen Suno-MCP", kosten: "Pro ab 10 $ im Monat, geschäftlich nutzbar", art: "nötig" },
   { name: "KIE.ai", rolle: "Bilder und KI-Clips, ein Schlüssel für viele Modelle", kosten: "Guthaben ab 5 $, ein Gruß kostet rund 1 bis 3 $", art: "für den KI-Weg" },
   { name: "Pexels", rolle: "Echte Videoclips aus dem Archiv", kosten: "kostenlos, auch geschäftlich", art: "freiwillig" },
@@ -99,26 +99,29 @@ export const WERKZEUGE: Werkzeug[] = [
 export const MITGABEN = [
   "Dein fertiges Video in zwei Formaten: quer für Mail und Webseite, hoch für Handy und Instagram",
   "Das Skill-Paket: meine eigenen Skills für Drehbuch, Lied, Bilder, Clips und Schnitt",
-  "Alle Prompts aus dem Workshop",
+  "Alle Prompts aus dem Training",
   "Die Aufzeichnung zum Nachschauen",
-  "Mein Muster-Video als Vorlage zum Nachbauen",
+  "Mein Muster-Video als Vorlage für deinen Gruß und deine nächsten Videos",
   "Die Checkliste zum Einrichten",
 ];
 
 export const NAECHSTE: [string, string][] = [
-  ["Erklärvideo", "für deine Startseite: was du machst, in 60 Sekunden"],
-  ["Produktvideo", "für dein Angebot oder deine Dienstleistung"],
-  ["Neujahrsgruß", "falls es vor Weihnachten knapp wird"],
+  ["Reels", "aus einer Idee ein kurzes Video für Instagram machen"],
+  ["Erklärvideos", "dein Wissen mit passenden Bildern und deiner Stimme erklären"],
+  ["Angebotsvideos", "zeigen, wie dein Produkt oder deine Dienstleistung hilft"],
 ];
 
 export const PASST = [
   "Du bist selbständig oder hast eine kleine Firma und Kunden, denen du danken willst.",
-  "Du willst KI selbst anwenden und gleich etwas Fertiges in der Hand haben.",
-  "Du hast einen Laptop und Lust, etwas auszuprobieren.",
+  "Du willst KI praktisch anwenden und danach eigene Reels oder Erklärvideos umsetzen.",
+  "Du hast einen Laptop, Claude Pro oder höher und richtest Claude Code vorab ein.",
 ];
 export const PASST_NICHT = "Du willst ein fertiges Video bestellen, ohne selbst Hand anzulegen.";
 
 export const FRAGEN: [string, string][] = [
+  ["Kann ich das auch für Reels und andere Videos nutzen?", "Ja. Du lernst, eine Idee in einen kurzen Text zu übersetzen, Stimme und Bilder zusammenzustellen und mit Claude Code ein Video daraus zu machen. Diesen Ablauf und die Vorlagen kannst du danach für Reels, Erklärvideos und deine Angebote nutzen. Im Live-Training üben wir gemeinsam am Weihnachtsgruß."],
+  ["Welches Claude-Abo brauche ich?", "Claude Pro oder höher. Claude Code ist darin enthalten und muss vor dem Training auf deinem Laptop eingerichtet sein. Das kostenlose Claude-Konto reicht für die Teilnahme nicht aus. Eine Checkliste bekommst du vorher; beim Technik-Check am 16. Dezember helfen wir bei offenen Fragen."],
+  ["Wie lange dauert das Live-Training?", "Zwei Stunden: Donnerstag, 17. Dezember 2026, von 16 bis 18 Uhr deutscher Zeit (MEZ). Der freiwillige Technik-Check am Vortag von 18 bis 18:30 Uhr ist ein zusätzlicher Termin. Wir arbeiten mit vorbereiteten Vorlagen, damit du direkt mitmachen kannst."],
   ["Muss ich programmieren können?", "Nein. Claude Code schreibt den Code, du sagst in normalen Sätzen, was du willst. Mit der Checkliste richtest du vorher alles ein. Wer Hilfe braucht, kommt am Abend vorher zum Technik-Check, 30 Minuten Q&A."],
   ["Was kostet mich das zusätzlich?", "Rund 35 $ im ersten Monat: Claude Pro, Suno Pro und ein kleines KIE-Guthaben. Mit Stimmklon kommen 6 $ dazu. Alles ist monatlich kündbar."],
   ["Mac oder Windows?", "Beides geht. Wichtig ist ein Laptop, auf dem du Programme installieren darfst, und rund 10 GB freier Platz. Für die Aufnahme reicht dein Handy."],
@@ -134,3 +137,29 @@ export const FRAGEN: [string, string][] = [
 
 /* Marken-Regel (1.12.2026): „Claude Code“ nur beschreibend, nie im Produktnamen, dazu dieser Hinweis. */
 export const UNABHAENGIG = "Unabhängiger Workshop von Sabala Mentoring, nicht mit Anthropic verbunden. Claude und Claude Code sind Marken von Anthropic.";
+
+/* Fertige eigene Reels aus dem Sabala-Archiv. Die Originaldateien bleiben unverändert.
+   Alle Beispiele sind Anwendungen der Video-Fähigkeiten; im Training wird der Weihnachtsgruß umgesetzt. */
+export const REEL_BEISPIELE = [
+  {
+    id: "skill-paket",
+    titel: "Ein Angebot verständlich zeigen",
+    beispiel: "Mein Skill-Paket",
+    dauer: "0:33",
+    text: "Eine klare Idee, kurze Sätze und passende Einblendungen. So erklärst du, was in deinem Angebot steckt.",
+  },
+  {
+    id: "drei-regeln",
+    titel: "Wissen als Reel weitergeben",
+    beispiel: "Drei Regeln gegen KI-Klang",
+    dauer: "0:32",
+    text: "Du machst aus deinem Wissen ein kurzes Drehbuch und zeigst zu jedem Tipp ein verständliches Beispiel.",
+  },
+  {
+    id: "mooni-voice",
+    titel: "Eine Anwendung erklären",
+    beispiel: "Mooni Voice",
+    dauer: "0:31",
+    text: "Bildschirmaufnahmen, Stimme und Untertitel machen sichtbar, wie ein Produkt funktioniert und wofür es hilft.",
+  },
+] as const;

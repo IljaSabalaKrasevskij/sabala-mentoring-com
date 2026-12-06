@@ -13,7 +13,6 @@ import {
   Mic,
   Music,
   Package,
-  PartyPopper,
   PenLine,
   Play,
   Presentation,
@@ -32,6 +31,7 @@ import Eintrittskarte from "./Eintrittskarte";
 import Kaufleiste from "./Kaufleiste";
 import Warteliste from "./Warteliste";
 import Zeiger from "./Zeiger";
+import ReelBeispiele from "./ReelBeispiele";
 import {
   ABLAUF,
   FRAGEN,
@@ -55,9 +55,9 @@ import {
 } from "./daten";
 import "./weihnachtsvideo.css";
 
-/* Live-Workshop „Dein Weihnachtsgruß als Video“ (Ilja, 1.12.2026): „weihnachtsgruß video für deine kunden … sinnvollen
+/* Live-Training „Dein Weihnachtsgruß als Video“ (Ilja, 1.12.2026): „weihnachtsgruß video für deine kunden … sinnvollen
    output, der gleich für die eigenen Kunden genutzt werden kann und gleichzeitig ist es auch das ganze setup für ein
-   erklärvideo“. Zwei Wege (Iljas Wunsch): mit eigener Aufnahme oder ganz ohne Kamera. Workshop 2,5 Stunden.
+   erklärvideo“. Zwei Wege (Iljas Wunsch): mit eigener Aufnahme oder ganz ohne Kamera. Live-Training zwei Stunden (Ilja, 6.12.2026), mit Reels als weiteren Anwendungsbeispielen.
    Alle Werte und Texte stehen in daten.ts. Event-Daten (JSON-LD) für Google aus den Terminen dort.
    Gestaltung (Ilja, 2.12.2026): „richtig moderne Kacheln und viel mehr Tiefe … Contentboxen können gerne in 3D
    hervorkommen“. Jeder Abschnitt hat darum eine eigene Form: Bühne im Raum, Stapel und Stufen, Messingrahmen,
@@ -70,10 +70,10 @@ type Stil = React.CSSProperties & Record<`--${string}`, string>;
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
 
 /* Titel samt Vorlage „· Sabala Studios“ höchstens 60 Zeichen, Beschreibung höchstens 160. TEILEN ist die längere Zeile für Vorschauen. */
-const title = "Weihnachtsgruß-Video für Kunden: Workshop";
-const TEILEN = "Weihnachtsgruß-Video für Kunden: Live-Workshop mit Claude Code";
+const title = "Weihnachtsvideo mit KI: Live-Training";
+const TEILEN = "Dein Weihnachtsvideo. Zwei Stunden live, Fähigkeiten für weitere Videos.";
 const description =
-  "Live-Workshop am 17. Dezember: Du baust dein Weihnachtsgruß-Video für deine Kunden, mit deiner Stimme und eigenem Lied. Das Setup bleibt dir fürs Erklärvideo.";
+  "In zwei Stunden baust du mit Claude Code deinen Weihnachtsgruß als Video. Nutze die Fähigkeiten danach für Reels und Erklärvideos. Live am 17. Dezember.";
 
 export const metadata: Metadata = {
   title,
@@ -86,9 +86,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "Sabala Studios",
-    images: [{ url: "/weihnachtsvideo/og.jpg", width: 1200, height: 630, alt: "Dein Weihnachtsgruß als Video: Live-Workshop" }],
+    images: [{ url: "/weihnachtsvideo/og-training-2h.jpg", width: 1200, height: 630, alt: "Dein Weihnachtsgruß als Video: Live-Training" }],
   },
-  twitter: { card: "summary_large_image", title: TEILEN, description, images: ["/weihnachtsvideo/og.jpg"] },
+  twitter: { card: "summary_large_image", title: TEILEN, description, images: ["/weihnachtsvideo/og-training-2h.jpg"] },
 };
 
 /* Platte: Kachel mit Körper (Fase, Kante, Schlagschatten, siehe CSS). Mit der Maus neigt sie sich ein paar Grad und
@@ -197,7 +197,7 @@ function Fakten() {
   const fakten: [LucideIcon, string][] = [
     [Video, "Live per Zoom"],
     [CalendarDays, TERMINE[1].wann],
-    [Clock, "2,5 Stunden live plus Technik-Check"],
+    [Clock, "2 Stunden live plus Technik-Check"],
     [Gift, frueh ? `${euro(frueh.preis)} netto bis ${frueh.bis}` : `${euro(PREIS)} netto`],
     [Package, "Aufzeichnung und Skill-Paket"],
   ];
@@ -226,21 +226,21 @@ function Kopf() {
       <Zeiger className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-6 pb-32 pt-24 sm:px-[6vw] md:pb-24 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pb-[calc(7vh+3.5rem)] min-[56.25rem]:pt-[max(8vh,5.4rem)]">
         <div>
           <p className="cs-rise pr-14 font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.2em] text-gold sm:pr-0 sm:tracking-[0.24em]" style={EIN(0)}>
-            Live-Workshop · {KOPF_TERMIN} · online
+            Live-Training · {KOPF_TERMIN} · online
           </p>
           <h1 className="cs-rise mt-4 font-serif text-cream" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.45rem)", lineHeight: 1.04, ...EIN(0.05) }}>
             <span className="block">Dein Weihnachtsgruß als Video.</span>{" "}
-            <span className="block text-gold-light">Mit Claude Code in zweieinhalb Stunden.</span>
+            <span className="block text-gold-light">Mit Claude Code in zwei Stunden.</span>
           </h1>
           <p className="cs-rise mt-5 max-w-xl text-pretty text-[1.08rem] leading-relaxed" style={{ color: "rgba(250,248,245,0.86)", ...EIN(0.12) }}>
-            Für deine Kunden. Und danach dein Setup für jedes Erklärvideo.
+            Du lernst, aus einer Idee ein Video zu machen: Text, Stimme, Bilder und Schnitt. Die gleichen Schritte nutzt du danach für Reels, Erklärvideos und dein Angebot.
           </p>
           <div className="cs-rise mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={EIN(0.18)}>
             <Knopf href={KASSE} neuerTab>
               Platz sichern
             </Knopf>
-            <Knopf zweit href="#ablauf">
-              So läuft es ab
+            <Knopf zweit href="#beispiele">
+              Meine Reels ansehen
             </Knopf>
           </div>
           <div className="cs-rise mt-7 flex items-center gap-3" style={EIN(0.26)}>
@@ -378,7 +378,7 @@ function MusterVideo() {
           zeile="So sieht es aus"
           titel={
             <>
-              Das ist mein Gruß an meine Kunden. <span className="text-gold-light">Deinen baust du im Workshop.</span>
+              Das ist mein Gruß an meine Kunden. <span className="text-gold-light">Deinen baust du im Training.</span>
             </>
           }
         />
@@ -443,7 +443,7 @@ function ZweiWege() {
               Mit dir im Bild. <span className="text-gold-light">Oder ganz ohne Kamera.</span>
             </>
           }
-          text="Du entscheidest im Workshop. Das Setup dahinter ist dasselbe."
+          text="Du entscheidest im Training. Das Setup dahinter ist dasselbe."
         />
         <div className="relative mt-10 grid gap-x-8 gap-y-14 sm:mt-16 md:grid-cols-2">
           {WEGE.map((w, i) => (
@@ -489,7 +489,7 @@ function ZweiWege() {
   );
 }
 
-/* Die zwei Termine als Kalenderblätter, darunter die 2,5 Stunden in einer Mulde mit Zeit-Schiene. */
+/* Die zwei Termine als Kalenderblätter, darunter die 2 Stunden in einer Mulde mit Zeit-Schiene. */
 function Ablauf() {
   return (
     <section id="ablauf" className="wv-tag wv-abschnitt relative scroll-mt-20 overflow-hidden px-6 py-[6vh]">
@@ -499,10 +499,13 @@ function Ablauf() {
           zeile="So läuft es ab"
           titel={
             <>
-              Zweieinhalb Stunden, ein fertiges Video. <span style={{ color: GOLD_AUF_HELL }}>Rechtzeitig vor Weihnachten.</span>
+              Zwei Stunden, ein fertiges Video. <span style={{ color: GOLD_AUF_HELL }}>Rechtzeitig vor Weihnachten.</span>
             </>
           }
         />
+        <p className="mx-auto mt-4 max-w-2xl text-center text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+          Alle Termine in deutscher Zeit (MEZ). Die Einrichtung erledigst du vorher mit der Checkliste. Im Training arbeiten wir mit meiner vorbereiteten Vorlage.
+        </p>
         <ol className="mx-auto mt-6 grid max-w-5xl list-none gap-6 p-0 md:grid-cols-2">
           {TERMINE.map((t, i) => (
             <li key={t.name}>
@@ -534,7 +537,7 @@ function Ablauf() {
         </ol>
         <Reveal tief className="wv-mulde-hell mx-auto mt-6 max-w-5xl px-5 py-4 md:px-7">
           <p className="m-0 font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
-            Die 2,5 Stunden im Workshop
+            Die 2 Stunden im Training
           </p>
           <div className="relative mt-3.5">
             <span aria-hidden className="wv-schiene" />
@@ -598,7 +601,7 @@ function Werkzeuge() {
               Sechs Werkzeuge. <span className="text-gold-light">Claude Code führt Regie.</span>
             </>
           }
-          text="Du richtest alles mit der Checkliste ein. Hier siehst du, was es kostet."
+          text="Claude Code mit Claude Pro oder höher ist die Voraussetzung. Du richtest alles vorab mit der Checkliste ein. Hier siehst du die weiteren Werkzeuge und Kosten."
         />
         <ul className="wv-nach-kopf mt-9 grid list-none gap-5 p-0 md:grid-cols-6 lg:grid-cols-12">
           {WERKZEUGE.map((w, i) => {
@@ -658,7 +661,7 @@ function Werkzeuge() {
   );
 }
 
-const NAECHSTE_SYMBOL: LucideIcon[] = [Presentation, ShoppingBag, PartyPopper];
+const NAECHSTE_SYMBOL: LucideIcon[] = [Film, Presentation, ShoppingBag];
 
 /* Links die Mappe mit allem, was du mitnimmst (ein Stapel Blätter). Rechts drei Karten zum Umdrehen:
    vorn das nächste Video, hinten wofür. Am Handy steht beides untereinander, nichts ist versteckt. */
@@ -694,7 +697,7 @@ function Behalten() {
           </Reveal>
           <div>
             <p className="m-0 font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
-              Dein nächstes Video, gleiches Setup
+              Deine Fähigkeiten für das nächste Video
             </p>
             <ul className="mt-4 list-none space-y-4 p-0">
               {NAECHSTE.map(([titel, text], i) => {
@@ -765,7 +768,7 @@ function FuerWen() {
             </span>
           </p>
           <p className="m-0 text-[0.98rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
-            Du brauchst einen Laptop (Mac oder Windows), dein Handy und ein Claude-Abo.
+            Du brauchst einen Laptop (Mac oder Windows), dein Handy und Claude Pro oder höher. Claude Code richtest du vor dem Training ein.
           </p>
         </Reveal>
       </div>
@@ -786,7 +789,7 @@ const FUNKEN_PREIS: [string, string, number, string][] = [
 /* Links die Eintrittskarte (schwebt, neigt sich mit der Maus) und was drin ist. Rechts der Preis: ruhig, ohne Bewegung. */
 function Preis() {
   const { frueh, preis } = preisJetzt();
-  const drin = ["Workshop live per Zoom, dazu der Technik-Check am Abend vorher", "Aufzeichnung zum Nachschauen", "Skill-Paket und alle Prompts", "Dein fertiges Video in zwei Formaten"];
+  const drin = ["2 Stunden Live-Training per Zoom, dazu der Technik-Check am Abend vorher", "Aufzeichnung zum Nachschauen", "Skill-Paket und alle Prompts", "Dein fertiges Video in zwei Formaten"];
   return (
     <section id="preis" className="wv-nacht wv-abschnitt relative scroll-mt-20 overflow-hidden px-6 py-[6vh]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -798,7 +801,7 @@ function Preis() {
           zeile="Dein Platz"
           titel={
             <>
-              Dein Platz im Dezember-Workshop. <span className="text-gold-light">Damit dein Gruß vor Weihnachten rausgeht.</span>
+              Dein Platz im Live-Training im Dezember. <span className="text-gold-light">Damit dein Gruß vor Weihnachten rausgeht.</span>
             </>
           }
         />
@@ -910,14 +913,14 @@ function Fragen() {
 const eventJsonLd = (preis: number) => ({
   "@context": "https://schema.org",
   "@type": "Event",
-  name: "Dein Weihnachtsgruß als Video: Live-Workshop",
+  name: "Dein Weihnachtsgruß als Video: Live-Training",
   description,
   startDate: WORKSHOP_START,
   endDate: WORKSHOP_ENDE,
   eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
   location: { "@type": "VirtualLocation", url: `https://sabala-mentoring.com${SEITE}` },
-  image: [`https://sabala-mentoring.com/weihnachtsvideo/og.jpg`],
+  image: [`https://sabala-mentoring.com/weihnachtsvideo/og-training-2h.jpg`],
   organizer: { "@type": "Person", name: "Ilja Krasevskij", url: "https://sabala-mentoring.com" },
   offers: { "@type": "Offer", price: String(preis), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `https://sabala-mentoring.com${SEITE}` },
 });
@@ -933,6 +936,7 @@ export default function WeihnachtsvideoPage() {
       <Kopf />
       <VorherNachher />
       <MusterVideo />
+      <ReelBeispiele />
       <ZweiWege />
       <Ablauf />
       <Werkzeuge />
