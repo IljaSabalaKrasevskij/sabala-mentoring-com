@@ -1,109 +1,133 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { insertSurveyResponse } from "@/lib/survey";
-import { tagContact } from "@/lib/activecampaign";
-import { FELDER } from "@/lib/anmeldung";
+import { FRAGEN, THEMEN, umfrageLaeuft } from "@/components/umfrage/fragen";
+import { FELDER, eingabePruefen, einwilligungStarten } from "@/lib/anmeldung";
 import { ipAus, jsonAus, siegelAbsage, siegelPruefen } from "@/lib/botschutz";
+import { getClient } from "@/lib/leads";
+import { TELEFON_MELDUNG, telefonPruefen, type TelefonFehler } from "@/lib/telefon";
+import { antwortenSchema } from "@/lib/umfrage-pruefen";
 
 export const runtime = "nodejs";
 
-/* ──────────────────────────────────────────────────────────────────────────
-   Umfrage-Endpoint — "Wo willst du mit KI hin?"
-   - Nimmt eine strukturierte Antwort entgegen (Rolle, Modelle, Themen, Ziele,
-     Freitext-Problem) + E-Mail.
-   - Schreibt in Turso (survey_responses) → Dashboard-Analyse.
-   - Taggt den Kontakt in ActiveCampaign ("Umfrage ausgefuellt") — best effort,
-     ohne Listen-Zwang (auch fuer Bestandskunden sauber).
-   - Pusht eine ntfy-Notification, damit Ilja neue Antworten sofort mitbekommt.
-   - Erfolgreich, sobald der Turso-Write greift.
-   - Botschutz: unsichtbares Feld, Stempel und Obergrenze (src/lib/botschutz.ts).
-   ────────────────────────────────────────────────────────────────────────── */
+/* ────────────────────────────────────────────────────────────────────────────
+   Umfrage „KI im Business-Alltag 2027“ mit Gewinnspiel (Seite: /umfrage, Fragen: src/components/umfrage/fragen.ts).
 
-const Str = (max: number) => z.string().trim().max(max);
-const MultiChoice = z.array(z.string().trim().max(80)).max(20).default([]);
+   - Speichert jede Teilnahme in Turso, Tabelle umfrage_2027. Die Antworten stehen als JSON im deutschen Wortlaut,
+     „sprache“ sagt, in welcher Sprache jemand geantwortet hat.
+   - Sprachnachrichten gehen vom Browser direkt an die Annahme-Stelle (vorschau-feedback, Projekt umfrage-2027).
+     „sendung“ verbindet sie mit der Teilnahme. Hier steht nur ihre Länge.
+   - Newsletter nur mit Häkchen und nur über die Bestätigungsmail (src/lib/anmeldung.ts). Die Umfrage setzt keine Merkmale
+     und ändert keinen Kontakt: Was hier steht, kann jeder mit fremder Adresse getippt haben.
+   - Antwort immer gleich, egal ob die Adresse schon dabei ist. Eine Nachricht aufs Handy über ntfy.
+   - Botschutz wie bei allen Formularen: unsichtbares Feld, Stempel, Obergrenze je Absender (src/lib/botschutz.ts).
+   Mehrfach-Teilnahmen bleiben gespeichert. Bei der Auslosung zählt jede Adresse einmal.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+const QUELLEN = ["newsletter", "linkedin", "instagram", "akademie", "kunde", "direkt"] as const;
 
 const Schema = z.object({
-  // freiwillig, aber nur Buchstaben: Der Vorname steht in der Auswertung und in der Nachricht aufs Handy
-  vorname: z.union([z.literal(""), FELDER.vorname]).default(""),
-  email: z
-    .string()
-    .trim()
-    .max(160)
-    .refine((v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "E-Mail ungueltig"),
-  rolle: Str(120).default(""),
-  techLevel: Str(120).default(""),
-  modelle: MultiChoice,
-  themen: MultiChoice,
-  ziele: MultiChoice,
-  problem: Str(2000).default(""),
-  kontext: Str(2000).default(""),
-  quelle: Str(60).default("Umfrage-Newsletter"),
-  fax: z.string().max(200).optional().default(""), // unsichtbares Feld: gefüllt wird still quittiert, nicht abgelehnt
-});
+  sprache: z.enum(["de", "en"]),
+  quelle: z.enum(QUELLEN).catch("direkt"),
+  sendung: z.string().regex(/^[a-z0-9-]{8,40}$/),
+  antworten: antwortenSchema(FRAGEN, THEMEN),
+  vorname: FELDER.vorname,
+  email: FELDER.email,
+  telefon: z.string().max(60),
+  newsletter: z.boolean().default(false),
+  einwilligungVersion: FELDER.einwilligungVersion,
+  fax: FELDER.fax,
+}).refine((d) => !d.newsletter || d.einwilligungVersion !== undefined, { path: ["newsletter"] }); // Häkchen nur mit dem Text, der daneben stand
 
-async function pushNtfy(email: string, vorname: string, rolle: string, quelle: string): Promise<void> {
-  const NTFY_TOPIC = process.env.NTFY_TOPIC;
-  const NTFY_SERVER = process.env.NTFY_SERVER || "https://ntfy.sh";
-  if (!NTFY_TOPIC) return;
+const TABELLE = `CREATE TABLE IF NOT EXISTS umfrage_2027 (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sendung TEXT NOT NULL,
+  vorname TEXT NOT NULL,
+  email TEXT NOT NULL,
+  telefon TEXT NOT NULL,
+  sprache TEXT NOT NULL,
+  quelle TEXT NOT NULL,
+  newsletter INTEGER NOT NULL DEFAULT 0,
+  antworten TEXT NOT NULL,
+  erstellt_am TEXT NOT NULL DEFAULT (datetime('now'))
+)`;
+
+/* Meldungen für Englisch. Auf Deutsch gelten die Meldungen der gemeinsamen Felder (FELDER, TELEFON_MELDUNG). */
+const EN = {
+  vorname: "Please enter your first name, using letters only.",
+  email: "Please check your email address.",
+  sonst: "Something went wrong with your answers. Please reload the page and try again.",
+  telefon: {
+    fehlt: "Please enter your phone number.",
+    vorwahl: "Please enter the number with its country code, for example +44 7700 …",
+    ungueltig: "This phone number doesn’t exist. Please check the digits and the country code.",
+    sondernummer: "Please enter a mobile or landline number. Premium-rate or toll-free numbers don’t work here.",
+    platzhalter: "That looks like a sample number. Please enter your real number.",
+  } satisfies Record<TelefonFehler, string>,
+};
+const SONST_DE = "Da stimmt etwas mit deinen Antworten nicht. Lade die Seite bitte neu und versuch es noch einmal.";
+
+const absage = (feld: string, meldung: string) => NextResponse.json({ ok: false, reason: "validation", feld, meldung }, { status: 422 });
+
+async function melden(text: string): Promise<void> {
+  const thema = process.env.NTFY_TOPIC;
+  if (!thema) return;
   try {
-    await fetch(NTFY_SERVER, {
+    await fetch(process.env.NTFY_SERVER || "https://ntfy.sh", {
       method: "POST",
+      signal: AbortSignal.timeout(4000),
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        topic: NTFY_TOPIC,
-        title: "Neue Umfrage-Antwort",
-        message: `${vorname || "Jemand"}${rolle ? ` (${rolle})` : ""}\n${email}\n\n— via ${quelle}`,
-        tags: ["clipboard", "sparkles"],
-        priority: 4,
-      }),
+      body: JSON.stringify({ topic: thema, title: "Neue Umfrage-Antwort", message: text, tags: ["clipboard"], priority: 3 }),
     });
   } catch (err) {
-    console.error("[umfrage] ntfy-Fehler:", err);
+    console.error("[umfrage] ntfy nicht erreichbar:", err);
   }
 }
 
 export async function POST(req: Request) {
+  if (!umfrageLaeuft()) return NextResponse.json({ ok: false, reason: "vorbei" }, { status: 410 });
   const ip = ipAus(req);
-
   const json = await jsonAus(req);
   if (json === undefined) return NextResponse.json({ ok: false, reason: "bad_json" }, { status: 400 });
-  const parsed = Schema.safeParse(json);
-  if (!parsed.success) {
-    return NextResponse.json({ ok: false, reason: "validation" }, { status: 422 });
-  }
-  const d = parsed.data;
 
-  // Botschutz: unsichtbares Feld gefüllt → stilles OK. Dann der Stempel.
+  const en = (json as { sprache?: unknown } | null)?.sprache === "en";
+  const geprueft = eingabePruefen(Schema, json);
+  if (!geprueft.success) {
+    const fehler = geprueft.error.issues[0];
+    const feld = String(fehler?.path[0] ?? "");
+    if (feld === "vorname" || feld === "email") return absage(feld, en ? EN[feld] : fehler.message);
+    return absage("", en ? EN.sonst : SONST_DE);
+  }
+  const d = geprueft.data;
+
+  // Unsichtbares Feld gefüllt: still quittieren, nichts speichern.
   if (d.fax) return NextResponse.json({ ok: true });
+  const tel = telefonPruefen(d.telefon);
+  if ("fehler" in tel) return absage("telefon", en ? EN.telefon[tel.fehler] : TELEFON_MELDUNG[tel.fehler]);
   const urteil = await siegelPruefen(ip, json);
   if (urteil !== "ok") return siegelAbsage(urteil);
 
-  // 1) Turso-Write — das ist die Wahrheit fuers Dashboard
-  let stored = false;
+  const db = getClient();
+  if (!db) return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
   try {
-    stored = await insertSurveyResponse({
-      email: d.email,
-      vorname: d.vorname,
-      rolle: d.rolle,
-      techLevel: d.techLevel,
-      modelle: d.modelle,
-      themen: d.themen,
-      ziele: d.ziele,
-      problem: d.problem,
-      kontext: d.kontext,
-      quelle: d.quelle,
-    });
+    await db.batch(
+      [
+        TABELLE,
+        {
+          sql: `INSERT INTO umfrage_2027 (sendung, vorname, email, telefon, sprache, quelle, newsletter, antworten) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          args: [d.sendung, d.vorname, d.email, tel.nummer, d.sprache, d.quelle, d.newsletter ? 1 : 0, JSON.stringify(d.antworten)],
+        },
+      ],
+      "write",
+    );
   } catch (err) {
-    console.error("[umfrage] Turso-Fehler:", err);
+    console.error("[umfrage] Speichern gescheitert:", err);
+    return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
   }
 
-  // 2) AC-Tag + 3) ntfy — best effort, parallel, blockieren den Erfolg nicht
-  const tag = process.env.AC_UMFRAGE_TAG || "Umfrage ausgefuellt";
-  await Promise.allSettled([
-    tagContact(d.email, tag).catch((e) => console.error("[umfrage] AC-Fehler:", e)),
-    pushNtfy(d.email, d.vorname, d.rolle, d.quelle),
-  ]);
-
-  if (stored) return NextResponse.json({ ok: true });
-  return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
+  const bestaetigung = d.newsletter
+    ? await einwilligungStarten({ formular: "Akademie-Newsletter", email: d.email, vorname: d.vorname, nachname: "", version: d.einwilligungVersion, ip })
+    : undefined;
+  const a = d.antworten as Record<string, unknown>;
+  await melden(`${d.vorname} (${d.sprache}, über ${d.quelle})\n${d.email}\nSparring: ${a.sparring ?? "keine Angabe"}`);
+  return NextResponse.json({ ok: true, ...(bestaetigung && { bestaetigung }) });
 }

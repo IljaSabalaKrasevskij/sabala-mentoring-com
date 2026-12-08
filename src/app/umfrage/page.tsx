@@ -1,44 +1,71 @@
 import type { Metadata } from "next";
-import UmfrageForm from "@/components/umfrage/UmfrageForm";
+import { Source_Serif_4 } from "next/font/google";
+import Link from "next/link";
+import Umfrage from "@/components/umfrage/Umfrage";
+import { UMFRAGE, umfrageLaeuft } from "@/components/umfrage/fragen";
+import { UMFRAGE_EN } from "@/components/umfrage/fragen.en";
+import "@/components/umfrage/umfrage.css";
 
-export const metadata: Metadata = {
-  title: "Wo willst du mit KI hin? · Sabala",
-  description: "Zwei Minuten, die die nächsten Trainings prägen. Erzähl mir, wo du gerade stehst und wo du hin willst.",
-  robots: { index: false, follow: false },
+/* Umfrage „KI im Business-Alltag 2027“ mit Gewinnspiel. Deutsch, mit ?lang=en Englisch.
+   ?von=newsletter|linkedin|instagram|akademie sagt, woher jemand kommt. ?k=1 aus alten Kunden-Mails heißt „kunde“.
+   Nach dem 17.1.2027 steht hier nur noch der Dank. Kein Eintrag bei Google: Die Seite lebt sechs Wochen. */
+
+/* Sprachnachrichten gehen an die Annahme-Stelle vorschau-feedback (Projekt umfrage-2027, nur Herkunft sabala-mentoring.com).
+   Der Einsende-Schlüssel steht in Vercel (UMFRAGE_ANNAHME_SCHLUESSEL), nicht im öffentlichen Repo. Ohne ihn kein Mikrofon. */
+const SCHLUESSEL = process.env.UMFRAGE_ANNAHME_SCHLUESSEL ?? "";
+const ANNAHME = /^[a-z0-9]{24,40}$/.test(SCHLUESSEL) ? `https://vorschau-feedback.vercel.app/api/fb?p=${SCHLUESSEL}` : "";
+
+const serif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], variable: "--font-source-serif", display: "swap" });
+
+type Suche = Promise<{ lang?: string; von?: string; k?: string }>;
+
+const TEXTE = {
+  de: {
+    title: `Umfrage: ${UMFRAGE.titel}`,
+    teilen: `Umfrage mit Gewinnspiel: ${UMFRAGE.titel}`,
+    description: "Rund fünf Minuten: Wie nutzt du KI im Business, und was willst du 2027 lernen? Unter allen Teilnehmenden verlose ich Akademie-Gutscheine über 150, 50 und 25 €.",
+    vorbei: "Die Umfrage ist beendet.",
+    dank: "Danke an alle, die mitgemacht haben! Wer einen Gutschein gewonnen hat, bekommt eine Mail von mir.",
+    weiter: "Zur KI-Akademie",
+  },
+  en: {
+    title: `Survey: ${UMFRAGE_EN.titel}`,
+    teilen: `Survey with prize draw: ${UMFRAGE_EN.titel}`,
+    description: "About five minutes: how do you use AI in your business, and what do you want to learn in 2027? Win academy vouchers worth €150, €50 and €25.",
+    vorbei: "The survey has ended.",
+    dank: "Thank you to everyone who took part! If you won a voucher, you’ll get an email from me.",
+    weiter: "To the AI Academy",
+  },
 };
 
-/* Umfrage-Landingpage. Ziel der E-Mail-Kampagne. Der ?k-Flag markiert
-   Bestandskunden (eigene Quelle im Dashboard), Default = Newsletter. */
-export default async function UmfragePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ k?: string }>;
-}) {
-  const { k } = await searchParams;
-  const quelle = k ? "Umfrage-Kunde" : "Umfrage-Newsletter";
-  const gold = "#D4AE5A";
+export async function generateMetadata({ searchParams }: { searchParams: Suche }): Promise<Metadata> {
+  const t = TEXTE[(await searchParams).lang === "en" ? "en" : "de"];
+  const bild = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Ilja Krasevskij am Laptop. Sabala Studios." };
+  return {
+    title: t.title,
+    description: t.description,
+    alternates: { canonical: "/umfrage" },
+    robots: { index: false, follow: true },
+    openGraph: { title: t.teilen, description: t.description, url: "/umfrage", type: "website", siteName: "Sabala Studios", images: [bild] },
+    twitter: { card: "summary_large_image", title: t.teilen, description: t.description, images: [bild.url] },
+  };
+}
 
+export default async function UmfragePage({ searchParams }: { searchParams: Suche }) {
+  const { lang, von, k } = await searchParams;
+  const sprache = lang === "en" ? "en" : "de";
+  const t = TEXTE[sprache];
   return (
-    <div style={{ background: "#080604", minHeight: "100vh" }}>
-      {/* Intro */}
-      <section style={{ position: "relative", overflow: "hidden", padding: "clamp(90px, 14vh, 150px) 24px clamp(40px, 6vh, 70px)" }}>
-        <div aria-hidden style={{ position: "absolute", top: "-20%", left: "50%", transform: "translateX(-50%)", width: 700, height: 500, background: "radial-gradient(ellipse at center, rgba(212,174,90,0.10) 0%, rgba(212,174,90,0) 70%)", pointerEvents: "none" }} />
-        <div style={{ position: "relative", maxWidth: 720, margin: "0 auto" }}>
-          <p className="font-mono" style={{ fontSize: 13, letterSpacing: "0.22em", textTransform: "uppercase", color: gold, marginBottom: 22 }}>
-            Kurze Umfrage · ca. 2 Minuten
-          </p>
-          <h1 style={{ fontFamily: "var(--font-instrument-serif), Georgia, serif", fontSize: "clamp(34px, 5.5vw, 58px)", fontWeight: 400, color: "#FAF8F5", lineHeight: 1.06, marginBottom: 24 }}>
-            Wo willst du mit KI eigentlich hin?
-          </h1>
-          <p style={{ fontSize: "clamp(16px, 2vw, 18px)", color: "rgba(250,248,245,0.66)", lineHeight: 1.7, maxWidth: 600 }}>
-            Ich baue meine Trainings und Inhalte für echte Menschen mit echten Fragen, nicht für eine anonyme Liste.
-            Wenn ich weiß, wo du stehst und was dich gerade umtreibt, kann ich dir genau das geben, was du brauchst.
-            Es gibt keine falschen Antworten. Nimm dir zwei Minuten.
-          </p>
+    <div className={`u-seite ${serif.variable}`}>
+      {umfrageLaeuft() ? (
+        <Umfrage start={sprache} von={k ? "kunde" : (von ?? "direkt")} annahme={ANNAHME} />
+      ) : (
+        <div className="u-vorbei" lang={sprache}>
+          <h1 className="u-titel">{t.vorbei}</h1>
+          <p className="u-lead">{t.dank}</p>
+          <Link className="u-knopf u-knopf-voll" href="/akademie-hub">{t.weiter}</Link>
         </div>
-      </section>
-
-      <UmfrageForm quelle={quelle} />
+      )}
     </div>
   );
 }

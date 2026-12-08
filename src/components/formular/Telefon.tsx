@@ -14,22 +14,22 @@ import { useId, useState, useSyncExternalStore } from "react";
    ponytail: kurze Liste der Länder, aus denen Anfragen kommen. „Anderes Land“ lässt jede Vorwahl von Hand zu. */
 
 const LAENDER = [
-  ["+49", "Deutschland"],
-  ["+43", "Österreich"],
-  ["+41", "Schweiz"],
-  ["+423", "Liechtenstein"],
-  ["+352", "Luxemburg"],
-  ["+39", "Italien"],
-  ["+31", "Niederlande"],
-  ["+32", "Belgien"],
-  ["+33", "Frankreich"],
-  ["+34", "Spanien"],
-  ["+45", "Dänemark"],
-  ["+48", "Polen"],
-  ["+44", "Vereinigtes Königreich"],
-  ["+1", "USA und Kanada"],
-  ["+995", "Georgien"],
-  ["", "Anderes Land"],
+  ["+49", "Deutschland", "Germany"],
+  ["+43", "Österreich", "Austria"],
+  ["+41", "Schweiz", "Switzerland"],
+  ["+423", "Liechtenstein", "Liechtenstein"],
+  ["+352", "Luxemburg", "Luxembourg"],
+  ["+39", "Italien", "Italy"],
+  ["+31", "Niederlande", "Netherlands"],
+  ["+32", "Belgien", "Belgium"],
+  ["+33", "Frankreich", "France"],
+  ["+34", "Spanien", "Spain"],
+  ["+45", "Dänemark", "Denmark"],
+  ["+48", "Polen", "Poland"],
+  ["+44", "Vereinigtes Königreich", "United Kingdom"],
+  ["+1", "USA und Kanada", "USA and Canada"],
+  ["+995", "Georgien", "Georgia"],
+  ["", "Anderes Land", "Other country"],
 ] as const;
 
 const NACH_REGION: Record<string, string> = { AT: "+43", CH: "+41", LI: "+423", LU: "+352" };
@@ -41,7 +41,7 @@ const zusammen = (vorwahl: string, nummer: string) => {
   return !vorwahl || /^(\+|00)/.test(n) ? n : `${vorwahl} ${n}`;
 };
 
-export default function Telefon({ onChange, fehler, className = "", style, huelle, huelleStil, eingabe }: {
+export default function Telefon({ onChange, fehler, className = "", style, huelle, huelleStil, eingabe, en = false }: {
   onChange: (nummerMitVorwahl: string) => void;
   fehler?: string;
   /** Aussehen der beiden Kästchen: dieselben Klassen und Stile wie die anderen Felder des Formulars. */
@@ -52,6 +52,8 @@ export default function Telefon({ onChange, fehler, className = "", style, huell
   huelleStil?: React.CSSProperties;
   /** Zusätze fürs Nummernfeld, etwa onFocus und onBlur für den Rand. */
   eingabe?: React.InputHTMLAttributes<HTMLInputElement>;
+  /** Englische Beschriftung (Umfrage auf Englisch). */
+  en?: boolean;
 }) {
   const id = useId();
   // Auf dem Server und beim ersten Zeichnen im Browser gilt Deutschland, danach die Sprache des Browsers. So passt beides zusammen.
@@ -66,16 +68,16 @@ export default function Telefon({ onChange, fehler, className = "", style, huell
       <div style={{ display: "flex", gap: 8 }}>
         <span style={{ position: "relative", flex: "none", display: "flex" }}>
           <select
-            aria-label="Ländervorwahl"
+            aria-label={en ? "Country code" : "Ländervorwahl"}
             autoComplete="tel-country-code"
             value={vorwahl}
             onChange={(e) => { setGewaehlt(e.target.value); onChange(zusammen(e.target.value, nummer)); }}
             className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
           >
-            {LAENDER.map(([code, land]) => (
+            {LAENDER.map(([code, land, country]) => (
               // Farben fest: Sonst erbt die Liste unter Windows die helle Schrift des dunklen Formulars auf weißem Grund.
               <option key={land} value={code} style={{ color: "#1a1814", background: "#ffffff" }}>
-                {land}{code && ` (${code})`}
+                {en ? country : land}{code && ` (${code})`}
               </option>
             ))}
           </select>
@@ -96,8 +98,8 @@ export default function Telefon({ onChange, fehler, className = "", style, huell
           required
           value={nummer}
           onChange={(e) => { setNummer(e.target.value); onChange(zusammen(vorwahl, e.target.value)); }}
-          placeholder={vorwahl ? "Telefonnummer" : "+ Vorwahl und Nummer"}
-          aria-label="Telefonnummer"
+          placeholder={en ? (vorwahl ? "Phone number" : "+ country code and number") : vorwahl ? "Telefonnummer" : "+ Vorwahl und Nummer"}
+          aria-label={en ? "Phone number" : "Telefonnummer"}
           aria-invalid={fehler ? true : undefined}
           aria-describedby={fehler ? `${id}-fehler` : undefined}
           autoComplete="tel-national"

@@ -1,0 +1,31 @@
+import { z } from "zod";
+import type { Frage, Option } from "../components/umfrage/fragen";
+
+/* Prüft die Antworten der Umfrage gegen die Fragen (src/components/umfrage/fragen.ts):
+   nur bekannte Fragen, nur Antworten, die es dort gibt, Texte mit Obergrenze. Ob jede Pflichtfrage beantwortet ist,
+   prüft die Seite. Hier geht es darum, dass nichts Fremdes in die Datenbank und in die Auswertung kommt.
+   Die Fragen kommen als Werte herein (nicht per Import), damit umfrage.test.mjs die Datei direkt mit Node laden kann. */
+
+const wert = (o: Option) => (typeof o === "string" ? o : o[0]);
+const einmalig = (liste: string[]) => new Set(liste).size === liste.length;
+const auswahl = (werte: readonly string[]) => z.enum(werte as [string, ...string[]]);
+
+/** Offene Frage: Text, und bei einer Sprachnachricht ihre Länge in Sekunden (die Aufnahme selbst geht an die Annahme-Stelle). */
+const offen = (max: number) =>
+  z.object({ text: z.string().trim().max(max), sekunden: z.number().int().min(1).max(200).optional(), tonFehler: z.literal(true).optional() }).strict();
+
+export function antwortenSchema(fragen: readonly Frage[], themen: readonly string[]) {
+  const felder: Record<string, z.ZodType> = {};
+  for (const f of fragen) {
+    const werte = (f.optionen ?? []).map(wert);
+    if (f.art === "eins") felder[f.id] = auswahl(werte);
+    else if (f.art === "zuerst") felder[f.id] = auswahl(themen);
+    else if (f.art === "mehrere") felder[f.id] = z.array(auswahl(werte)).min(1).max(f.max ?? werte.length).refine(einmalig);
+    else if (f.art === "themen") felder[f.id] = z.array(auswahl(themen)).min(1).max(themen.length).refine(einmalig);
+    else if (f.art === "skala") felder[f.id] = z.number().int().min(0).max(10);
+    else if (f.art === "offen") felder[f.id] = offen(f.kurz ? 120 : 4000);
+    else continue; // kontakt: Vorname, Mail und Telefon stehen außerhalb der Antworten
+    felder[f.id] = felder[f.id].optional();
+  }
+  return z.object(felder).strict();
+}
