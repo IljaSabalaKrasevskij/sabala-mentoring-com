@@ -171,7 +171,7 @@ export const FRAGEN: Frage[] = [
 
   // ── Teil 7 · Zum Schluss ──
   { id: "kontakt", teil: 7, art: "kontakt", pflicht: true, frage: "Wohin darf ich dir die Auswertung schicken?",
-    hinweis: "Deine Angaben bleiben bei mir. Ich nutze sie für die Auswertung, die Auslosung und um dir zu sagen, wann dein Thema startet." },
+    hinweis: "Deine Angaben bleiben bei mir. Ich nutze sie für die Auswertung und die Auslosung. Wann dein Thema startet, erfährst du im Newsletter, wenn du unten das Häkchen setzt." },
 ];
 
 /** Alle 18 Trainingsthemen in der Reihenfolge der Gruppen. */

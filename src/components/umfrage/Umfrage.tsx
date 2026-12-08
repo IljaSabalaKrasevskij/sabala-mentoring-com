@@ -41,7 +41,7 @@ const TX = {
     zurueck: "Zurück", weiter: "Weiter", los: "Los geht's", absenden: "Absenden", senden: "Wird gesendet …", oder: "oder",
     vonOben: "Eine Umfrage von", rolle: "KI-Trainer, Sabala Mentoring", dankVon: "Danke von", ersteAuswertung: "Die Auswertung bekommst du als Erstes.",
     freiwillig: "Freiwillig", gewaehlt: (a: number, m: number) => `${a} von ${m} gewählt`, nimmRaus: ". Nimm erst eine raus.",
-    schreibHier: "Schreib hier, oder tipp unten aufs Mikrofon.", waehle: "Bitte wähl erst eine Antwort.",
+    schreibHier: "Schreib hier, oder tipp unten aufs Mikrofon.", nurSchreiben: "Schreib hier.", waehle: "Bitte wähl erst eine Antwort.",
     vorname: "Vorname", email: "E-Mail", telefon: "Telefon mit Ländervorwahl", fehltKontakt: "Bitte füll Vorname, E-Mail und Telefon aus.",
     freiwilligHaken: "Das Häkchen ist freiwillig.",
     speichern: "Mit dem Absenden speichere ich deine Antworten für die Auswertung und die Auslosung. Mehr in der ", datenschutz: "Datenschutzerklärung",
@@ -64,7 +64,7 @@ const TX = {
     zurueck: "Back", weiter: "Next", los: "Let's go", absenden: "Submit", senden: "Sending …", oder: "or",
     vonOben: "A survey by", rolle: "AI trainer, Sabala Mentoring", dankVon: "Thank you from", ersteAuswertung: "You’ll get the results first.",
     freiwillig: "Optional", gewaehlt: (a: number, m: number) => `${a} of ${m} selected`, nimmRaus: ". Remove one first.",
-    schreibHier: "Type here, or tap the microphone below.", waehle: "Please pick an answer first.",
+    schreibHier: "Type here, or tap the microphone below.", nurSchreiben: "Type here.", waehle: "Please pick an answer first.",
     vorname: "First name", email: "Email", telefon: "Phone with country code", fehltKontakt: "Please fill in your first name, email and phone.",
     freiwilligHaken: "Ticking the box is optional.",
     speichern: "When you submit, I save your answers for the results and the draw. More in the ", datenschutz: "privacy policy (in German)",
@@ -321,6 +321,8 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
   function wechsle(neu: Sprache) {
     if (neu === sprache) return;
     setSprache(neu);
+    setFehlt(""); // Meldungen kamen in der alten Sprache
+    setFeldFehler(null);
     const url = new URL(location.href);
     if (neu === "en") url.searchParams.set("lang", "en");
     else url.searchParams.delete("lang");
@@ -402,7 +404,7 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
           {gewinnKarte(false)}
           <ul className="u-fakten">
             <li><span>{ICON.tipp}</span>{tx.antippen}</li>
-            <li><span>{ICON.mic}</span>{tx.sprachnachricht}</li>
+            {annahme && <li><span>{ICON.mic}</span>{tx.sprachnachricht}</li>}
             <li><span>{ICON.brief}</span>{tx.auswertungZuerst}</li>
           </ul>
           <div><p className="u-reise-titel">{tx.kurzeTeile(T.length)}</p>{reise(false)}</div>
@@ -431,13 +433,14 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
       );
     if (!f) return null;
     const x = anzeige(f);
-    const frei = f.pflicht ? "" : x.hinweis ? ` · ${tx.freiwillig.toLowerCase()}` : tx.freiwillig;
+    const hinweis = f.stimme && !annahme ? "" : (x.hinweis ?? "");
+    const frei = f.pflicht ? "" : hinweis ? ` · ${tx.freiwillig.toLowerCase()}` : tx.freiwillig;
     const k = T[f.teil - 1];
     return (
       <>
         {ersteImTeil(f) && <Band src={k.bild} fokus={k.fokus}>{teilEtikett(f.teil)}</Band>}
         <h1 className="u-frage" id="u-frage-titel" tabIndex={-1} data-fokus>{x.frage}</h1>
-        {(x.hinweis || frei) && <p className="u-hinweis">{(x.hinweis ?? "") + frei}</p>}
+        {(hinweis || frei) && <p className="u-hinweis">{hinweis + frei}</p>}
         {feld(f, x)}
         {fehlt && <p className="u-fehlt" role="alert">{fehlt}</p>}
       </>
@@ -505,7 +508,7 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
         <input className="u-feld" type="text" maxLength={120} placeholder={x.platzhalter} aria-labelledby="u-frage-titel" value={a.text} onChange={text} />
       ) : (
         <>
-          <textarea className="u-feld" maxLength={4000} placeholder={tx.schreibHier} aria-labelledby="u-frage-titel" value={a.text} onChange={text} />
+          <textarea className="u-feld" maxLength={4000} placeholder={annahme ? tx.schreibHier : tx.nurSchreiben} aria-labelledby="u-frage-titel" value={a.text} onChange={text} />
           {f.stimme && annahme && (
             <Stimme key={f.id} tx={tx} ton={a.ton} setTon={(t) => setzeTon(f.id, t)} ok={stimmeOk} setOk={setStimmeOk} einwilligung={D.einwilligungStimme} />
           )}

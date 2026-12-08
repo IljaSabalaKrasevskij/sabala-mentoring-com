@@ -114,6 +114,6 @@ export const UMFRAGE_EN = {
       optionen: ["Nothing for now", "Up to €500", "€500 to €1,500", "€1,500 to €3,000", "More than €3,000", "I don’t know yet"] },
     sparring: { frage: "AI sparring: once a month, 90 minutes live with me in a group. Your questions, use cases to build along, how-tos. €97 per month plus VAT, cancel any month. Would that be something for you?",
       optionen: ["Yes, I’m in", "Maybe", "No"] },
-    kontakt: { frage: "Where can I send you the results?", hinweis: "Your details stay with me. I use them for the results, the draw and to tell you when your topic starts." },
+    kontakt: { frage: "Where can I send you the results?", hinweis: "Your details stay with me. I use them for the results and the draw. Tick the newsletter box below and I’ll tell you there when your topic starts." },
   } as Record<string, Texte>,
 };

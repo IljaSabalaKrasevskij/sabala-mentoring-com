@@ -30,6 +30,8 @@
   :where(.u-seite, .u-dialog) button { cursor: pointer; background: none; border: 0 }
   :where(.u-seite, .u-dialog) a { color: inherit; text-underline-offset: 3px }
   .u-seite :focus-visible, .u-dialog :focus-visible { outline: 3px solid var(--u-gold); outline-offset: 2px; border-radius: 10px }
+  /* Die Überschrift bekommt beim Weiterblättern den Fokus, damit Screenreader sie ansagen. Ein Rahmen gehört nur an Bedienbares. */
+  .u-buehne [data-fokus]:focus-visible { outline: none }
   .u-seite [hidden] { display: none !important }
 
   /* Seite: eine Spalte, ab 1100 px Frage links und Bild rechts */
@@ -55,7 +57,7 @@
 
   /* Kopf: Die erste Zeile steht auf Höhe von Logo (links) und Menü-Knopf (rechts) und lässt beiden Platz */
   .u-kopf { display: flex; flex-direction: column; gap: 10px }
-  .u-kopf-zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding-left: calc(72px - var(--u-rand)) }
+  .u-kopf-zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding-left: calc(84px - var(--u-rand)) }
   @media (max-width: 1099px) { .u-kopf-zeile { padding-right: 52px } }
   .u-marke { font-weight: 700; font-size: 15px; letter-spacing: .01em; white-space: nowrap }
   @media (max-width: 599px) { .u-kopf:not(.u-start, .u-schluss) .u-marke { display: none } }
