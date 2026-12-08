@@ -33,7 +33,7 @@ export default function DatenschutzPage() {
 
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-refined-gold mb-4">Rechtliches</p>
         <h1 className="font-instrument text-4xl sm:text-5xl text-deep-charcoal mb-4 leading-tight">Datenschutzerklärung</h1>
-        <p className="text-deep-charcoal/50 text-sm mb-16">SABALA MENTORING LLC · Stand: November&nbsp;2026</p>
+        <p className="text-deep-charcoal/50 text-sm mb-16">SABALA MENTORING LLC · Stand: Dezember&nbsp;2026</p>
 
         <div className="space-y-12 text-deep-charcoal/80 leading-relaxed">
 
@@ -401,6 +401,47 @@ export default function DatenschutzPage() {
             <p className="mt-4">
               Wie Sie eine frühere Löschung verlangen, steht unter{" "}
               <Link href="/daten-loeschen" className="text-refined-gold hover:underline">„Daten löschen“</Link>.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-semibold text-deep-charcoal text-lg mb-4">12. Umfrage und Gewinnspiel 2027</h2>
+            <p>
+              Bis zum 17.1.2027 können Sie unter{" "}
+              <Link href="/umfrage" className="text-refined-gold hover:underline">sabala-mentoring.com/umfrage</Link>{" "}
+              an unserer Umfrage „KI im Business-Alltag 2027“ teilnehmen und einen von drei Gutscheinen
+              für unsere KI-Akademie gewinnen. Verantwortlich ist die SABALA MENTORING LLC (Angaben in
+              Abschnitt&nbsp;1).
+            </p>
+            <p className="mt-4">
+              Wir verarbeiten dabei Ihre Antworten, Ihre freiwilligen Texte und Sprachnachrichten, Ihren
+              Vornamen, Ihre E-Mail-Adresse, Ihre Telefonnummer, die gewählte Sprache, über welchen Link
+              Sie gekommen sind, und den Zeitpunkt der Teilnahme. Wir nutzen die Angaben, um die Umfrage
+              auszuwerten und damit unsere Trainings für 2027 zu planen, um Ihnen die Auswertung zu
+              schicken und um die Gutscheine zu verlosen. Wer gewinnt, erfährt es per E-Mail.
+              Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Teilnahme nach den Teilnahmebedingungen, die
+              Sie in der Umfrage aufrufen können).
+            </p>
+            <p className="mt-4">
+              Eine Sprachnachricht nehmen wir nur auf, wenn Sie vorher zustimmen (Art. 6 Abs. 1 lit. a
+              DSGVO). Die Aufnahme wird bei unserem Hoster Vercel in der EU gespeichert und auf unserem
+              eigenen Rechner in Tiflis (Georgien) von einem Programm abgeschrieben, das ohne Internet
+              arbeitet. Danach löschen wir die Aufnahme, spätestens nach 30 Tagen. Ihre Zustimmung können
+              Sie jederzeit per E-Mail an{" "}
+              <a href="mailto:sabala@sabala-mentoring.com" className="text-refined-gold hover:underline whitespace-nowrap">sabala@sabala-mentoring.com</a>{" "}
+              widerrufen.
+            </p>
+            <p className="mt-4">
+              Für die Auswertung nutzen wir den KI-Assistenten Claude der Anthropic PBC (USA). Er erhält die
+              Antworten und die abgeschriebenen Texte. Ihren Namen, Ihre E-Mail-Adresse und Ihre
+              Telefonnummer geben wir dafür nicht weiter. Zur Übermittlung in die USA siehe
+              Abschnitt&nbsp;3. Georgien ist aus Sicht der EU ein Drittland, für das es keinen
+              Angemessenheitsbeschluss der EU-Kommission gibt.
+            </p>
+            <p className="mt-4">
+              Den Newsletter erhalten Sie nur, wenn Sie das freiwillige Häkchen setzen und Ihre Anmeldung
+              per E-Mail bestätigen (Abschnitt&nbsp;6). Ihre Angaben aus der Umfrage löschen wir, sobald
+              Auslosung und Auswertung abgeschlossen sind, spätestens am 31.12.2027.
             </p>
           </section>
 

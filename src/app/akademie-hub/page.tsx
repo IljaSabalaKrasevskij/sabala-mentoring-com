@@ -8,6 +8,7 @@ import WebkursKarte from "@/components/akademie/WebkursKarte";
 import { BERATUNG_PREIS, CURRENT_COHORT, formatShortDate } from "@/components/akademie/cohorts";
 import SpecialOfferHinweis from "@/app/special-offer-2026/Hinweis";
 import WorkshopHinweis from "@/app/weihnachtsvideo/Hinweis";
+import UmfrageHinweis from "@/app/umfrage/Hinweis";
 
 /* Übersichtsseite der Akademie. Sechs kurze Abschnitte (2026 dazu der Hinweis aufs Special Offer unter dem Kopf): Kopf, dein Einstieg (vier Stufen),
    die zwei buchbaren Angebote, so lernst du hier, der angekündigte Webseiten-Kurs, Newsletter.
@@ -44,6 +45,7 @@ export default function AkademieHubPage() {
     <main className="flex-1">
       <AcademyHero />
       <WorkshopHinweis />
+      <UmfrageHinweis />
       <SpecialOfferHinweis />
       <AcademyLevels />
       <CourseGrid />
