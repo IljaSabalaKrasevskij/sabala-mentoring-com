@@ -6,7 +6,7 @@ import { ipAus, jsonAus, siegelAbsage, siegelPruefen } from "@/lib/botschutz";
 import { getClient } from "@/lib/leads";
 import { umfrageDankeSenden } from "@/lib/mail";
 import { TELEFON_MELDUNG, telefonPruefen, type TelefonFehler } from "@/lib/telefon";
-import { antwortenSchema } from "@/lib/umfrage-pruefen";
+import { antwortenSchema, postfach } from "@/lib/umfrage-pruefen";
 
 export const runtime = "nodejs";
 
@@ -20,7 +20,8 @@ export const runtime = "nodejs";
    - Newsletter nur mit Häkchen und nur über die Bestätigungsmail (src/lib/anmeldung.ts). Die Umfrage setzt keine Merkmale
      und ändert keinen Kontakt: Was hier steht, kann jeder mit fremder Adresse getippt haben.
    - Antwort immer gleich, egal ob die Adresse schon dabei ist. Eine Nachricht aufs Handy über ntfy.
-   - Danke-Mail nach dem Absenden (umfrageDanke in src/lib/mail-html.ts): nur bei der ersten Teilnahme einer Adresse.
+   - Danke-Mail nach dem Absenden (umfrageDanke in src/lib/mail-html.ts): nur bei der ersten Teilnahme eines Postfachs,
+     name+1@… und n.a.me@gmail.com zählen als dasselbe (postfach in src/lib/umfrage-pruefen.ts).
      Ohne Werbung und ohne getippten Text, so taugt sie nicht als Mailschleuder für Fremde.
    - Botschutz wie bei allen Formularen: unsichtbares Feld, Stempel, Obergrenze je Absender (src/lib/botschutz.ts).
    Mehrfach-Teilnahmen bleiben gespeichert. Bei der Auslosung zählt jede Adresse einmal.
@@ -30,7 +31,8 @@ const QUELLEN = ["newsletter", "linkedin", "instagram", "akademie", "kunde", "di
 
 /* Obergrenze für Danke-Mails über alle Absender, wie bei den Bestätigungsmails (anmeldung.ts). Je Absender begrenzt schon
    der Stempel (siegel.ts, 30 je Stunde). Darüber geht keine Mail raus, die Teilnahme zählt trotzdem.
-   ponytail: gezählt werden die Teilnahmen der letzten Stunde, nicht die Mails. Reicht, solange jede Adresse nur eine bekommt. */
+   ponytail: gezählt werden die Teilnahmen der letzten Stunde, nicht die Mails. Das ist strenger als nötig: Wer die Grenze
+   mit vielen Teilnahmen aufbraucht, verhindert eine Stunde lang Danke-Mails, mehr nicht. */
 const DANKE_JE_STUNDE = 120;
 
 const Schema = z.object({
@@ -125,15 +127,15 @@ export async function POST(req: Request) {
           sql: `INSERT INTO umfrage_2027 (sendung, vorname, email, telefon, sprache, quelle, newsletter, antworten) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           args: [d.sendung, d.vorname, d.email, tel.nummer, d.sprache, d.quelle, d.newsletter ? 1 : 0, JSON.stringify(d.antworten)],
         },
-        // Für die Danke-Mail, im selben Schritt gezählt: Teilnahmen dieser Adresse (diese eingeschlossen) und aller in der letzten Stunde
-        {
-          sql: `SELECT (SELECT count(*) FROM umfrage_2027 WHERE email = ?) AS mal, (SELECT count(*) FROM umfrage_2027 WHERE erstellt_am > datetime('now', '-1 hour')) AS stunde`,
-          args: [d.email],
-        },
+        // Für die Danke-Mail, im selben Schritt: alle Adressen (diese eingeschlossen, verglichen je Postfach) und die Teilnahmen der letzten Stunde.
+        // ponytail: liest jedes Mal alle Adressen, bei ein paar hundert Teilnahmen egal. Bei vielen tausend: eigene Spalte „postfach“ mit Index.
+        `SELECT email, (SELECT count(*) FROM umfrage_2027 WHERE erstellt_am > datetime('now', '-1 hour')) AS stunde FROM umfrage_2027`,
       ],
       "write",
     );
-    danke = Number(zahl?.rows[0]?.mal) === 1 && Number(zahl?.rows[0]?.stunde) <= DANKE_JE_STUNDE;
+    const zeilen = zahl?.rows ?? [];
+    const mal = zeilen.filter((zeile) => postfach(String(zeile.email)) === postfach(d.email)).length;
+    danke = mal === 1 && Number(zeilen[0]?.stunde) <= DANKE_JE_STUNDE;
   } catch (err) {
     console.error("[umfrage] Speichern gescheitert:", err);
     return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });

@@ -14,6 +14,15 @@ const auswahl = (werte: readonly string[]) => z.enum(werte as [string, ...string
 const offen = (max: number) =>
   z.object({ text: z.string().trim().max(max), sekunden: z.number().int().min(1).max(200).optional(), tonFehler: z.literal(true).optional() }).strict();
 
+/** Ein Postfach in einer Schreibweise: ohne „+zusatz“, bei Gmail ohne Punkte, googlemail.com wie gmail.com.
+ *  Für die Danke-Mail (eine je Postfach): Sonst bekäme dasselbe Postfach über name+1@…, name+2@… oder n.a.me@gmail.com
+ *  für jede Schreibweise eine eigene. Die Adresse kommt schon klein geschrieben und geprüft herein (FELDER.email). */
+export function postfach(email: string): string {
+  const [lokal = "", domain = ""] = email.split("@");
+  const kern = lokal.split("+")[0];
+  return domain === "gmail.com" || domain === "googlemail.com" ? `${kern.replaceAll(".", "")}@gmail.com` : `${kern}@${domain}`;
+}
+
 export function antwortenSchema(fragen: readonly Frage[], themen: readonly string[]) {
   const felder: Record<string, z.ZodType> = {};
   for (const f of fragen) {

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { FRAGEN, THEMEN, UMFRAGE, sichtbar, umfrageLaeuft } from "../components/umfrage/fragen.ts";
 import { UMFRAGE_EN } from "../components/umfrage/fragen.en.ts";
-import { antwortenSchema } from "./umfrage-pruefen.ts";
+import { antwortenSchema, postfach } from "./umfrage-pruefen.ts";
 
 const schema = antwortenSchema(FRAGEN, THEMEN);
 const wert = (o) => (typeof o === "string" ? o : o[0]);
@@ -58,6 +58,13 @@ test("Folgefragen erscheinen nur, wenn sie passen", () => {
   assert.equal(sichtbar(frage("kuendigen_warum"), { kuendigen: { text: "  " } }), false);
   assert.equal(sichtbar(frage("kuendigen_warum"), { kuendigen: { text: "Canva" } }), true);
   assert.equal(sichtbar(frage("zuerst"), { themen: [] }), false);
+});
+
+test("Danke-Mail: eine je Postfach, auch über name+zusatz@ und Gmail-Punkte", () => {
+  assert.equal(postfach("anna+umfrage@firma.de"), "anna@firma.de");
+  assert.equal(postfach("a.n.na+2@googlemail.com"), postfach("anna@gmail.com"));
+  assert.notEqual(postfach("a.nna@firma.de"), postfach("anna@firma.de"), "Punkte zählen außerhalb von Gmail");
+  assert.notEqual(postfach("anna@gmail.com"), postfach("bert@gmail.com"));
 });
 
 test("Am 18.1.2027 ist die Umfrage zu", () => {
