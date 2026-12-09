@@ -28,7 +28,7 @@ export const runtime = "nodejs";
    Mehrfach-Teilnahmen bleiben gespeichert. Bei der Auslosung zählt jede Adresse einmal.
    ──────────────────────────────────────────────────────────────────────────── */
 
-const QUELLEN = ["newsletter", "linkedin", "instagram", "akademie", "kunde", "direkt"] as const;
+const QUELLEN = ["newsletter", "linkedin", "instagram", "akademie", "kunde", "skool", "direkt"] as const;
 
 /* Obergrenze für Danke-Mails über alle Absender, wie bei den Bestätigungsmails (anmeldung.ts). Je Absender begrenzt schon
    der Stempel (siegel.ts, 30 je Stunde). Darüber geht keine Mail raus, die Teilnahme zählt trotzdem. */

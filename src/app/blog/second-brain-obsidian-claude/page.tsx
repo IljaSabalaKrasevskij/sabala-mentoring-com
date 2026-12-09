@@ -429,11 +429,11 @@ export default function SecondBrainObsidianClaudePage() {
           <div className="relative overflow-hidden rounded-[2.5rem] border border-refined-gold/40 bg-[#2E2B26] p-10 md:p-16">
             <div className="mb-4 flex items-center gap-3">
               <Sparkles className="h-5 w-5 text-gold-light" aria-hidden />
-              <span className="font-mono text-[13px] uppercase tracking-widest text-gold-light">Live-Kurs ab 27. November</span>
+              <span className="font-mono text-[13px] uppercase tracking-widest text-gold-light">Live-Kurs per Zoom</span>
             </div>
             <h2 className="mb-6 font-instrument text-3xl text-white md:text-4xl">Dein Second Brain, gemeinsam eingerichtet.</h2>
             <p className="mb-8 max-w-[640px] font-satoshi text-lg leading-relaxed text-[#E9E4DA]">
-              Im Kurs richten wir dein Second Brain zusammen ein, mit Obsidian, Gemini Notebook und Claude Code: zwei Live-Workshops und eine Fragestunde, höchstens sechs Plätze. Er startet am 27. November, zum letzten Mal in diesem Jahr.
+              Im Kurs richten wir dein Second Brain zusammen ein, mit Obsidian, Gemini Notebook und Claude Code: zwei Live-Workshops und eine Fragestunde, höchstens sechs Plätze. Den nächsten Termin erfährst du zuerst, wenn du dich auf der Kursseite einträgst.
             </p>
             <Link href="/akademie" className="inline-flex items-center justify-center rounded-full bg-gold-light px-8 py-4 font-satoshi text-[16px] font-semibold text-deep-charcoal transition-colors hover:bg-white">
               Zur Kursseite
