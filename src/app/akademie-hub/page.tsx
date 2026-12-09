@@ -44,8 +44,9 @@ export default function AkademieHubPage() {
   return (
     <main className="flex-1">
       <AcademyHero />
-      <WorkshopHinweis />
+      {/* Umfrage vor dem Workshop-Hinweis: Iljas Wunsch vom 9.12.2026 */}
       <UmfrageHinweis />
+      <WorkshopHinweis />
       <SpecialOfferHinweis />
       <AcademyLevels />
       <CourseGrid />
