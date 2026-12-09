@@ -17,18 +17,6 @@ export type Cohort = {
 export const COHORTS: Cohort[] = [
   // Historie steht im Vault, nicht hier. Diese Liste zeigt ausschliesslich buchbare Laeufe.
   // Leere Liste = Warteliste: /akademie zeigt dann statt Kauf-Knoepfen das Anmeldeformular.
-  {
-    id: "second-brain-2026-11-27",
-    start: "2026-11-27",
-    sessions: [
-      { label: "Session 1", date: "2026-11-27", time: "14:00–16:30 Uhr MEZ" },
-      { label: "Session 2", date: "2026-12-04", time: "14:00–16:30 Uhr MEZ" },
-      { label: "Q&A-Session", date: "2026-12-10", time: "17:00–18:00 Uhr MEZ" },
-    ],
-    capacity: 6,
-    checkoutUrl: "https://sabala-mentoring.thrivecart.com/ki-kurs-claude-memorysystem-nov-26/",
-    status: "offen",
-  },
 ];
 
 export const BUCHBAR = COHORTS.length > 0;
