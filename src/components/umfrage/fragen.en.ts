@@ -26,7 +26,7 @@ export const UMFRAGE_EN = {
       ["Who can take part", "Everyone who submits the survey by 17 January 2027, 11:59 pm CET, with a valid email address. You must be at least 18 years old. Each person can take part once. Taking part is free and does not depend on a purchase."],
       ["The prizes", "1st prize: a {1} voucher. 2nd prize: a {2} voucher. 3rd prize: a {3} voucher. The vouchers are valid for all AI trainings of the Sabala KI-Akademie (my AI academy) until 31 December 2027. They cannot be paid out in cash."],
       ["The draw", "On 18 January 2027 I’ll draw the winners at random from all valid entries and email them. If a winner doesn’t reply within 14 days, I’ll draw that prize again."],
-      ["Your data", "I use your details for the survey results, the draw and to notify the winners. You only get my AI updates if you tick the box and confirm by email. More in the privacy policy on sabala-mentoring.com (in German)."],
+      ["Your data", "I use your details for the survey results, the draw, a confirmation email and to notify the winners. You only get my AI updates if you tick the box and confirm by email. More in the privacy policy on sabala-mentoring.com (in German)."],
       ["Anything else", "Anyone who gives false details or takes part more than once can be excluded. The prize draw is not connected to Instagram, Facebook or LinkedIn and is not sponsored or run by them."],
     ] as const,
   },

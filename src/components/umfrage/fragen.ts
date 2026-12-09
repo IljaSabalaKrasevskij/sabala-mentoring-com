@@ -54,7 +54,7 @@ export const UMFRAGE = {
       ["Wer mitmacht", "Alle, die die Umfrage bis zum 17.1.2027 um 23:59 Uhr (MEZ) abschicken und eine gültige E-Mail-Adresse angeben. Du musst mindestens 18 Jahre alt sein. Jede Person kann einmal teilnehmen. Die Teilnahme kostet nichts und hängt nicht von einem Kauf ab."],
       ["Die Gewinne", "1. Preis: ein Gutschein über {1}. 2. Preis: ein Gutschein über {2}. 3. Preis: ein Gutschein über {3}. Die Gutscheine gelten für alle KI-Trainings der Sabala KI-Akademie und sind bis zum 31.12.2027 einlösbar. Eine Auszahlung in Geld ist nicht möglich."],
       ["Auslosung", "Am 18.1.2027 lose ich die Gewinner per Zufall aus allen gültigen Teilnahmen aus und schreibe ihnen eine Mail. Meldet sich jemand nicht innerhalb von 14 Tagen, lose ich diesen Preis neu aus."],
-      ["Deine Daten", "Deine Angaben nutze ich für die Auswertung der Umfrage, für die Auslosung und um die Gewinner zu benachrichtigen. Meine KI-Updates bekommst du nur, wenn du das Häkchen setzt und es per Mail bestätigst. Mehr in der Datenschutzerklärung auf sabala-mentoring.com."],
+      ["Deine Daten", "Deine Angaben nutze ich für die Auswertung der Umfrage, für die Auslosung, für eine Bestätigung per Mail und um die Gewinner zu benachrichtigen. Meine KI-Updates bekommst du nur, wenn du das Häkchen setzt und es per Mail bestätigst. Mehr in der Datenschutzerklärung auf sabala-mentoring.com."],
       ["Sonst noch", "Wer falsche Angaben macht oder mehrfach teilnimmt, kann ausgeschlossen werden. Das Gewinnspiel hat nichts mit Instagram, Facebook oder LinkedIn zu tun und wird von ihnen weder gesponsert noch betreut."],
     ] as const,
   },

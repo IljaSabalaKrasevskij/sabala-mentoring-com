@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { FRAGEN, THEMEN, umfrageLaeuft } from "@/components/umfrage/fragen";
 import { FELDER, eingabePruefen, einwilligungStarten } from "@/lib/anmeldung";
 import { ipAus, jsonAus, siegelAbsage, siegelPruefen } from "@/lib/botschutz";
 import { getClient } from "@/lib/leads";
+import { umfrageDankeSenden } from "@/lib/mail";
 import { TELEFON_MELDUNG, telefonPruefen, type TelefonFehler } from "@/lib/telefon";
 import { antwortenSchema } from "@/lib/umfrage-pruefen";
 
@@ -19,11 +20,18 @@ export const runtime = "nodejs";
    - Newsletter nur mit Häkchen und nur über die Bestätigungsmail (src/lib/anmeldung.ts). Die Umfrage setzt keine Merkmale
      und ändert keinen Kontakt: Was hier steht, kann jeder mit fremder Adresse getippt haben.
    - Antwort immer gleich, egal ob die Adresse schon dabei ist. Eine Nachricht aufs Handy über ntfy.
+   - Danke-Mail nach dem Absenden (umfrageDanke in src/lib/mail-html.ts): nur bei der ersten Teilnahme einer Adresse.
+     Ohne Werbung und ohne getippten Text, so taugt sie nicht als Mailschleuder für Fremde.
    - Botschutz wie bei allen Formularen: unsichtbares Feld, Stempel, Obergrenze je Absender (src/lib/botschutz.ts).
    Mehrfach-Teilnahmen bleiben gespeichert. Bei der Auslosung zählt jede Adresse einmal.
    ──────────────────────────────────────────────────────────────────────────── */
 
 const QUELLEN = ["newsletter", "linkedin", "instagram", "akademie", "kunde", "direkt"] as const;
+
+/* Obergrenze für Danke-Mails über alle Absender, wie bei den Bestätigungsmails (anmeldung.ts). Je Absender begrenzt schon
+   der Stempel (siegel.ts, 30 je Stunde). Darüber geht keine Mail raus, die Teilnahme zählt trotzdem.
+   ponytail: gezählt werden die Teilnahmen der letzten Stunde, nicht die Mails. Reicht, solange jede Adresse nur eine bekommt. */
+const DANKE_JE_STUNDE = 120;
 
 const Schema = z.object({
   sprache: z.enum(["de", "en"]),
@@ -108,17 +116,24 @@ export async function POST(req: Request) {
 
   const db = getClient();
   if (!db) return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
+  let danke = false;
   try {
-    await db.batch(
+    const [, , zahl] = await db.batch(
       [
         TABELLE,
         {
           sql: `INSERT INTO umfrage_2027 (sendung, vorname, email, telefon, sprache, quelle, newsletter, antworten) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           args: [d.sendung, d.vorname, d.email, tel.nummer, d.sprache, d.quelle, d.newsletter ? 1 : 0, JSON.stringify(d.antworten)],
         },
+        // Für die Danke-Mail, im selben Schritt gezählt: Teilnahmen dieser Adresse (diese eingeschlossen) und aller in der letzten Stunde
+        {
+          sql: `SELECT (SELECT count(*) FROM umfrage_2027 WHERE email = ?) AS mal, (SELECT count(*) FROM umfrage_2027 WHERE erstellt_am > datetime('now', '-1 hour')) AS stunde`,
+          args: [d.email],
+        },
       ],
       "write",
     );
+    danke = Number(zahl?.rows[0]?.mal) === 1 && Number(zahl?.rows[0]?.stunde) <= DANKE_JE_STUNDE;
   } catch (err) {
     console.error("[umfrage] Speichern gescheitert:", err);
     return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
@@ -129,5 +144,7 @@ export async function POST(req: Request) {
     : undefined;
   const a = d.antworten as Record<string, unknown>;
   await melden(`${d.vorname} (${d.sprache}, über ${d.quelle})\n${d.email}\nSparring: ${a.sparring ?? "keine Angabe"}`);
+  // Erst nach der Antwort: Das Danke auf der Seite kommt sofort, auch wenn der Mailserver trödelt. Fehler landen nur im Protokoll.
+  if (danke) after(() => umfrageDankeSenden(d.email, d.sprache === "en").catch((err) => console.error("[umfrage] Danke-Mail gescheitert:", err)));
   return NextResponse.json({ ok: true, ...(bestaetigung && { bestaetigung }) });
 }

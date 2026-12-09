@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { EINWILLIGUNG_TEXT } from "@/lib/einwilligung-text";
 import { wahlFuerMail, type Wahl } from "@/components/skill-pakete/daten";
-import { anlassVon, bestaetigungHtml, bestaetigungText, downloadHtml, downloadText, downloadVon, skillPaketeDownload, streckenHtml, streckenText } from "@/lib/mail-html";
+import { anlassVon, bestaetigungHtml, bestaetigungText, downloadHtml, downloadText, downloadVon, skillPaketeDownload, streckenHtml, streckenText, umfrageDanke } from "@/lib/mail-html";
 import type { StreckenMail } from "@/lib/strecken";
 
 /* ──────────────────────────────────────────────────────────────────────────
@@ -84,5 +84,12 @@ export async function downloadSenden(an: string, quelle: string, wahl?: Wahl | n
   const m = downloadMail(quelle, wahl);
   if (!m || !mailBereit()) return false;
   await senden(an, m);
+  return true;
+}
+
+/** Die Danke-Mail nach der Umfrage (umfrageDanke in mail-html.ts). false: kein Postfach. Wirft, wenn der Mailserver ablehnt. */
+export async function umfrageDankeSenden(an: string, en: boolean): Promise<boolean> {
+  if (!mailBereit()) return false;
+  await senden(an, umfrageDanke(en));
   return true;
 }

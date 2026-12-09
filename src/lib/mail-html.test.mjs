@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { anlassVon, bestaetigungHtml, bestaetigungText, downloadHtml, downloadText, downloadVon, skillPaketeDownload } from "./mail-html.ts";
+import { anlassVon, bestaetigungHtml, bestaetigungText, downloadHtml, downloadText, downloadVon, skillPaketeDownload, umfrageDanke } from "./mail-html.ts";
 import { wahlFuerMail, wahlLesen } from "../components/skill-pakete/daten.ts";
+import { UMFRAGE } from "../components/umfrage/fragen.ts";
 
 const LINK = "https://sabala-mentoring.com/api/newsletter/bestaetigen?t=abc_DEF-123";
 const WORTLAUT = "Ja, ich will den Sabala Newsletter & mehr.";
@@ -126,4 +127,24 @@ test("Skill-Pakete: Jede Wahl bekommt ihre eigene Download-Mail, nur mit festen 
     assert.ok(!/[–—]/.test(h + t), "keine Gedankenstriche");
   }
   assert.ok(downloadText(drei).includes("Hier lädst du sie herunter:") && downloadText(eins).includes("Hier lädst du es herunter:"));
+});
+
+test("Danke-Mail nach der Umfrage: Deutsch und Englisch, Preise und Datum wie im Gewinnspiel, keine Werbung", () => {
+  for (const en of [false, true]) {
+    const { betreff, html: h, text: t } = umfrageDanke(en);
+    for (const s of [h, t]) {
+      for (const p of UMFRAGE.gewinnspiel.preise) assert.ok(s.includes(en ? `€${p}` : `${p} €`), `Preis ${p}`);
+      assert.ok(s.includes(en ? "18 January 2027" : "18. Januar 2027"), "Tag der Auslosung");
+      assert.ok(s.includes("SABALA MENTORING LLC, 30 N Gould St Ste N, Sheridan, WY 82801, USA") && s.includes(en ? "All the best," : "Alles Liebe,"));
+      assert.ok(!/[–—]/.test(s) && !s.includes("undefined"), "keine Gedankenstriche, nichts fehlt");
+      for (const werbung of ["Akademie", "akademie", "Sparring", "Newsletter", "Training", "linkedin.com", "instagram.com"]) assert.ok(!s.includes(werbung), werbung);
+    }
+    assert.ok(h.includes(`<title>${betreff}</title>`) && h.includes(`<html lang="${en ? "en" : "de"}">`));
+    for (const z of [...h.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1])) {
+      assert.ok(z.startsWith("https://sabala-mentoring.com/") || z === "mailto:sabala@sabala-mentoring.com", z);
+    }
+    const groessen = [...h.matchAll(/font-size:\s*([\d.]+)px/g)].map((m) => Number(m[1])).filter((g) => g > 1);
+    assert.ok(Math.min(...groessen) >= 12, `kleinste Schrift ${Math.min(...groessen)} px`);
+  }
+  assert.ok(html.includes('<html lang="de">') && html.includes("Alles Liebe,") && html.includes(">Impressum</a>"), "alle anderen Mails bleiben deutsch");
 });
