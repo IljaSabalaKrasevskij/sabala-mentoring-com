@@ -176,17 +176,12 @@
 
   /* Anfang und Ende */
   .u-intro { display: grid; gap: 18px }
-  @media (min-width: 1100px) { .u-buehne:has(.u-intro) { padding-top: clamp(12px, 2vh, 22px) } .u-intro { gap: 13px } .u-intro .u-fakten { display: none } }
+  @media (min-width: 1100px) { .u-buehne:has(.u-intro) { padding-top: clamp(12px, 2vh, 22px) } .u-intro { gap: 13px } }
   .u-kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--u-gold-text) }
   .u-titel { font: 700 clamp(36px, 8.6vw, 46px)/1.05 var(--u-serif); letter-spacing: -.015em; outline: none; text-wrap: balance }
   @media (min-width: 1100px) { .u-titel { font-size: clamp(40px, 3.1vw, 48px) } }
   .u-lead { font-size: 18px; line-height: 1.55; max-width: 58ch }
-  .u-fakten { list-style: none; display: flex; flex-wrap: wrap; gap: 8px }
-  .u-fakten li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; background: var(--u-flaeche); border: 1px solid var(--u-linie); font-size: 15px; font-weight: 500; line-height: 1.3 }
-  .u-fakten li span { width: 28px; height: 28px; border-radius: 50%; background: var(--u-gold-zart); color: var(--u-gold-text); display: grid; place-items: center; flex: none }
-  .u-fakten svg { width: 16px; height: 16px }
-  /* Die Reise: sieben Kapitel auf einer Goldlinie */
-  .u-reise-titel { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--u-text2) }
+  /* Die Reise: sieben Kapitel auf einer Goldlinie (auf der Danke-Folie) */
   .u-reise { list-style: none; position: relative; display: flex; justify-content: space-between; max-width: 430px; margin-top: 10px; padding: 5px 6px }
   .u-reise::before { content: ""; position: absolute; left: 28px; right: 28px; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, var(--u-gold), var(--u-gold-hell) 60%, var(--u-linie)) }
   .u-reise li { position: relative; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 3px var(--u-canvas), 0 0 0 4.5px var(--u-gold-hell); animation: u-auftauchen .5s var(--u-weich) backwards; animation-delay: calc(var(--i, 0) * 70ms + .15s) }
@@ -213,6 +208,30 @@
   .u-lostopf { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--u-gold-zart); border: 1px solid rgb(184 150 62 / .35); font-size: 15.5px; line-height: 1.45 }
   .u-lostopf i { width: 30px; height: 30px }
   .u-lostopf svg { width: 17px; height: 17px }
+  /* Erste Folie: was du davon hast, drei Zeilen in der Gutschein-Karte */
+  .u-nutzen { list-style: none; gap: 0; padding: 6px 20px }
+  .u-nutzen li { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 16px; padding: 14px 0 }
+  .u-nutzen li + li { border-top: 1px solid rgb(184 150 62 / .28) }
+  .u-nutzen i { width: 46px; height: 46px; border-radius: 50%; background: var(--u-gold); color: var(--u-text); display: grid; place-items: center }
+  .u-nutzen svg { width: 23px; height: 23px }
+  .u-nutzen b { display: block; font: 700 20px/1.25 var(--u-serif); text-wrap: balance }
+  .u-nutzen em { font-style: normal; font-size: 1.3em; line-height: 1; color: var(--u-gold-text); font-variant-numeric: lining-nums }
+  .u-nutzen span { display: block; margin-top: 3px; font-size: 16.5px; line-height: 1.4; color: var(--u-text2); text-wrap: balance }
+  .u-frist { font-size: 15.5px; color: var(--u-text2) }
+  .u-lead:has(+ .u-nutzen) { font-weight: 500; text-wrap: balance }
+  /* Am Laptop steht der Inhalt mittig zwischen Kopf und Knopf. margin auto statt align-content: Wird es zu hoch, fehlt oben nichts. */
+  @media (min-width: 1100px) {
+    .u-buehne:has(.u-nutzen) { display: flex; flex-direction: column }
+    .u-buehne:has(.u-nutzen) > .u-intro { margin-block: auto }
+  }
+  @media (max-width: 599px) {
+    .u-nutzen { padding: 4px 16px }
+    .u-nutzen li { grid-template-columns: 40px 1fr; gap: 14px }
+    .u-nutzen i { width: 40px; height: 40px }
+    .u-nutzen svg { width: 20px; height: 20px }
+    .u-nutzen b { font-size: 18.5px }
+    .u-nutzen span { font-size: 16px }
+  }
   /* Siegel mit dem Hauptgewinn auf dem Porträt am Anfang. Am Laptop unter dem Menü-Knopf, am Handy als Sticker auf der Bildecke. */
   .u-siegel { position: absolute; z-index: 3; top: 92px; right: 24px; width: 120px; height: 120px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 2px; text-align: center; color: var(--u-text); background: radial-gradient(circle at 30% 25%, #F3DEA4, var(--u-gold-hell) 45%, var(--u-gold)); box-shadow: 0 10px 24px rgb(46 43 38 / .28), inset 0 0 0 4px rgb(255 255 255 / .3), inset 0 0 0 5px rgb(138 106 31 / .35); transform: rotate(-8deg); animation: u-siegel .6s var(--u-weich) .35s backwards }
   .u-siegel small { font-size: 13.5px; font-weight: 700; line-height: 1.1 }
@@ -239,6 +258,8 @@
     .u-titel { font-size: 38px }
     .u-lead { font-size: 16.5px; line-height: 1.5 }
     .u-gewinn { padding: 14px 16px 12px; gap: 8px }
+    .u-nutzen { padding: 2px 18px; gap: 0 }
+    .u-nutzen li { padding: 11px 0 }
     .u-preise li:first-child b { font-size: 36px }
     .u-fuss { padding: 10px 0 12px }
   }

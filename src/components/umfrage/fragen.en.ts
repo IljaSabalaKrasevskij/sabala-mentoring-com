@@ -12,13 +12,18 @@ type Texte = {
 
 export const UMFRAGE_EN = {
   titel: "AI in Everyday Business 2027",
-  intro:
-    "How does your day with AI really go? Which tools do you pay for, what annoys you, and what would you love to build yourself? I want to know exactly, so that in 2027 I teach the trainings that truly help you.",
+  intro: "Give me 5 minutes. Here’s what’s in it for you:",
+  nutzen: [
+    ["Win up to {1}", "Three vouchers for my AI academy"],
+    ["You get the results first", "How others use AI and what they pay for it."],
+    ["Help decide what I teach in 2027", "What most people need becomes an AI training."],
+  ] as const,
   einwilligungStimme:
     "Your voice message is stored in the EU and transcribed on Ilja’s computer in Tbilisi by a program that works without internet. It is deleted after 30 days at the latest. Ilja’s AI assistant Claude (Anthropic, USA) also reads the transcript, but only Ilja hears your voice.",
   gewinnspiel: {
     titel: "Three vouchers for my AI academy",
     satz: "I’ll draw them among everyone who takes part by 17 January 2027. Valid for all my AI trainings.",
+    frist: "Take part by 17 January 2027",
     lostopf: "When you submit, you’re in the draw for the three vouchers.",
     danke: "On 18 January 2027 I’ll draw the three vouchers. Winners get an email from me.",
     bedingungen: [
