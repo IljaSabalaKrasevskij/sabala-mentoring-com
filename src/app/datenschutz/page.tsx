@@ -417,8 +417,9 @@ export default function DatenschutzPage() {
               Wir verarbeiten dabei Ihre Antworten, Ihre freiwilligen Texte und Sprachnachrichten, Ihren
               Vornamen, Ihre E-Mail-Adresse, Ihre Telefonnummer, die gewählte Sprache, über welchen Link
               Sie gekommen sind, und den Zeitpunkt der Teilnahme. Wir nutzen die Angaben, um die Umfrage
-              auszuwerten und damit unsere Trainings für 2027 zu planen, um Ihnen die Auswertung zu
-              schicken und um die Gutscheine zu verlosen. Wer gewinnt, erfährt es per E-Mail.
+              auszuwerten und damit unsere Trainings für 2027 zu planen, um Ihnen Ihre Teilnahme per
+              E-Mail zu bestätigen, um Ihnen die Auswertung zu schicken und um die Gutscheine zu verlosen.
+              Wer gewinnt, erfährt es per E-Mail.
               Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Teilnahme nach den Teilnahmebedingungen, die
               Sie in der Umfrage aufrufen können).
             </p>

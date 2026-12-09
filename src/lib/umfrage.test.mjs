@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { FRAGEN, THEMEN, UMFRAGE, sichtbar, umfrageLaeuft } from "../components/umfrage/fragen.ts";
 import { UMFRAGE_EN } from "../components/umfrage/fragen.en.ts";
-import { antwortenSchema, postfach } from "./umfrage-pruefen.ts";
+import { createClient } from "@libsql/client";
+import { antwortenSchema, DANKE_TABELLEN, DANKE_VORMERKEN, postfach } from "./umfrage-pruefen.ts";
 
 const schema = antwortenSchema(FRAGEN, THEMEN);
 const wert = (o) => (typeof o === "string" ? o : o[0]);
@@ -65,6 +66,20 @@ test("Danke-Mail: eine je Postfach, auch über name+zusatz@ und Gmail-Punkte", (
   assert.equal(postfach("a.n.na+2@googlemail.com"), postfach("anna@gmail.com"));
   assert.notEqual(postfach("a.nna@firma.de"), postfach("anna@firma.de"), "Punkte zählen außerhalb von Gmail");
   assert.notEqual(postfach("anna@gmail.com"), postfach("bert@gmail.com"));
+});
+
+test("Danke-Mail: vorgemerkt wird ein neues Postfach, höchstens so viele je Stunde (SQLite im Speicher)", async () => {
+  const db = createClient({ url: ":memory:" });
+  const vormerken = async (email, jeStunde = 120) =>
+    (await db.batch([...DANKE_TABELLEN, { sql: DANKE_VORMERKEN, args: [postfach(email), jeStunde] }], "write")).at(-1).rowsAffected === 1;
+  assert.equal(await vormerken("anna@gmail.com"), true);
+  assert.equal(await vormerken("a.n.na+2@googlemail.com"), false, "dasselbe Postfach");
+  assert.equal(await vormerken("bert@firma.de", 3), true);
+  assert.equal(await vormerken("carla@firma.de", 3), true);
+  assert.equal(await vormerken("dora@firma.de", 3), false, "Stunde voll");
+  await db.execute("UPDATE umfrage_2027_danke SET am = datetime('now', '-2 hours')");
+  assert.equal(await vormerken("dora@firma.de", 3), true, "neue Stunde, und dora war noch nicht vorgemerkt");
+  assert.equal(await vormerken("anna@gmail.com", 3), false, "einmal bleibt einmal");
 });
 
 test("Am 18.1.2027 ist die Umfrage zu", () => {

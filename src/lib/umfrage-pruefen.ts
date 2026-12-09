@@ -23,6 +23,18 @@ export function postfach(email: string): string {
   return domain === "gmail.com" || domain === "googlemail.com" ? `${kern.replaceAll(".", "")}@gmail.com` : `${kern}@${domain}`;
 }
 
+/* Wer schon eine Danke-Mail bekommen hat, je Postfach eine Zeile (route.ts, im selben Schritt wie das Speichern).
+   Der Schlüssel macht „eine je Postfach“ zur Regel der Datenbank, der Index hält die Zählung je Stunde klein:
+   Keine Anfrage liest die ganze Tabelle, egal wie voll sie wird. Vormerken klappt nur für ein neues Postfach und nur,
+   solange die Stunde nicht voll ist (Argumente: Postfach, Obergrenze je Stunde). Als Text hier, damit umfrage.test.mjs
+   es gegen SQLite prüfen kann. ponytail: Scheitert der Versand, bleibt das Postfach vorgemerkt, eine zweite Teilnahme
+   bringt dann keine Mail. */
+export const DANKE_TABELLEN = [
+  `CREATE TABLE IF NOT EXISTS umfrage_2027_danke (postfach TEXT PRIMARY KEY, am TEXT NOT NULL DEFAULT (datetime('now')))`,
+  `CREATE INDEX IF NOT EXISTS umfrage_2027_danke_am ON umfrage_2027_danke (am)`,
+];
+export const DANKE_VORMERKEN = `INSERT OR IGNORE INTO umfrage_2027_danke (postfach) SELECT ? WHERE (SELECT count(*) FROM umfrage_2027_danke WHERE am > datetime('now', '-1 hour')) < ?`;
+
 export function antwortenSchema(fragen: readonly Frage[], themen: readonly string[]) {
   const felder: Record<string, z.ZodType> = {};
   for (const f of fragen) {
