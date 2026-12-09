@@ -37,8 +37,13 @@ export const umfrageLaeuft = (jetzt = Date.now()) => jetzt <= ENDE;
 
 export const UMFRAGE = {
   titel: "KI im Business-Alltag 2027",
-  intro:
-    "Wie läuft dein Alltag mit KI wirklich? Für welche Programme zahlst du, was nervt dich, und was würdest du am liebsten selbst bauen? Ich will es genau wissen, damit ich 2027 die Trainings mache, die dir wirklich helfen.",
+  // Erste Folie: ein Satz, dann drei Vorteile. {1} {2} {3} stehen für die Preise im Gewinnspiel.
+  intro: "Nimm dir 5 Minuten. Das bekommst du dafür:",
+  nutzen: [
+    ["Gewinne bis zu {1}", "Drei Gutscheine für meine KI-Akademie"],
+    ["Die Auswertung bekommst du zuerst", "Wie andere KI nutzen und was sie dafür zahlen."],
+    ["Du bestimmst mit, was ich 2027 beibringe", "Was die meisten brauchen, wird ein KI-Training."],
+  ] as const,
   // Steht vor der ersten Aufnahme. Gleicher Wortlaut wie bei der Annahme-Stelle (Fassung 1), dort wird die Zustimmung mit Zeit gespeichert.
   einwilligungStimme:
     "Deine Sprachnachricht wird in der EU gespeichert und auf Iljas Rechner in Tbilisi abgetippt, von einem Programm, das ohne Internet arbeitet. Spätestens nach 30 Tagen ist sie gelöscht. Den abgetippten Text liest auch Iljas KI-Assistent Claude (Anthropic, USA), deine Stimme hört nur Ilja.",
@@ -47,6 +52,7 @@ export const UMFRAGE = {
     preise: [150, 50, 25] as const,
     titel: "Drei Gutscheine für meine KI-Akademie",
     satz: "Ich verlose sie unter allen, die bis 17.1.2027 mitmachen. Einlösbar in allen meinen KI-Trainings.",
+    frist: "Mitmachen bis 17.1.2027",
     lostopf: "Mit dem Absenden bist du im Lostopf für die drei Gutscheine.",
     danke: "Am 18.1.2027 lose ich die drei Gutscheine aus. Wer gewinnt, bekommt eine Mail von mir.",
     bedingungen: [

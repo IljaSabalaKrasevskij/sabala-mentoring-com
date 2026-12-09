@@ -35,8 +35,7 @@ type Kontakt = { vorname: string; email: string; telefon: string; newsletter: bo
 const TX = {
   de: {
     marke: "Umfrage 2027", kicker: "Umfrage für Selbständige und Unternehmer",
-    antippen: "Fast alles zum Antippen", sprachnachricht: "Auch per Sprachnachricht", auswertungZuerst: "Die Auswertung bekommst du zuerst",
-    kurzeTeile: (n: number) => `${n} kurze Teile, rund 5 Minuten`, teileListe: (n: number, l: string) => `${n} Teile: ${l}`,
+    teileListe: (n: number, l: string) => `${n} Teile: ${l}`,
     teilVon: (t: number, n: number) => `Teil ${t} von ${n}`, frage: (n: number) => `Frage ${n}`,
     zurueck: "Zurück", weiter: "Weiter", los: "Los geht's", absenden: "Absenden", senden: "Wird gesendet …", oder: "oder",
     vonOben: "Eine Umfrage von", rolle: "KI-Trainer, Sabala Mentoring", dankVon: "Danke von", ersteAuswertung: "Die Auswertung bekommst du als Erstes.",
@@ -58,8 +57,7 @@ const TX = {
   },
   en: {
     marke: "Survey 2027", kicker: "A survey for freelancers and business owners",
-    antippen: "Mostly just a tap", sprachnachricht: "Voice messages welcome", auswertungZuerst: "You get the results first",
-    kurzeTeile: (n: number) => `${n} short parts, about 5 minutes`, teileListe: (n: number, l: string) => `${n} parts: ${l}`,
+    teileListe: (n: number, l: string) => `${n} parts: ${l}`,
     teilVon: (t: number, n: number) => `Part ${t} of ${n}`, frage: (n: number) => `Question ${n}`,
     zurueck: "Back", weiter: "Next", los: "Let's go", absenden: "Submit", senden: "Sending …", oder: "or",
     vonOben: "A survey by", rolle: "AI trainer, Sabala Mentoring", dankVon: "Thank you from", ersteAuswertung: "You’ll get the results first.",
@@ -106,7 +104,8 @@ const ICON = {
   pause: <Svg voll><rect x="7" y="5" width="3.5" height="14" rx="1" /><rect x="13.5" y="5" width="3.5" height="14" rx="1" /></Svg>,
   check: <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>,
   weg: <Svg><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" /></Svg>,
-  tipp: <Svg><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5.2-3l-2.1-3.7a1.5 1.5 0 0 1 2.6-1.5L9 14" /></Svg>,
+  auswertung: <Svg><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" /></Svg>,
+  training: <Svg><path d="M21.4 10.9a1 1 0 0 0 0-1.8L12.8 5.2a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></Svg>,
   geschenk: <Svg><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" /></Svg>,
   brief: <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></Svg>,
   zurueck: <Svg><path d="M15 18l-6-6 6-6" /></Svg>,
@@ -169,7 +168,14 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
 
   const tx = TX[sprache];
   const D = sprache === "en" ? UMFRAGE_EN : UMFRAGE;
-  const euro = (n: number) => (sprache === "en" ? `€${n}` : `${n} €`);
+  const euro = (n: number) => (sprache === "en" ? `€${n}` : `${n} €`); // festes Leerzeichen: „€“ bricht nie allein um
+  /* {1} {2} {3} im Text werden zu den drei Preisen; gross hebt den Betrag als Goldzahl hervor. */
+  const mitPreisen = (t: string, gross?: boolean) =>
+    t.split(/\{(\d)\}/).map((s, i) => {
+      if (i % 2 === 0) return s;
+      const betrag = euro(UMFRAGE.gewinnspiel.preise[Number(s) - 1]);
+      return gross ? <em key={i}>{betrag}</em> : betrag;
+    });
   const anzeige = (f: Frage): Frage => (sprache === "en" ? { ...f, ...UMFRAGE_EN.fragen[f.id] } : f);
   const sichtbare = FRAGEN.filter((f) => sichtbar(f, antworten));
   const f = FRAGEN.find((x) => x.id === jetzt);
@@ -401,13 +407,16 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
           <p className="u-kicker">{tx.kicker}</p>
           <h1 className="u-titel" tabIndex={-1} data-fokus>{D.titel}</h1>
           <p className="u-lead">{D.intro}</p>
-          {gewinnKarte(false)}
-          <ul className="u-fakten">
-            <li><span>{ICON.tipp}</span>{tx.antippen}</li>
-            {annahme && <li><span>{ICON.mic}</span>{tx.sprachnachricht}</li>}
-            <li><span>{ICON.brief}</span>{tx.auswertungZuerst}</li>
+          {/* Was du davon hast: drei Zeilen in der Gutschein-Karte (u-gewinn gibt Karte und Goldkante) */}
+          <ul className="u-gewinn u-nutzen">
+            {D.nutzen.map(([titel, satz], i) => (
+              <li key={titel}>
+                <i>{[ICON.geschenk, ICON.auswertung, ICON.training][i]}</i>
+                <div><b>{mitPreisen(titel, true)}</b><span>{mitPreisen(satz)}</span></div>
+              </li>
+            ))}
           </ul>
-          <div><p className="u-reise-titel">{tx.kurzeTeile(T.length)}</p>{reise(false)}</div>
+          <p className="u-frist">{D.gewinnspiel.frist} · {bedingungen}</p>
         </div>
       );
     if (jetzt === "ende")
@@ -628,7 +637,7 @@ export default function Umfrage({ start, von, annahme }: { start: Sprache; von: 
           {D.gewinnspiel.bedingungen.map(([h, t]) => (
             <section key={h}>
               <h3>{h}</h3>
-              <p>{t.replace(/\{(\d)\}/g, (_, i) => euro(UMFRAGE.gewinnspiel.preise[Number(i) - 1]))}</p>
+              <p>{mitPreisen(t)}</p>
             </section>
           ))}
         </div>

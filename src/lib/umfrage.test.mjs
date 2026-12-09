@@ -22,6 +22,8 @@ test("Englisch hat zu jeder Frage dieselbe Form wie Deutsch", () => {
   }
   const platzhalter = (b) => b.flatMap(([, t]) => t.match(/\{\d\}/g) ?? []).sort();
   assert.deepEqual(platzhalter(UMFRAGE_EN.gewinnspiel.bedingungen), platzhalter(UMFRAGE.gewinnspiel.bedingungen));
+  const imNutzen = (n) => n.map((z) => z.join(" ").match(/\{\d\}/g));
+  assert.deepEqual(imNutzen(UMFRAGE_EN.nutzen), imNutzen(UMFRAGE.nutzen), "erste Folie: gleiche Vorteile mit gleichen Preisen");
 });
 
 test("Der Server nimmt eine volle Teilnahme an", () => {
