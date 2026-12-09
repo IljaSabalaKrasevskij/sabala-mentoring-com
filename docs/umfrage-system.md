@@ -23,6 +23,7 @@ Stand 8.12.2026. Ersetzt die alte Bedürfnis-Umfrage über ActiveCampaign. Deren
 - Turso, Tabelle `umfrage_2027`: eine Zeile pro Teilnahme. Die Antworten stehen als JSON im deutschen Wortlaut darin, auch bei englischer Teilnahme.
 - Newsletter nur mit Häkchen: Double-Opt-in über `einwilligungStarten` (Formular „Akademie-Newsletter“). Der englische Häkchen-Text ist Fassung 3 in `src/lib/einwilligung-text.ts`.
 - Bei jeder Teilnahme kommt ein Push (ntfy).
+- Danke-Mail (`umfrageDanke` in `src/lib/mail-html.ts`, DE oder EN): eine je Postfach, gemerkt in der Tabelle `umfrage_2027_danke`. `name+1@…` und Punkte in Gmail-Adressen zählen als dasselbe Postfach (`postfach()` in `src/lib/umfrage-pruefen.ts`). Höchstens 120 je Stunde über alle. Ohne Werbung und ohne Namen.
 - Sprachnachrichten gehen beim Absenden direkt aus dem Browser an die Annahme-Stelle `vorschau-feedback`, Projekt `umfrage-2027`. Sie nimmt nur Anfragen von `https://sabala-mentoring.com` an. Das Feld `sendung` verbindet die Aufnahme mit der Zeile in `umfrage_2027`. Der Einsende-Schlüssel steht nur in Vercel (Umgebungsvariable `UMFRAGE_ANNAHME_SCHLUESSEL`, Production). Fehlt er, zeigt die Umfrage kein Mikrofon.
 
 ## Pflege
@@ -31,4 +32,4 @@ Stand 8.12.2026. Ersetzt die alte Bedürfnis-Umfrage über ActiveCampaign. Deren
   `node ~/code/vorschau-feedback/werkzeug/feedback.mjs holen umfrage-2027`
 - Auswertung mit Claude: nur Antworten und Abschriften ausgeben, ohne Vorname, E-Mail und Telefon. So steht es in der Datenschutzerklärung (Abschnitt 12).
 - Auslosung am 18.1.2027 lokal per Zufall. Gleiche E-Mail-Adresse zählt einmal.
-- Spätestens am 31.12.2027 die Tabelle `umfrage_2027` und die Abschriften löschen.
+- Spätestens am 31.12.2027 die Tabellen `umfrage_2027` und `umfrage_2027_danke` und die Abschriften löschen.

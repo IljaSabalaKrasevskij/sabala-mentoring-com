@@ -29,10 +29,11 @@ const zeileMono = (t: string, farbe = GOLD) =>
   `<div style="font-family:${MONO}; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:${farbe};">${t}</div>`;
 
 /** Kopf, Inhalt, Fuß. inhalt sind fertige Tabellenzeilen (<tr>…</tr>), zeile steht klein unter dem Schriftzug. adlerImKopf: der kleine Adler rechts oben, wie im Newsletter.
- *  abmelden: Adresse der Abmelde-Seite. Gesetzt bei allem, was nicht nur bestätigt oder ausliefert (Strecken, Newsletter). */
-export function mailRahmen({ titel, vorschau, zeile, inhalt, adlerImKopf = true, abmelden }: { titel: string; vorschau: string; zeile: string; inhalt: string; adlerImKopf?: boolean; abmelden?: string }): string {
+ *  abmelden: Adresse der Abmelde-Seite. Gesetzt bei allem, was nicht nur bestätigt oder ausliefert (Strecken, Newsletter).
+ *  en: Gruß und Fuß auf Englisch, für Mails an Leute, die auf Englisch geantwortet haben (Umfrage). */
+export function mailRahmen({ titel, vorschau, zeile, inhalt, adlerImKopf = true, abmelden, en = false }: { titel: string; vorschau: string; zeile: string; inhalt: string; adlerImKopf?: boolean; abmelden?: string; en?: boolean }): string {
   return `<!doctype html>
-<html lang="de">
+<html lang="${en ? "en" : "de"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,7 +71,7 @@ ${inhalt}
           <tr>
             <td valign="middle" width="78"><img src="${SEITE}/newsletter/ilja-profil-studio.jpg" alt="Ilja Krasevskij" width="66" height="66" style="display:block; width:66px; height:66px; border:0;"></td>
             <td valign="middle" style="padding-left:4px;">
-              <div style="font-family:${SANS}; font-size:14px; color:#A09C95; line-height:1.4;">Alles Liebe,</div>
+              <div style="font-family:${SANS}; font-size:14px; color:#A09C95; line-height:1.4;">${en ? "All the best," : "Alles Liebe,"}</div>
               <div style="font-family:${SERIF}; font-size:26px; font-style:italic; color:${GOLD_HELL}; line-height:1.2;">Sabala</div>
               <div style="margin-top:6px; font-family:${MONO}; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8A8378; white-space:nowrap;">Ilja Krasevskij &middot; Tbilisi</div>
             </td>
@@ -80,9 +81,9 @@ ${inhalt}
           SABALA MENTORING LLC, 30 N Gould St Ste N, Sheridan, WY 82801, USA<br>
           <a href="mailto:sabala@sabala-mentoring.com" style="color:#A09C95; text-decoration:underline;">sabala@sabala-mentoring.com</a>
           <span style="color:#5C574F; padding:0 6px;">&middot;</span>
-          <a href="${SEITE}/impressum" style="color:#A09C95; text-decoration:underline;">Impressum</a>
+          <a href="${SEITE}/impressum" style="color:#A09C95; text-decoration:underline;">${en ? "Legal notice" : "Impressum"}</a>
           <span style="color:#5C574F; padding:0 6px;">&middot;</span>
-          <a href="${SEITE}/datenschutz" style="color:#A09C95; text-decoration:underline;">Datenschutz</a>${
+          <a href="${SEITE}/datenschutz" style="color:#A09C95; text-decoration:underline;">${en ? "Privacy" : "Datenschutz"}</a>${
             abmelden
               ? `<br>Du bekommst diese Mail, weil du dich auf sabala-mentoring.com eingetragen hast.
           <a href="${maskiert(abmelden)}" style="color:#D9D3C9; text-decoration:underline;">Abmelden</a> geht jederzeit.`
@@ -455,4 +456,78 @@ export function streckenText(m: StreckenInhalt): string {
     .replace(/\*\*([^*\n]+)\*\*/g, "$1")
     .replaceAll("{vorname}", () => m.vorname.trim() || "du");
   return [text, "", ...FUSS_TEXT, "", "Du bekommst diese Mail, weil du dich auf sabala-mentoring.com eingetragen hast.", `Abmelden mit einem Klick: ${m.abmelden}`].join("\n");
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Danke-Mail nach der Umfrage 2027 (verschickt von src/app/api/umfrage/route.ts). Sie bestätigt nur die Teilnahme:
+   angekommen, im Lostopf, wann ausgelost wird. Keine Werbung, also kein Angebot, kein Newsletter, kein Link auf die
+   Akademie: Sonst bräuchte sie eine Einwilligung. Und nichts aus dem Formular, auch kein Name, denn die Adresse kann
+   jeder getippt haben. Preise und Datum wie im Gewinnspiel (src/components/umfrage/fragen.ts), mail-html.test.mjs prüft das.
+   ────────────────────────────────────────────────────────────────────────── */
+
+const KONTAKT = "sabala@sabala-mentoring.com";
+const FUSS_TEXT_EN = FUSS_TEXT.map((z) => z.replace("Alles Liebe,", "All the best,").replace("Impressum:", "Legal notice:").replace("Datenschutz:", "Privacy:"));
+
+const UMFRAGE_DANKE = {
+  de: {
+    betreff: "Danke für deine Antworten",
+    zeile: "Umfrage 2027 · Danke",
+    vorschau: "Du bist im Lostopf. Am 18. Januar 2027 lose ich aus.",
+    titel: "Danke dir!",
+    unter: "Deine Antworten sind angekommen.",
+    hallo: "Hey du,",
+    satz: "danke, dass du dir die Zeit genommen hast. Die Auswertung schicke ich dir, sobald sie fertig ist.",
+    los: "Gewinnspiel",
+    lostopf: "Du bist im Lostopf für drei Gutscheine: 150 €, 50 € und 25 €. Am 18. Januar 2027 lose ich aus. Wer gewinnt, bekommt eine Mail von mir.",
+    fremd: `Du hast gar nicht mitgemacht? Dann hat jemand deine Adresse eingetippt. Schreib mir kurz an ${KONTAKT}, dann lösche ich den Eintrag.`,
+  },
+  en: {
+    betreff: "Thanks for your answers",
+    zeile: "Survey 2027 · Thank you",
+    vorschau: "You’re in the prize draw. I’ll draw the winners on 18 January 2027.",
+    titel: "Thank you!",
+    unter: "Your answers have arrived.",
+    hallo: "Hi there,",
+    satz: "Thank you for taking the time. I’ll send you the results as soon as they’re ready.",
+    los: "Prize draw",
+    lostopf: "You’re in the draw for three vouchers: €150, €50 and €25. I’ll draw the winners on 18 January 2027. Winners get an email from me.",
+    fremd: `You didn’t take part? Then someone typed in your address. Just email me at ${KONTAKT} and I’ll delete the entry.`,
+  },
+};
+
+/** Die Danke-Mail nach der Umfrage, als HTML und als Text. en: auf Englisch, wie die Umfrage, die jemand ausgefüllt hat. */
+export function umfrageDanke(en: boolean): { betreff: string; html: string; text: string } {
+  const t = en ? UMFRAGE_DANKE.en : UMFRAGE_DANKE.de;
+  const inhalt = `
+    <tr>
+      <td align="center" style="background-color:${DUNKEL}; padding:10px 24px 42px 24px;">
+        <img src="${ADLER}" alt="${en ? "Sabala’s eagle" : "Der Adler von Sabala"}" width="96" height="96" style="display:block; width:96px; height:96px; border:0; margin:0 auto;">
+        <h1 style="margin:22px 0 0 0; font-family:${SERIF}; font-size:38px; line-height:1.12; color:#FAF8F5; font-weight:400;">
+          ${t.titel}<br>
+          <span style="font-style:italic; color:${GOLD_HELL};">${t.unter}</span>
+        </h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:38px 28px 0 28px; font-size:16px; line-height:1.65; color:${TEXT};">
+        <p style="margin:0 0 16px 0;">${t.hallo}</p>
+        <p style="margin:0 0 30px 0;">${t.satz}</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:0 28px 0 28px;">
+        ${zeileMono(t.los)}
+        <div style="margin:12px 0 26px 0; padding:16px 18px; background-color:#F7F3EA; border-left:3px solid ${GOLD}; font-size:16px; line-height:1.6; color:${TEXT};">${t.lostopf}</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:0 28px 36px 28px; font-size:15px; line-height:1.65; color:#5C564B;">
+        <p style="margin:0;">${t.fremd.replace(KONTAKT, `<a href="mailto:${KONTAKT}" style="color:#5C564B; text-decoration:underline;">${KONTAKT}</a>`)}</p>
+      </td>
+    </tr>`;
+  return {
+    betreff: t.betreff,
+    html: mailRahmen({ titel: t.betreff, vorschau: t.vorschau, zeile: t.zeile, inhalt, adlerImKopf: false, en }),
+    text: [`${t.titel} ${t.unter}`, "", t.hallo, "", t.satz, "", `${t.los}:`, t.lostopf, "", t.fremd, "", ...(en ? FUSS_TEXT_EN : FUSS_TEXT)].join("\n"),
+  };
 }

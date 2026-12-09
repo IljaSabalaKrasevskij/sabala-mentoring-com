@@ -1,11 +1,12 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { FRAGEN, THEMEN, umfrageLaeuft } from "@/components/umfrage/fragen";
 import { FELDER, eingabePruefen, einwilligungStarten } from "@/lib/anmeldung";
 import { ipAus, jsonAus, siegelAbsage, siegelPruefen } from "@/lib/botschutz";
 import { getClient } from "@/lib/leads";
+import { mailBereit, umfrageDankeSenden } from "@/lib/mail";
 import { TELEFON_MELDUNG, telefonPruefen, type TelefonFehler } from "@/lib/telefon";
-import { antwortenSchema } from "@/lib/umfrage-pruefen";
+import { antwortenSchema, DANKE_TABELLEN, DANKE_VORMERKEN, postfach } from "@/lib/umfrage-pruefen";
 
 export const runtime = "nodejs";
 
@@ -19,11 +20,19 @@ export const runtime = "nodejs";
    - Newsletter nur mit Häkchen und nur über die Bestätigungsmail (src/lib/anmeldung.ts). Die Umfrage setzt keine Merkmale
      und ändert keinen Kontakt: Was hier steht, kann jeder mit fremder Adresse getippt haben.
    - Antwort immer gleich, egal ob die Adresse schon dabei ist. Eine Nachricht aufs Handy über ntfy.
+   - Danke-Mail nach dem Absenden (umfrageDanke in src/lib/mail-html.ts): eine je Postfach, gemerkt in umfrage_2027_danke.
+     name+1@… und n.a.me@gmail.com zählen als dasselbe (postfach in src/lib/umfrage-pruefen.ts).
+     Ohne Werbung und ohne getippten Text, so taugt sie nicht als Mailschleuder für Fremde.
+     Beide Tabellen gehören zur Umfrage und werden zusammen gelöscht (spätestens 31.12.2027, Datenschutz Abschnitt 12).
    - Botschutz wie bei allen Formularen: unsichtbares Feld, Stempel, Obergrenze je Absender (src/lib/botschutz.ts).
    Mehrfach-Teilnahmen bleiben gespeichert. Bei der Auslosung zählt jede Adresse einmal.
    ──────────────────────────────────────────────────────────────────────────── */
 
 const QUELLEN = ["newsletter", "linkedin", "instagram", "akademie", "kunde", "direkt"] as const;
+
+/* Obergrenze für Danke-Mails über alle Absender, wie bei den Bestätigungsmails (anmeldung.ts). Je Absender begrenzt schon
+   der Stempel (siegel.ts, 30 je Stunde). Darüber geht keine Mail raus, die Teilnahme zählt trotzdem. */
+const DANKE_JE_STUNDE = 120;
 
 const Schema = z.object({
   sprache: z.enum(["de", "en"]),
@@ -108,17 +117,24 @@ export async function POST(req: Request) {
 
   const db = getClient();
   if (!db) return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
+  const mailGeht = mailBereit();
+  let danke = false;
   try {
-    await db.batch(
+    const ergebnisse = await db.batch(
       [
         TABELLE,
+        ...DANKE_TABELLEN,
         {
           sql: `INSERT INTO umfrage_2027 (sendung, vorname, email, telefon, sprache, quelle, newsletter, antworten) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           args: [d.sendung, d.vorname, d.email, tel.nummer, d.sprache, d.quelle, d.newsletter ? 1 : 0, JSON.stringify(d.antworten)],
         },
+        // Danke-Mail vormerken, im selben Schritt: nur ein neues Postfach, und nur solange die Stunde nicht voll ist.
+        // Ohne Postfach gar nicht erst, sonst stünde dort jemand, an den nie eine Mail ging.
+        ...(mailGeht ? [{ sql: DANKE_VORMERKEN, args: [postfach(d.email), DANKE_JE_STUNDE] }] : []),
       ],
       "write",
     );
+    danke = mailGeht && ergebnisse.at(-1)?.rowsAffected === 1;
   } catch (err) {
     console.error("[umfrage] Speichern gescheitert:", err);
     return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 503 });
@@ -129,5 +145,7 @@ export async function POST(req: Request) {
     : undefined;
   const a = d.antworten as Record<string, unknown>;
   await melden(`${d.vorname} (${d.sprache}, über ${d.quelle})\n${d.email}\nSparring: ${a.sparring ?? "keine Angabe"}`);
+  // Erst nach der Antwort: Das Danke auf der Seite kommt sofort, auch wenn der Mailserver trödelt. Fehler landen nur im Protokoll.
+  if (danke) after(() => umfrageDankeSenden(d.email, d.sprache === "en").catch((err) => console.error("[umfrage] Danke-Mail gescheitert:", err)));
   return NextResponse.json({ ok: true, ...(bestaetigung && { bestaetigung }) });
 }
