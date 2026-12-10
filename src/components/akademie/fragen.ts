@@ -1,15 +1,16 @@
-import { COCKPIT_EINRICHTUNG_PREIS, CURRENT_COHORT, TERMIN_NAMEN, formatSessionDate, zeitText } from "./cohorts";
+import { COCKPIT_EINRICHTUNG_PREIS, type Cohort, TERMIN_NAMEN, formatSessionDate, zeitText } from "./cohorts";
 
 /* Fragen und Antworten der Kursseite. Eigene Datei ohne "use client", weil die Seite dieselben
    Texte auch als maschinenlesbare Angaben (FAQPage) an Google und KI-Suchen gibt.
    Ein Zeilenumbruch in einer Antwort wird auf der Seite als neue Zeile gezeigt. */
 
-const TERMINE = CURRENT_COHORT
-  ? `${CURRENT_COHORT.sessions.map((s, i) => `${TERMIN_NAMEN[i] ?? s.label}: ${formatSessionDate(s.date)}, ${zeitText(s.time)}`).join("\n")}\nDie Uhrzeiten gelten für Deutschland. Wir treffen uns live per Zoom.`
+const termine = (lauf?: Cohort) => lauf
+  ? `${lauf.sessions.map((s, i) => `${TERMIN_NAMEN[i] ?? s.label}: ${formatSessionDate(s.date)}, ${zeitText(s.time)}`).join("\n")}\nDie Uhrzeiten gelten für Deutschland. Wir treffen uns live per Zoom.`
   : "Der nächste Termin wird gerade geplant. Trag dich auf die Warteliste ein, dann bekommst du ihn per Mail.";
 
-export const FRAGEN: [frage: string, antwort: string][] = [
-  ["Wann findet der nächste Kurs statt?", TERMINE],
+/* Die erste Antwort nennt die Termine des buchbaren Laufs. Die Seite reicht ihn herein, deshalb eine Funktion. */
+export const fragen = (lauf?: Cohort): [frage: string, antwort: string][] => [
+  ["Wann findet der nächste Kurs statt?", termine(lauf)],
   ["Was ist die Fragestunde?", "Nach den beiden Workshops arbeitest du ein paar Tage mit deinem Setup. In der Fragestunde bringst du mit, was dabei offen geblieben ist, und wir klären es gemeinsam. Die Stunde ist im Preis enthalten."],
   ["Was ist der Bonus?", "Zwei Dinge. Das Design-Paket: Design-Skills für Claude und über 50 Design-Vorlagen. Und ein Werkzeug nach Wahl, jeweils der ganze Code. Mein Social Media Cockpit: Damit planst du deine Instagram-Beiträge im eigenen Kalender, und freigegebene Beiträge gehen zur geplanten Zeit von selbst raus. Oder mein Mail- und Newsletter-Programm: deine Postfächer, Kontakte und Rundmails an einem Ort, verschickt über dein eigenes Postfach. Welches du willst, sagst du mir nach der Buchung. Du bekommst es zur Fragestunde."],
   ["Was kostet die gemeinsame Einrichtung des Cockpits?", `Den Code bekommst du geschenkt und kannst ihn selbst einrichten. Wenn du das lieber gemeinsam mit mir machst, kostet die Einrichtung ${COCKPIT_EINRICHTUNG_PREIS} € zzgl. MwSt. Sie ist freiwillig.`],

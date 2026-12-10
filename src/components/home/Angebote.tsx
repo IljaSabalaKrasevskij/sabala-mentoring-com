@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Check, GraduationCap, Mic, Presentation } from "lucide-react";
 import { Brackets, GOLD_AUF_HELL, Knopf, Reveal, SektionsKopf, TiltCard, Weiter } from "@/components/akademie/shared";
-import { BERATUNG_PREIS, CURRENT_COHORT, KURS_PREIS, KURS_RATE, STATUS_COLOR, STATUS_LABEL, formatTagMonat, kursPunkte } from "@/components/akademie/cohorts";
+import { BERATUNG_PREIS, KURS_PREIS, KURS_RATE, STATUS_COLOR, STATUS_LABEL, aktuellerLauf, formatTagMonat, kursPunkte } from "@/components/akademie/cohorts";
 import { articles } from "@/lib/blog-artikel";
 
 /* Drei Abschnitte der Übersicht auf der Startseite (Iljas Wunsch vom 12.11.2026): der Second-Brain-Kurs,
@@ -14,6 +14,7 @@ const LEISE_DUNKEL = "#d9d3c9"; // Fließtext auf Braun und Schwarz, Kontrast 9 
 
 /* Second-Brain-Kurs: das buchbare Angebot der Akademie, mit dem Bild aus der Kurswelt. */
 export function SecondBrain() {
+  const lauf = aktuellerLauf(); // die Startseite baut sich dafür stündlich neu (revalidate in app/page.tsx)
   return (
     <section id="kurse" className="relative scroll-mt-4 overflow-hidden px-6 py-[7vh]" style={{ background: "var(--cream)" }}>
       <div aria-hidden className="pointer-events-none absolute -left-[12%] top-[8%] h-[60vh] w-[55vw]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.14), transparent 70%)" }} />
@@ -24,10 +25,10 @@ export function SecondBrain() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl" style={{ border: "1.5px solid rgba(184,150,62,0.45)", boxShadow: "0 30px 70px rgba(120,90,30,0.22), 0 8px 24px rgba(184,150,62,0.14)" }}>
               <Image src="/akademie/ki-library-bg.jpg" alt="Bibliothek, in der ein leuchtendes Netz das Wissen verbindet" fill sizes="(max-width: 900px) 92vw, 540px" className="object-cover" />
               <Brackets color="rgba(212,174,90,0.75)" inset={14} size={16} />
-              {CURRENT_COHORT && (
+              {lauf && (
                 <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[12.5px] uppercase tracking-[0.14em] text-cream" style={{ background: "rgba(10,8,6,0.85)", border: "1px solid rgba(212,174,90,0.45)" }}>
-                  <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: STATUS_COLOR[CURRENT_COHORT.status] }} />
-                  {STATUS_LABEL[CURRENT_COHORT.status]}
+                  <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: STATUS_COLOR[lauf.status] }} />
+                  {STATUS_LABEL[lauf.status]}
                 </span>
               )}
             </div>
@@ -38,7 +39,7 @@ export function SecondBrain() {
           <SektionsKopf
             links
             hell
-            zeile={CURRENT_COHORT ? `Live-Kurs · Start ${formatTagMonat(CURRENT_COHORT.start)}` : "Live-Kurs · Termin in Planung"}
+            zeile={lauf ? `Live-Kurs · Start ${formatTagMonat(lauf.start)}` : "Live-Kurs · Termin in Planung"}
             titel={
               <>
                 Claude vergisst alles. <span className="block" style={{ color: GOLD_AUF_HELL }}>Dein Second Brain nicht.</span>
@@ -47,7 +48,7 @@ export function SecondBrain() {
             text={<span style={{ color: LEISE_HELL }}>Nach zwei Live-Workshops kennt Claude dein Wissen, deine Kunden und deine Projekte und fängt nie wieder bei null an.</span>}
           />
           <ul className="mt-5 space-y-2.5">
-            {kursPunkte().map((p) => (
+            {kursPunkte(lauf).map((p) => (
               <li key={p} className="flex items-start gap-3 text-[1rem] leading-snug" style={{ color: LEISE_HELL }}>
                 <span className="mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-tech-bg">
                   <Check aria-hidden size={13} strokeWidth={3} />
@@ -63,7 +64,7 @@ export function SecondBrain() {
                 oder 2 × {KURS_RATE} €, netto
               </span>
             </p>
-            <Knopf href="/akademie">{CURRENT_COHORT ? "Zum Kurs" : "Zur Warteliste"}</Knopf>
+            <Knopf href="/akademie">{lauf ? "Zum Kurs" : "Zur Warteliste"}</Knopf>
           </div>
           <div className="mt-3 flex flex-wrap gap-x-7">
             <Weiter hell href="/beratung">

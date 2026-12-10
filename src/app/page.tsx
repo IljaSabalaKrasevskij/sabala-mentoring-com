@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   twitter: { ...layoutMetadata.twitter, description },
 };
 
+/* Stündlich neu bauen: Die Karte zum Second-Brain-Kurs zeigt den buchbaren Lauf und wechselt nach dem Start von selbst zur Warteliste. */
+export const revalidate = 3600;
+
 export default function Home() {
   return <StartView />;
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { GOLD_AUF_HELL, HEBT, Knopf, Reveal, SektionsKopf, TEXT_AUF_DUNKEL, TEXT_AUF_HELL, TiltCard } from "./shared";
-import { BERATUNG_GUTSCHEIN, BERATUNG_PREIS, BERATUNG_PREIS_REGULAER, CURRENT_COHORT, KURS_PREIS, KURS_RATE, STATUS_LABEL, formatTagMonat, kursPunkte } from "./cohorts";
+import { BERATUNG_GUTSCHEIN, BERATUNG_PREIS, BERATUNG_PREIS_REGULAER, type Cohort, KURS_PREIS, KURS_RATE, STATUS_LABEL, formatTagMonat, kursPunkte } from "./cohorts";
 
 /* Jetzt buchbar: die zwei Angebote der Akademie nebeneinander, je mit Stufe, Nutzen, Eckdaten, Preis und Knopf.
    Links die Beratungsstunde als leichter Einstieg, rechts hell hervorgehoben der Kurs mit seinen Terminen.
@@ -26,7 +26,7 @@ function Punkte({ punkte, hell = false }: { punkte: string[]; hell?: boolean }) 
   );
 }
 
-export default function CourseGrid() {
+export default function CourseGrid({ lauf }: { lauf?: Cohort }) {
   return (
     <section id="kurse" className="relative overflow-hidden px-6 py-[6vh]" style={{ background: "var(--tech-bg)" }}>
       <div className="pointer-events-none absolute left-1/2 top-[-10%] h-[70vh] w-[70vw] -translate-x-1/2" style={{ background: "radial-gradient(ellipse, rgba(212,174,90,0.12), transparent 70%)" }} />
@@ -77,12 +77,12 @@ export default function CourseGrid() {
               <div className="flex h-full flex-col [transform-style:preserve-3d]">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                   <p className="font-mono text-[12.5px] uppercase tracking-[0.18em]" style={{ color: GOLD_AUF_HELL }}>
-                    {CURRENT_COHORT ? `Stufe 2 · Live-Kurs · ab ${formatTagMonat(CURRENT_COHORT.start)}` : "Stufe 2 · Live-Kurs · Termin in Planung"}
+                    {lauf ? `Stufe 2 · Live-Kurs · ab ${formatTagMonat(lauf.start)}` : "Stufe 2 · Live-Kurs · Termin in Planung"}
                   </p>
-                  {CURRENT_COHORT && (
+                  {lauf && (
                     <p className="flex items-center gap-2 text-[0.9rem] font-semibold text-deep">
-                      <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: CURRENT_COHORT.status === "offen" ? "#4f9a3d" : "var(--gold)" }} />
-                      {STATUS_LABEL[CURRENT_COHORT.status]}
+                      <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: lauf.status === "offen" ? "#4f9a3d" : "var(--gold)" }} />
+                      {STATUS_LABEL[lauf.status]}
                     </p>
                   )}
                 </div>
@@ -90,7 +90,7 @@ export default function CourseGrid() {
                 <p className="mt-2.5 text-[1.04rem] leading-relaxed text-deep">
                   Claude vergisst nach jeder Session alles. Nach zwei Live-Workshops kennt er dein Wissen, deine Kunden und deine Projekte.
                 </p>
-                <Punkte hell punkte={kursPunkte()} />
+                <Punkte hell punkte={kursPunkte(lauf)} />
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-5">
                   <p className="leading-none">
                     <span className="font-serif text-[2.5rem] text-deep">{KURS_PREIS} €</span>
@@ -98,7 +98,7 @@ export default function CourseGrid() {
                       oder 2 × {KURS_RATE} €, netto
                     </span>
                   </p>
-                  <Knopf href="/akademie">{CURRENT_COHORT ? "Zum Kurs" : "Zur Warteliste"}</Knopf>
+                  <Knopf href="/akademie">{lauf ? "Zum Kurs" : "Zur Warteliste"}</Knopf>
                 </div>
               </div>
             </TiltCard>

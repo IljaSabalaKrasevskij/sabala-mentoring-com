@@ -2,7 +2,7 @@
 
 import { BrainCircuit, Check, LibraryBig, LifeBuoy } from "lucide-react";
 import { GOLD_AUF_HELL, HEBT, Reveal, SektionsKopf, TEXT_AUF_HELL, TiltCard } from "./shared";
-import { CURRENT_COHORT, formatSessionDate } from "./cohorts";
+import { type Cohort, formatSessionDate } from "./cohorts";
 import { FRAGESTUNDE, WORKSHOPS } from "./ablauf";
 
 /* So läuft es ab: drei Termine als drei Karten. Je Workshop steht, womit wir arbeiten und was du danach hast.
@@ -12,7 +12,7 @@ import { FRAGESTUNDE, WORKSHOPS } from "./ablauf";
 const SYMBOLE = [LibraryBig, BrainCircuit, LifeBuoy];
 const KARTEN = [...WORKSHOPS, FRAGESTUNDE];
 
-export default function Sessions() {
+export default function Sessions({ lauf }: { lauf?: Cohort }) {
   return (
     <section id="ablauf" className="relative overflow-hidden px-6 py-[7vh]" style={{ background: "var(--cream)" }}>
       <div className="pointer-events-none absolute left-1/2 top-0 h-[45vh] w-[80vw] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at top, rgba(184,150,62,0.14), transparent 70%)" }} />
@@ -22,7 +22,7 @@ export default function Sessions() {
 
         <div className="mt-9 grid gap-5 min-[56.25rem]:grid-cols-3">
           {KARTEN.map((s, i) => {
-            const termin = CURRENT_COHORT?.sessions[i];
+            const termin = lauf?.sessions[i];
             const Symbol = SYMBOLE[i];
             const netz = !("danach" in s);
             return (

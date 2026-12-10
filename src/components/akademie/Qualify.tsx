@@ -2,7 +2,7 @@
 
 import { Check, Minus } from "lucide-react";
 import { GOLD_AUF_HELL, HEBT, PlatzKnopf, Reveal, SektionsKopf, TEXT_AUF_DUNKEL, TEXT_AUF_HELL, TiltCard } from "./shared";
-import { CURRENT_COHORT } from "./cohorts";
+import type { Cohort } from "./cohorts";
 
 /* Für wen der Kurs ist und für wen noch nicht. Links die helle Karte für die, die gemeint sind,
    rechts leiser der Filter. Wer noch am Anfang steht, bekommt mit der Beratungsstunde einen anderen ersten Schritt. */
@@ -23,7 +23,7 @@ const NOCH_NICHT = [
   "du noch ganz am Anfang stehst",
 ];
 
-export default function Qualify() {
+export default function Qualify({ lauf }: { lauf?: Cohort }) {
   return (
     <section className="relative overflow-hidden px-6 py-[7vh]" style={{ background: "var(--tech-bg)" }}>
       <div className="pointer-events-none absolute left-[-10vw] top-1/2 hidden h-[70vh] w-[60vw] -translate-y-1/2 md:block" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.14), transparent 70%)" }} />
@@ -65,9 +65,9 @@ export default function Qualify() {
                 </ul>
                 {/* Der Knopf sitzt in der Karte: wer sich in der Liste wiederfindet, hat den nächsten Schritt direkt vor sich */}
                 <div className="mt-auto flex flex-col gap-x-5 gap-y-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center">
-                  <PlatzKnopf />
+                  <PlatzKnopf lauf={lauf} />
                   <p className="text-[0.95rem]" style={{ color: TEXT_AUF_HELL }}>
-                    Kleine Runde, maximal {CURRENT_COHORT?.capacity ?? 6} Plätze.
+                    Kleine Runde, maximal {lauf?.capacity ?? 6} Plätze.
                   </p>
                 </div>
               </div>

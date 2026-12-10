@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { BUCHBAR, COURSE_CHECKOUT_URL } from "./cohorts";
+import type { Cohort } from "./cohorts";
 
 /* Die Kursseite schaltet schon ab 900 px Breite in die Laptop-Aufteilung (`min-[56.25rem]:` statt `lg:`).
    So behält ein vergrößertes Laptop-Fenster (Chrome-Zoom bis 125 %) zwei Spalten, statt wie ein Tablet zu stapeln.
@@ -310,12 +310,12 @@ export function Weiter({ href, hell = false, children }: { href: string; hell?: 
 
 /* Der eine Hauptknopf der Kursseite, überall mit demselben Text. Vor dem Block „Dein Platz“ springt
    er dorthin (Termine, Inhalt, Preis), ab dort führt er mit `kasse` zur Buchung. Gibt es keinen
-   buchbaren Lauf, führt er zur Warteliste im selben Block. */
-export function PlatzKnopf({ kasse = false, breit = false }: { kasse?: boolean; breit?: boolean }) {
-  const zurKasse = kasse && BUCHBAR;
+   buchbaren Lauf (Prop `lauf`, kommt von der Seite), führt er zur Warteliste im selben Block. */
+export function PlatzKnopf({ lauf, kasse = false, breit = false }: { lauf?: Cohort; kasse?: boolean; breit?: boolean }) {
+  const zurKasse = kasse ? lauf?.checkoutUrl : undefined;
   return (
-    <Knopf href={zurKasse ? COURSE_CHECKOUT_URL : "#termine"} neuerTab={zurKasse} breit={breit}>
-      {BUCHBAR ? "Platz sichern" : "Auf die Warteliste"}
+    <Knopf href={zurKasse ?? "#termine"} neuerTab={!!zurKasse} breit={breit}>
+      {lauf ? "Platz sichern" : "Auf die Warteliste"}
     </Knopf>
   );
 }

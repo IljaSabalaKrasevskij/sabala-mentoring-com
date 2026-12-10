@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BUCHBAR, CURRENT_COHORT, STATUS_COLOR, STATUS_LABEL, formatTagMonat } from "./cohorts";
+import { type Cohort, STATUS_COLOR, STATUS_LABEL, formatTagMonat } from "./cohorts";
 
 /* Leiste am unteren Rand, nur am Handy. Sie zeigt sich, sobald der Knopf im Kopf aus dem Bild ist,
    und verschwindet, solange der Block „Dein Platz“ zu sehen ist oder der Schluss erreicht wurde.
    So liegt sie nie über dem Knopf, zu dem sie führt, und nie über dem Fuß der Seite. */
 
-export default function PlatzLeiste() {
+export default function PlatzLeiste({ lauf }: { lauf?: Cohort }) {
   const [zeigen, setZeigen] = useState(false);
 
   useEffect(() => {
@@ -39,14 +39,14 @@ export default function PlatzLeiste() {
     >
       <div className="flex items-center justify-between gap-3 px-4 py-2.5">
         <p className="text-[0.95rem] leading-tight text-cream">
-          <span className="block font-semibold">{CURRENT_COHORT ? `Ab ${formatTagMonat(CURRENT_COHORT.start)}` : "Nächster Kurs"}</span>
+          <span className="block font-semibold">{lauf ? `Ab ${formatTagMonat(lauf.start)}` : "Nächster Kurs"}</span>
           <span className="mt-1 flex items-center gap-2 text-[0.85rem]" style={{ color: "rgba(250,248,245,0.7)" }}>
-            {CURRENT_COHORT && <span className="h-2 w-2 rounded-full" style={{ background: STATUS_COLOR[CURRENT_COHORT.status] }} />}
-            {CURRENT_COHORT ? STATUS_LABEL[CURRENT_COHORT.status] : "Termin folgt"}
+            {lauf && <span className="h-2 w-2 rounded-full" style={{ background: STATUS_COLOR[lauf.status] }} />}
+            {lauf ? STATUS_LABEL[lauf.status] : "Termin folgt"}
           </span>
         </p>
         <a href="#termine" className="inline-flex min-h-[48px] shrink-0 items-center bg-gold px-5 font-sans text-[1rem] font-semibold tracking-[0.04em] text-tech-bg">
-          {BUCHBAR ? "Platz sichern" : "Zur Warteliste"}
+          {lauf ? "Platz sichern" : "Zur Warteliste"}
         </a>
       </div>
     </div>

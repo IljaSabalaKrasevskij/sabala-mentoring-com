@@ -15,13 +15,18 @@ export type Cohort = {
 };
 
 export const COHORTS: Cohort[] = [
-  // Historie steht im Vault, nicht hier. Diese Liste zeigt ausschliesslich buchbare Laeufe.
-  // Leere Liste = Warteliste: /akademie zeigt dann statt Kauf-Knoepfen das Anmeldeformular.
+  // Neue Läufe in zeitlicher Reihenfolge eintragen. Ein Lauf ist buchbar bis zum Beginn von Workshop 1,
+  // danach fällt er von selbst heraus. Ohne buchbaren Lauf zeigt /akademie statt Kauf-Knöpfen die Warteliste.
+  // Historie steht im Vault, nicht hier.
 ];
 
-export const BUCHBAR = COHORTS.length > 0;
-export const CURRENT_COHORT = COHORTS[0];
-export const COURSE_CHECKOUT_URL = CURRENT_COHORT?.checkoutUrl ?? "/akademie#termine";
+/* Buchbar bis zum Beginn von Workshop 1, deutsche Zeit (sessionZeiten).
+   ponytail: Funktionen statt Konstanten, sonst behält ein warmer Server den Stand vom ersten Laden des Moduls.
+   Nur auf dem Server aufrufen: Seiten mit Kurstermin bauen sich stündlich neu (revalidate), die Teile im
+   Browser bekommen den Lauf als Prop. So zeigen Server und Browser um den Stichtag dasselbe. */
+export const laufOffen = (c: Cohort, jetzt = Date.now()) => jetzt < Date.parse(sessionZeiten(c.sessions[0]).start);
+export const offeneLaeufe = (jetzt = Date.now()) => COHORTS.filter((c) => laufOffen(c, jetzt));
+export const aktuellerLauf = (jetzt = Date.now()): Cohort | undefined => offeneLaeufe(jetzt)[0];
 
 /* Kurspreis netto in Euro: einmal oder in zwei Raten. Quelle: Vault, Sabala_Mentoring/Preise. */
 export const KURS_PREIS = 397;
@@ -45,9 +50,9 @@ export const TERMIN_NAMEN = ["Workshop 1", "Workshop 2", "Fragestunde"];
 /* Die Eckdaten des laufenden Kurses als kurze Punkte für Karten (Akademie-Übersicht und Startseite).
    Zwei Workshops in einer Zeile, die Fragestunde in der zweiten: die Uhrzeiten stehen auf der Kursseite.
    Hat ein Lauf einmal nicht genau drei Termine, steht jeder in einer eigenen Zeile. Ohne buchbaren Lauf: Warteliste. */
-export function kursPunkte(): string[] {
-  if (!CURRENT_COHORT) return ["Zwei Live-Workshops und eine Fragestunde", "Kleine Runde, live per Zoom", "Auf der Warteliste erfährst du den Termin zuerst"];
-  const { sessions, capacity } = CURRENT_COHORT;
+export function kursPunkte(lauf?: Cohort): string[] {
+  if (!lauf) return ["Zwei Live-Workshops und eine Fragestunde", "Kleine Runde, live per Zoom", "Auf der Warteliste erfährst du den Termin zuerst"];
+  const { sessions, capacity } = lauf;
   const tage = sessions.map((s) => formatTagMonat(s.date));
   const termine = tage.length === 3 ? [`Workshops am ${tage[0]} und ${tage[1]}`, `${TERMIN_NAMEN[2]} am ${tage[2]}`] : tage.map((t, i) => `${TERMIN_NAMEN[i] ?? sessions[i].label}: ${t}`);
   return [...termine, `Kleine Runde, maximal ${capacity} Plätze`];

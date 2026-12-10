@@ -5,7 +5,7 @@ import CourseGrid from "@/components/akademie/CourseGrid";
 import AcademyValues from "@/components/akademie/AcademyValues";
 import AcademyNewsletter from "@/components/akademie/AcademyNewsletter";
 import WebkursKarte from "@/components/akademie/WebkursKarte";
-import { BERATUNG_PREIS, CURRENT_COHORT, formatShortDate } from "@/components/akademie/cohorts";
+import { BERATUNG_PREIS, aktuellerLauf, formatShortDate } from "@/components/akademie/cohorts";
 import SpecialOfferHinweis from "@/app/special-offer-2026/Hinweis";
 import WorkshopHinweis from "@/app/weihnachtsvideo/Hinweis";
 import UmfrageHinweis from "@/app/umfrage/Hinweis";
@@ -17,39 +17,44 @@ import UmfrageHinweis from "@/app/umfrage/Hinweis";
 /* Mit dem Zusatz „ · Sabala Studios“ aus dem Layout genau 60 Zeichen, die Beschreibung bleibt unter 160. */
 const title = "KI-Akademie: Live-Trainings mit Claude Code";
 const KURZ = "Sabala KI Academy: Live-Trainings für Dienstleister im B2B.";
-const description = CURRENT_COHORT
-  ? `${KURZ} Beratungsstunde für ${BERATUNG_PREIS} € oder Second-Brain-Kurs ab ${formatShortDate(CURRENT_COHORT.start)}, maximal ${CURRENT_COHORT.capacity} Plätze.`
-  : `${KURZ} Beratungsstunde für ${BERATUNG_PREIS} € oder Second-Brain-Kurs mit Obsidian, Gemini Notebook und Claude Code.`;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/akademie-hub" },
-  openGraph: {
+/* Die Beschreibung nennt den buchbaren Lauf, deshalb eine Funktion: Sie läuft bei jedem Neubau mit. */
+export function generateMetadata(): Metadata {
+  const lauf = aktuellerLauf();
+  const description = lauf
+    ? `${KURZ} Beratungsstunde für ${BERATUNG_PREIS} € oder Second-Brain-Kurs ab ${formatShortDate(lauf.start)}, maximal ${lauf.capacity} Plätze.`
+    : `${KURZ} Beratungsstunde für ${BERATUNG_PREIS} € oder Second-Brain-Kurs mit Obsidian, Gemini Notebook und Claude Code.`;
+  return {
     title,
     description,
-    url: "/akademie-hub",
-    type: "website",
-    locale: "de_DE",
-    siteName: "Sabala Studios",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Sabala KI Academy" }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
-};
+    alternates: { canonical: "/akademie-hub" },
+    openGraph: {
+      title,
+      description,
+      url: "/akademie-hub",
+      type: "website",
+      locale: "de_DE",
+      siteName: "Sabala Studios",
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Sabala KI Academy" }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
+  };
+}
 
-/* Stündlich neu bauen: Der Workshop-Hinweis zeigt den Frühbucherpreis nur bis Fr 11.12. und verschwindet nach dem 17.12. */
+/* Stündlich neu bauen: Der Workshop-Hinweis zeigt den Frühbucherpreis nur bis Fr 11.12. und verschwindet nach dem 17.12.,
+   der Second-Brain-Kurs wechselt nach dem Beginn von Workshop 1 zur Warteliste. */
 export const revalidate = 3600;
 
 export default function AkademieHubPage() {
+  const lauf = aktuellerLauf();
   return (
     <main className="flex-1">
-      <AcademyHero />
+      <AcademyHero lauf={lauf} />
       {/* Umfrage vor dem Workshop-Hinweis: Iljas Wunsch vom 9.12.2026 */}
       <UmfrageHinweis />
       <WorkshopHinweis />
       <SpecialOfferHinweis />
       <AcademyLevels />
-      <CourseGrid />
+      <CourseGrid lauf={lauf} />
       <AcademyValues />
       <WebkursKarte />
       <AcademyNewsletter />
