@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import ClaudeLogo from "@/components/brand/ClaudeLogo";
 import { Knopf, TEXT_AUF_DUNKEL } from "./shared";
-import { CURRENT_COHORT, formatTagMonat } from "./cohorts";
+import { type Cohort, formatTagMonat } from "./cohorts";
 
 /* ─────────────────────────────────────────────────────────────────────────
    AcademyHero — Fullscreen hero with interactive triangle-mesh canvas orb.
@@ -17,7 +17,7 @@ import { CURRENT_COHORT, formatTagMonat } from "./cohorts";
 /* Verzögerung fürs Einblenden per CSS, gestaffelt wie im Kopf der Kursseite. */
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
 
-export default function AcademyHero() {
+export default function AcademyHero({ lauf }: { lauf?: Cohort }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -222,7 +222,7 @@ export default function AcademyHero() {
         <div className="cs-rise mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={EIN(0.22)}>
           <Knopf href="#einstieg">Deinen Einstieg finden</Knopf>
           <Knopf zweit href="/akademie">
-            {CURRENT_COHORT ? `Kurs ab ${formatTagMonat(CURRENT_COHORT.start)}` : "Zum Second-Brain-Kurs"}
+            {lauf ? `Kurs ab ${formatTagMonat(lauf.start)}` : "Zum Second-Brain-Kurs"}
           </Knopf>
         </div>
       </div>

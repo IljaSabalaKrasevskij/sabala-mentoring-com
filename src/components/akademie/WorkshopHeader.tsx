@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { BadgeCheck, CalendarDays, Play, Users } from "lucide-react";
 import { Brackets, Knopf, PlatzKnopf, TEXT_AUF_DUNKEL } from "./shared";
-import { CURRENT_COHORT, formatTagMonat } from "./cohorts";
+import { type Cohort, formatTagMonat } from "./cohorts";
 
 /* Kopf der Kursseite. Oben das Versprechen, darunter links der nächste Schritt, rechts das Erklärvideo.
    Das Video steht hier statt eines Porträts, weil es in zwei Minuten zeigt, worum es geht.
@@ -17,7 +17,7 @@ import { CURRENT_COHORT, formatTagMonat } from "./cohorts";
    Vorher war der Kopf leer, bis das JavaScript geladen war (am gebremsten Handy über eine Sekunde). */
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
 
-export default function WorkshopHeader() {
+export default function WorkshopHeader({ lauf }: { lauf?: Cohort }) {
   const video = useRef<HTMLVideoElement>(null);
   const [gestartet, setGestartet] = useState(false);
 
@@ -32,8 +32,8 @@ export default function WorkshopHeader() {
   }
 
   const fakten = [
-    { symbol: CalendarDays, text: CURRENT_COHORT ? `Start am ${formatTagMonat(CURRENT_COHORT.start)}, live per Zoom` : "Nächster Termin in Planung, live per Zoom" },
-    { symbol: Users, text: `Kleine Runde, maximal ${CURRENT_COHORT?.capacity ?? 6} Plätze` },
+    { symbol: CalendarDays, text: lauf ? `Start am ${formatTagMonat(lauf.start)}, live per Zoom` : "Nächster Termin in Planung, live per Zoom" },
+    { symbol: Users, text: `Kleine Runde, maximal ${lauf?.capacity ?? 6} Plätze` },
     { symbol: BadgeCheck, text: "Dein Trainer: Ilja Krasevskij, zertifizierter digitaler Trainer und KI-Dozent" },
   ];
 
@@ -63,7 +63,7 @@ export default function WorkshopHeader() {
 
             {/* Die Handy-Leiste (PlatzLeiste) zeigt sich, sobald dieser Knopf aus dem Bild ist */}
             <div id="kopf-knopf" className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <PlatzKnopf />
+              <PlatzKnopf lauf={lauf} />
               <span className="hidden xl:inline-flex">
                 <Knopf
                   zweit

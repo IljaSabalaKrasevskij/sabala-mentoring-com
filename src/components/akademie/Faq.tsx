@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Knopf, PlatzKnopf, Reveal, SektionsKopf, TEXT_AUF_DUNKEL, TEXT_AUF_HELL } from "./shared";
-import { CURRENT_COHORT, formatTagMonat } from "./cohorts";
-import { FRAGEN } from "./fragen";
+import { type Cohort, formatTagMonat } from "./cohorts";
+import { fragen } from "./fragen";
 
 /* Fragen und Schluss. Die Fragen stehen am Laptop in zwei Spalten, damit sie in ein Fenster passen.
    Danach kommen die zwei Wege, wie es weitergeht: der Platz im Kurs oder, für Unentschlossene,
@@ -39,9 +39,10 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
   );
 }
 
-export default function Faq() {
+export default function Faq({ lauf }: { lauf?: Cohort }) {
   const [open, setOpen] = useState<number | null>(null);
-  const haelfte = Math.ceil(FRAGEN.length / 2);
+  const liste = fragen(lauf);
+  const haelfte = Math.ceil(liste.length / 2);
   return (
     <>
       <section className="relative px-6 pb-[4vh] pt-[7vh]" style={{ background: "var(--cream)" }}>
@@ -49,7 +50,7 @@ export default function Faq() {
           <SektionsKopf hell zeile="Noch Fragen?" titel="Was du vielleicht noch wissen willst" />
 
           <div className="mt-8 grid items-start gap-x-14 min-[56.25rem]:grid-cols-2">
-            {[FRAGEN.slice(0, haelfte), FRAGEN.slice(haelfte)].map((spalte, s) => (
+            {[liste.slice(0, haelfte), liste.slice(haelfte)].map((spalte, s) => (
               <div key={s}>
                 {spalte.map(([q, a], i) => {
                   const nr = s * haelfte + i;
@@ -69,13 +70,13 @@ export default function Faq() {
             Lass Claude nicht länger <span className="text-gold-light">bei null anfangen.</span>
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
-            {CURRENT_COHORT
-              ? `Der nächste Kurs startet am ${formatTagMonat(CURRENT_COHORT.start)}, mit maximal ${CURRENT_COHORT.capacity} Plätzen. Du bist noch unsicher? Dann lernen wir uns erst kennen.`
+            {lauf
+              ? `Der nächste Kurs startet am ${formatTagMonat(lauf.start)}, mit maximal ${lauf.capacity} Plätzen. Du bist noch unsicher? Dann lernen wir uns erst kennen.`
               : "Der nächste Kurs wird gerade geplant. Trag dich auf die Warteliste ein, oder wir lernen uns erst kennen."}
           </p>
           {/* Am Handy stehen die zwei Knöpfe untereinander und gleich breit */}
           <div className="relative mx-auto mt-7 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-            <PlatzKnopf kasse />
+            <PlatzKnopf lauf={lauf} kasse />
             <Knopf zweit href="/beratung">
               Erst kennenlernen
             </Knopf>

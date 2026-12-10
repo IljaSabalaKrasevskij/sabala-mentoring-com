@@ -1,12 +1,12 @@
 /* Inhalte der Beratungsseite /beratung: EINE Quelle für die Seite (BeratungView) und für die
    maschinenlesbaren Angaben in page.tsx. Nur einfache Daten, kein JSX: page.tsx liest sie auf dem Server.
-   Preise und Kurstermine kommen aus cohorts.ts (Quelle: Vault, Sabala_Mentoring/Preise).
+   Preise kommen aus cohorts.ts (Quelle: Vault, Sabala_Mentoring/Preise). Den Kurstermin nennt nur die Kursseite.
 
    Die Fragen stammen aus den Session-Analysen der Akademie und aus einer Kunden-Feedbackliste, nicht erfunden:
    Vault, 03_Bereiche/Sabala_Mentoring/Beratungsstunde/Fragenkatalog.
    Bewusst NUR Fragen, keine Antworten. Die Fragen wecken den Bedarf, die Antworten sind das Produkt. */
 
-import { BERATUNG_GUTSCHEIN, CURRENT_COHORT, KURS_PREIS, formatTagMonat } from "./cohorts";
+import { BERATUNG_GUTSCHEIN, KURS_PREIS } from "./cohorts";
 
 // ThriveCart-Checkout, live seit 24.8.2026.
 export const BERATUNG_CHECKOUT = "https://sabala-mentoring.thrivecart.com/sabala-academy-beratungsstunde/";
@@ -119,8 +119,6 @@ export const ABLAUF = [
   { titel: "Du bekommst alles schriftlich", text: "Danach schicke ich dir die Zusammenfassung mit Links, Tools und den nächsten Schritten." },
 ];
 
-const KURS_START = CURRENT_COHORT ? ` Der nächste Kurs startet am ${formatTagMonat(CURRENT_COHORT.start)}.` : "";
-
 /* Einwände vor der Buchung: Frage und Antwort. Stehen als sichtbarer Text auf der Seite und als FAQPage in den Angaben für Google. */
 export const EINWAENDE: [string, string][] = [
   ["Brauche ich Vorwissen?",
@@ -134,5 +132,5 @@ export const EINWAENDE: [string, string][] = [
   ["Wie komme ich an meinen Termin?",
    "Direkt nach dem Kauf bekommst du den Link zur Terminwahl und suchst dir aus, was dir passt. Dazu deinen Gutscheincode."],
   ["Und wenn ich danach doch den Kurs will?",
-   `Dann löst du deinen Code über ${BERATUNG_GUTSCHEIN} € ein und zahlst ${KURS_PREIS - BERATUNG_GUTSCHEIN} € statt ${KURS_PREIS} €.${KURS_START} Zwei Workshops und eine Fragestunde sind inklusive. Termine und Buchung findest du auf der Kursseite.`],
+   `Dann löst du deinen Code über ${BERATUNG_GUTSCHEIN} € ein und zahlst ${KURS_PREIS - BERATUNG_GUTSCHEIN} € statt ${KURS_PREIS} €. Zwei Workshops und eine Fragestunde sind inklusive. Termine und Buchung findest du auf der Kursseite.`],
 ];

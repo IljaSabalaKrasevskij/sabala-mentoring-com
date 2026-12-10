@@ -2,9 +2,7 @@
 
 import { Check } from "lucide-react";
 import {
-  BUCHBAR,
   COCKPIT_EINRICHTUNG_PREIS,
-  COHORTS,
   KURS_PREIS,
   KURS_RATE,
   STATUS_COLOR,
@@ -92,8 +90,8 @@ function BuchungsKarte({ cohort }: { cohort: Cohort }) {
   );
 }
 
-export default function Termine() {
-  if (!BUCHBAR) {
+export default function Termine({ laeufe }: { laeufe: Cohort[] }) {
+  if (!laeufe.length) {
     return (
       <section id="termine" className="relative px-6 py-[12vh]" style={{ background: "var(--tech-bg)" }}>
         <div className="mx-auto max-w-2xl">
@@ -135,7 +133,7 @@ export default function Termine() {
         </div>
 
         <div className="space-y-6 min-[56.25rem]:col-start-2 min-[56.25rem]:row-span-2 min-[56.25rem]:row-start-1 min-[56.25rem]:self-center">
-          {COHORTS.map((c) => (
+          {laeufe.map((c) => (
             <BuchungsKarte key={c.id} cohort={c} />
           ))}
         </div>
