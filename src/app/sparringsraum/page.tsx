@@ -37,6 +37,8 @@ import {
   PASST_NICHT,
   PREIS_DREI,
   PREIS_MONAT,
+  ERSTER,
+  KALENDER,
   SEITE,
   START,
   UNABHAENGIG,
@@ -124,10 +126,10 @@ const FUNKEN_KOPF: [string, string, number, string][] = [
 function Fakten() {
   const fakten: [LucideIcon, string][] = [
     [Video, "Live per Zoom"],
-    [CalendarDays, "2 Termine im Monat"],
-    [Clock, "Je 75 Minuten"],
+    [CalendarDays, "2 Termine im Monat, freitags"],
+    [Clock, "Je 75 Minuten, ab 15 Uhr"],
     [BadgeEuro, `Ab ${euro(PREIS_DREI)} netto im Monat`],
-    [Rocket, `Start im ${START}`],
+    [Rocket, `Start am ${ERSTER}`],
   ];
   return (
     <div className="absolute inset-x-0 bottom-0 z-10 translate-y-1/2 px-4 sm:px-6">
@@ -192,7 +194,7 @@ function VorherNachher() {
         <div className="sr-nach-kopf mt-10 grid items-center gap-12 min-[56.25rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <Reveal tief className="mx-auto w-full max-w-[470px]">
             <ul aria-label="Zwei Termine in jedem Monat" className="m-0 grid list-none grid-cols-3 gap-4 p-0 sm:gap-6">
-              {["Jan", "Feb", "Mär"].map((monat, i) => (
+              {KALENDER.map(([monat, tage], i) => (
                 <li key={monat} className={`sr-kalender ${["-rotate-3", "-translate-y-3", "rotate-3"][i]}`}>
                   <span className="sr-kalender-kopf font-mono">{monat}</span>
                   <span aria-hidden className="flex justify-center gap-3 pb-3 pt-6 sm:pt-8">
@@ -200,7 +202,7 @@ function VorherNachher() {
                     <span className="sr-termin" />
                   </span>
                   <span className="block pb-4 font-mono text-[12.5px] uppercase tracking-[0.14em] sm:pb-6" style={{ color: GOLD_AUF_HELL }}>
-                    2 Termine
+                    {tage}
                   </span>
                 </li>
               ))}
@@ -508,7 +510,7 @@ function Preis() {
           ))}
         </ul>
         <p className="mt-6 text-center text-[0.95rem]" style={{ color: TEXT_AUF_DUNKEL }}>
-          Sichere Kasse, die Rechnung kommt sofort. Los geht es im {START}.
+          Sichere Kasse, die Rechnung kommt sofort. Los geht es am Freitag, {ERSTER}.
         </p>
       </div>
     </section>
@@ -544,7 +546,7 @@ function Fragen() {
         </div>
         <div className="mt-14 text-center">
           <p className="m-0 font-serif text-deep" style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", lineHeight: 1.15 }}>
-            Im Januar geht es los. <span style={{ color: GOLD_AUF_HELL }}>Bring mit, was du gerade baust.</span>
+            Am 15. Januar geht es los. <span style={{ color: GOLD_AUF_HELL }}>Bring mit, was du gerade baust.</span>
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Knopf href={KASSE_DREI} neuerTab>

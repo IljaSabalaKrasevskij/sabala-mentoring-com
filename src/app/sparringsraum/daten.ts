@@ -18,6 +18,15 @@ export const ERSPARNIS = 3 * (PREIS_MONAT - PREIS_DREI);
 
 export const START = "Januar 2027";
 
+/* Iljas Termine bis April 2027 (12.12.2026): freitags 15:00 bis 16:15 Uhr deutscher Zeit, live per Zoom.
+   Der 19.3. ersetzt Karfreitag (26.3.), im März liegen die Termine deshalb nur eine Woche auseinander. */
+export const ERSTER = "15. Januar 2027";
+export const KALENDER: [string, string][] = [
+  ["Jan", "15. · 29."],
+  ["Feb", "12. · 26."],
+  ["Mär", "12. · 19."],
+];
+
 /* Festes Leerzeichen: Zahl und € brechen nie getrennt um. */
 export const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
 
@@ -105,7 +114,7 @@ export const DRIN = [
 ];
 
 export const FRAGEN: [string, string][] = [
-  ["Wann sind die Termine?", `Zweimal im Monat, los geht es im ${START}. Die festen Tage und Uhrzeiten schicke ich dir nach deiner Buchung per Mail, alle in deutscher Zeit.`],
+  ["Wann sind die Termine?", "Zweimal im Monat, immer freitags von 15:00 bis 16:15 Uhr deutscher Zeit. Bis April: 15. und 29. Januar, 12. und 26. Februar, 12. und 19. März, 9. und 23. April 2027. Den Zoom-Link schicke ich dir nach deiner Buchung per Mail."],
   ["Was, wenn ich einen Termin nicht schaffe?", "Dann schaust du die Aufzeichnung. Deine Frage kannst du mir vorher per Mail schicken, wir nehmen sie trotzdem dran."],
   ["Wie kündige ich?", `Monatlich: jederzeit zum Ende des bezahlten Monats, eine kurze Mail an mich reicht. Bei drei Monaten zahlst du dreimal ${euro(PREIS_DREI)} netto, danach endet dein Platz von selbst. Weiter geht es dann monatlich oder mit neuen drei Monaten.`],
   ["Brauche ich ein bezahltes Claude-Abo?", "Zum Zuhören und Fragen nicht. Wer mitbauen will, nimmt am besten Claude Pro oder höher, darin ist Claude Code enthalten."],
