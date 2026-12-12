@@ -8,6 +8,7 @@ import WebkursKarte from "@/components/akademie/WebkursKarte";
 import { BERATUNG_PREIS, aktuellerLauf, formatShortDate } from "@/components/akademie/cohorts";
 import SpecialOfferHinweis from "@/app/special-offer-2026/Hinweis";
 import WorkshopHinweis from "@/app/weihnachtsvideo/Hinweis";
+import SparringsraumHinweis from "@/app/sparringsraum/Hinweis";
 import UmfrageHinweis from "@/app/umfrage/Hinweis";
 
 /* Übersichtsseite der Akademie. Sechs kurze Abschnitte (2026 dazu der Hinweis aufs Special Offer unter dem Kopf): Kopf, dein Einstieg (vier Stufen),
@@ -52,6 +53,7 @@ export default function AkademieHubPage() {
       {/* Umfrage vor dem Workshop-Hinweis: Iljas Wunsch vom 9.12.2026 */}
       <UmfrageHinweis />
       <WorkshopHinweis />
+      <SparringsraumHinweis />
       <SpecialOfferHinweis />
       <AcademyLevels />
       <CourseGrid lauf={lauf} />
