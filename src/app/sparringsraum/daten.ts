@@ -105,7 +105,7 @@ export const DRIN = [
 ];
 
 export const FRAGEN: [string, string][] = [
-  ["Wann sind die Termine?", `Zweimal im Monat, los geht es im ${START}. Die festen Tage und Uhrzeiten bekommst du mit deiner Buchung, alle in deutscher Zeit.`],
+  ["Wann sind die Termine?", `Zweimal im Monat, los geht es im ${START}. Die festen Tage und Uhrzeiten schicke ich dir nach deiner Buchung per Mail, alle in deutscher Zeit.`],
   ["Was, wenn ich einen Termin nicht schaffe?", "Dann schaust du die Aufzeichnung. Deine Frage kannst du mir vorher per Mail schicken, wir nehmen sie trotzdem dran."],
   ["Wie kündige ich?", `Monatlich: jederzeit zum Ende des bezahlten Monats, eine kurze Mail an mich reicht. Bei drei Monaten zahlst du dreimal ${euro(PREIS_DREI)} netto, danach endet dein Platz von selbst. Weiter geht es dann monatlich oder mit neuen drei Monaten.`],
   ["Brauche ich ein bezahltes Claude-Abo?", "Zum Zuhören und Fragen nicht. Wer mitbauen will, nimmt am besten Claude Pro oder höher, darin ist Claude Code enthalten."],
