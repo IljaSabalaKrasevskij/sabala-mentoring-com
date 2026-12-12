@@ -1,0 +1,30 @@
+/* Bewertung (/bewertung). Baut auf umfrage.css auf (u-Klassen und Farben), hier nur Abschnitte und Sterne. Vorsilbe b-. */
+
+@layer components {
+  .b-abschnitt { margin-top: 48px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--u-gold-text) }
+  .b-abschnitt + .u-hinweis { margin-top: 6px }
+  .b-gruppe { display: grid; gap: 10px; margin-top: 28px; border: 0; min-inline-size: 0 }
+  .b-frage { font: 600 20px/1.3 var(--u-serif); text-wrap: balance }
+  .b-gruppe > legend { margin-bottom: 10px } /* die Legende steht außerhalb des Rasters, gap greift bei ihr nicht */
+  .b-frage small { font: 500 14px var(--u-sans); color: var(--u-text2); margin-left: 6px; white-space: nowrap }
+  .b-hinweis { font-size: 15px; line-height: 1.45; color: var(--u-text2) }
+  .b-gruppe .u-feld, .b-gruppe .u-kontakt { margin-top: 0 }
+
+  /* Fünf Sterne: echte Radioknöpfe, unsichtbar über dem Stern. So gehen Tastatur (Pfeiltasten) und Screenreader von selbst. */
+  .b-sterne { display: flex; gap: 4px }
+  .b-stern { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; color: var(--u-linie); cursor: pointer; transition: color .15s, transform .15s var(--u-weich) }
+  .b-stern input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+  .b-stern svg { width: 38px; height: 38px }
+  .b-stern[data-an] { color: var(--u-gold) }
+  .b-stern:has(input:focus-visible) { outline: 3px solid var(--u-gold); outline-offset: 2px }
+  /* Beim Darüberfahren leuchten alle Sterne bis zum Zeiger */
+  @media (hover: hover) {
+    .b-sterne:hover .b-stern { color: var(--u-gold-hell) }
+    .b-sterne .b-stern:hover ~ .b-stern { color: var(--u-linie) }
+    .b-stern:hover { transform: translateY(-2px) }
+  }
+
+  .b-klein { margin-top: 32px }
+  .b-senden { width: 100%; justify-content: center; margin: 16px 0 48px }
+  .b-weiter { display: inline-flex; align-items: center; justify-self: start; text-decoration: none }
+}

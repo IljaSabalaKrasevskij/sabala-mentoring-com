@@ -446,6 +446,35 @@ export default function DatenschutzPage() {
             </p>
           </section>
 
+          <section>
+            <h2 className="font-semibold text-deep-charcoal text-lg mb-4">13. Bewertungen unserer Kurse</h2>
+            <p>
+              Wer an einem unserer Kurse teilgenommen hat, kann ihn unter{" "}
+              <Link href="/bewertung" className="text-refined-gold hover:underline">sabala-mentoring.com/bewertung</Link>{" "}
+              bewerten. Verantwortlich ist die SABALA MENTORING LLC (Angaben in Abschnitt&nbsp;1).
+            </p>
+            <p className="mt-4">
+              Wir verarbeiten dabei Ihre Sterne und Texte, Ihren Vor- und Nachnamen, Ihre E-Mail-Adresse,
+              Ihre Telefonnummer, auf Wunsch Ihre berufliche Tätigkeit, Ihre Wahl zur Veröffentlichung und
+              den Zeitpunkt der Abgabe. Wir nutzen die Angaben, um unsere Kurse auszuwerten und zu
+              verbessern, um Sie bei Rückfragen zu Ihrer Bewertung zu erreichen und um belegen zu können,
+              dass jede Bewertung von einer Person stammt, die am Kurs teilgenommen hat. Rechtsgrundlage ist
+              unser berechtigtes Interesse an guten Kursen und echten Bewertungen (Art. 6 Abs. 1 lit. f DSGVO).
+            </p>
+            <p className="mt-4">
+              Auf unserer Website und in Unterlagen zu unserer KI-Akademie zeigen wir Ihre Bewertung nur, wenn
+              Sie das im Formular erlauben, und nur mit der Namensangabe, die Sie dort wählen (Art. 6 Abs. 1
+              lit. a DSGVO). Ihre Antwort auf die Frage, was wir besser machen können, veröffentlichen wir nie.
+              Ihre Zustimmung können Sie jederzeit per E-Mail an{" "}
+              <a href="mailto:sabala@sabala-mentoring.com" className="text-refined-gold hover:underline whitespace-nowrap">sabala@sabala-mentoring.com</a>{" "}
+              widerrufen. Wir nehmen die Bewertung dann von der Website.
+            </p>
+            <p className="mt-4">
+              Bewertungen, die wir nicht zeigen, löschen wir spätestens drei Jahre nach dem Ende des Kurses.
+              Gezeigte Bewertungen speichern wir, solange sie veröffentlicht sind.
+            </p>
+          </section>
+
         </div>
 
         <div className="mt-20 pt-8 border-t border-deep-charcoal/10 flex gap-6 text-sm text-deep-charcoal/50">
