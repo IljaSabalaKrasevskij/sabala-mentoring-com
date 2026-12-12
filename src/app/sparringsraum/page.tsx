@@ -56,8 +56,8 @@ type Stil = React.CSSProperties & Record<`--${string}`, string>;
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
 
 /* Titel samt Vorlage „ · Sabala Studios“ höchstens 60 Zeichen, Beschreibung höchstens 160. */
-const title = "Sparringsraum: KI live in der Gruppe";
-const TEILEN = "Sparringsraum: zweimal im Monat live mit Ilja, ab Januar 2027.";
+const title = "KI-Sparringsraum: live in der Gruppe";
+const TEILEN = "KI-Sparringsraum: zweimal im Monat live mit Ilja, ab Januar 2027.";
 const description = `Zweimal im Monat live per Zoom: echte Fälle, neue KI-Werkzeuge, Hilfe mit Claude und Zeit für deine Fragen. Ab ${START}, ab ${PREIS_DREI} € netto im Monat.`;
 const BILD = "/sparringsraum/og.jpg";
 
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "Sabala Studios",
-    images: [{ url: BILD, width: 1200, height: 630, alt: "Sparringsraum: zweimal im Monat live mit Ilja" }],
+    images: [{ url: BILD, width: 1200, height: 630, alt: "KI-Sparringsraum: zweimal im Monat live mit Ilja" }],
   },
   twitter: { card: "summary_large_image", title: TEILEN, description, images: [BILD] },
 };
@@ -153,7 +153,7 @@ function Kopf() {
       <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-6 pb-32 pt-24 sm:px-[6vw] md:pb-24 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pb-[calc(7vh+3.5rem)] min-[56.25rem]:pt-[max(8vh,5.4rem)]">
         <div>
           <p className="cs-rise pr-14 font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.2em] text-gold sm:pr-0 sm:tracking-[0.24em]" style={EIN(0)}>
-            Sparringsraum · ab {START}
+            <span className="whitespace-nowrap">KI-Sparringsraum ·</span> <span className="whitespace-nowrap">ab {START}</span>
           </p>
           <h1 className="cs-rise mt-4 text-balance font-serif text-cream" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.45rem)", lineHeight: 1.04, ...EIN(0.05) }}>
             <span className="block">Bring mit, was du baust.</span> <span className="block text-gold-light">Zweimal im Monat live mit mir.</span>
@@ -580,7 +580,7 @@ const angebot = (name: string, preis: number, dauer: string) => ({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Sparringsraum: KI live in der Gruppe",
+  name: "KI-Sparringsraum: live in der Gruppe",
   description,
   url: ADRESSE,
   image: `https://sabala-mentoring.com${BILD}`,

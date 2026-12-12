@@ -110,7 +110,7 @@ export const FRAGEN: [string, string][] = [
   ["Wie kündige ich?", `Monatlich: jederzeit zum Ende des bezahlten Monats, eine kurze Mail an mich reicht. Bei drei Monaten zahlst du dreimal ${euro(PREIS_DREI)} netto, danach endet dein Platz von selbst. Weiter geht es dann monatlich oder mit neuen drei Monaten.`],
   ["Brauche ich ein bezahltes Claude-Abo?", "Zum Zuhören und Fragen nicht. Wer mitbauen will, nimmt am besten Claude Pro oder höher, darin ist Claude Code enthalten."],
   ["Muss ich meinen Fall vor der Gruppe zeigen?", "Nein. Du kannst zuhören, fragen oder deinen Fall zeigen. Vertrauliches zeigst du nur, wenn du willst. Kamera und Name dürfen aus bleiben."],
-  ["Was ist der Unterschied zur Beratungsstunde?", "Die Beratungsstunde ist einmal 60 Minuten nur mit mir. Im Sparringsraum bist du zweimal im Monat dabei, in der Gruppe, und lernst auch an den Fällen der anderen."],
+  ["Was ist der Unterschied zur Beratungsstunde?", "Die Beratungsstunde ist einmal 60 Minuten nur mit mir. Im KI-Sparringsraum bist du zweimal im Monat dabei, in der Gruppe, und lernst auch an den Fällen der anderen."],
   ["Muss ich programmieren können?", "Nein. Wir arbeiten in normalen Sätzen mit Claude. Wo Code entsteht, schreibt ihn Claude."],
   ["Bekomme ich eine Rechnung?", "Ja, die Kasse schickt sie dir direkt nach jeder Zahlung. Die Preise sind netto, die Mehrwertsteuer rechnet die Kasse dazu."],
 ];

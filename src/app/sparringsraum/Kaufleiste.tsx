@@ -34,7 +34,7 @@ export default function Kaufleiste() {
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(212,174,90,0.45)] bg-[rgba(10,8,6,0.88)] backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${zeigen ? "translate-y-0" : "translate-y-full"}`}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        <p className="mr-auto hidden font-mono text-[12.5px] uppercase tracking-[0.2em] text-gold-light md:block">Sparringsraum · ab {START}</p>
+        <p className="mr-auto hidden font-mono text-[12.5px] uppercase tracking-[0.2em] text-gold-light md:block">KI-Sparringsraum · ab {START}</p>
         <a
           href="#preis"
           tabIndex={zeigen ? 0 : -1}

@@ -333,6 +333,11 @@
 }
 
 /* Schmale Fenster: die Bühne steht ruhiger, sonst wird das Bild zu schmal. */
+/* Auf dem Handy passt der Name „KI-Sparringsraum“ nur ohne die drei Punkte in die Fensterleiste. */
+@media (max-width: 39.99rem) {
+  .sr-fenster-leiste .sr-punkt { display: none; }
+}
+
 @media (max-width: 56.24rem) {
   .sr-szene { transform: rotateY(-7deg) rotateX(3deg); }
   .sr-kamera { transform: translateZ(70px) rotateY(14deg); }

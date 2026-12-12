@@ -24,8 +24,8 @@ export default function LiveFenster({ priority = false }: { priority?: boolean }
             <span className="sr-punkt" />
             <span className="sr-punkt" />
             <span className="sr-punkt" />
-            <span className="ml-2 font-mono text-[12.5px] uppercase tracking-[0.16em] text-cream">Sparringsraum</span>
-            <span className="ml-auto flex items-center gap-1.5 font-mono text-[12.5px] uppercase tracking-[0.16em] text-cream">
+            <span className="whitespace-nowrap font-mono text-[12.5px] uppercase tracking-[0.06em] text-cream sm:ml-2 sm:tracking-[0.16em]">KI-Sparringsraum</span>
+            <span className="ml-auto flex items-center gap-1.5 font-mono text-[12.5px] uppercase tracking-[0.06em] text-cream sm:tracking-[0.16em]">
               <span className="sr-live-punkt" />
               Live
             </span>
