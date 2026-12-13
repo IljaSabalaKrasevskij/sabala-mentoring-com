@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sabala Mentoring//Second Brain 2027//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Second Brain mit Claude Code – Januar 2027
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:second-brain-2027-01-13-1@sabala-mentoring.com
+DTSTAMP:20261213T120000Z
+DTSTART:20270113T090000Z
+DTEND:20270113T120000Z
+SUMMARY:Second Brain mit Claude Code · Workshop 1: Einstieg und Setup
+DESCRIPTION:Workshop 1: Einstieg und Setup. Durchgang Januar 2027. Deutsche
+  Ortszeit: 10:00–13:00 Uhr. Der Zoom-Zugang wird separat mit der Kursmai
+ l bereitgestellt.
+LOCATION:Online via Zoom
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:second-brain-2027-01-13-2@sabala-mentoring.com
+DTSTAMP:20261213T120000Z
+DTSTART:20270120T090000Z
+DTEND:20270120T120000Z
+SUMMARY:Second Brain mit Claude Code · Workshop 2: Skills und eigene Proje
+ kte
+DESCRIPTION:Workshop 2: Skills und eigene Projekte. Durchgang Januar 2027. 
+ Deutsche Ortszeit: 10:00–13:00 Uhr. Der Zoom-Zugang wird separat mit der
+  Kursmail bereitgestellt.
+LOCATION:Online via Zoom
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:second-brain-2027-01-13-3@sabala-mentoring.com
+DTSTAMP:20261213T120000Z
+DTSTART:20270127T160000Z
+DTEND:20270127T170000Z
+SUMMARY:Second Brain mit Claude Code · Q&A: Fragen aus der Anwendung
+DESCRIPTION:Q&A: Fragen aus der Anwendung. Durchgang Januar 2027. Deutsche 
+ Ortszeit: 17:00–18:00 Uhr. Der Zoom-Zugang wird separat mit der Kursmail
+  bereitgestellt.
+LOCATION:Online via Zoom
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

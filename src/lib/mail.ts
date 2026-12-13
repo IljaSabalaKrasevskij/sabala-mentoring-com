@@ -93,3 +93,12 @@ export async function umfrageDankeSenden(an: string, en: boolean): Promise<boole
   await senden(an, umfrageDanke(en));
   return true;
 }
+
+/** Kursorganisation ohne Newsletter-Zwang. Marketing bekommt weiterhin den Abmeldelink. */
+export async function kursMailSenden(m: import("./kurse").KursSendung, basis: string) {
+  if (!mailBereit()) throw new Error("Postfach nicht eingerichtet");
+  const d = { betreff: m.betreff, vorschau: m.vorschau, inhalt: m.inhalt, vorname: m.vorname, abmelden: `${basis}/newsletter/abmelden?t=${m.abmelden ?? "probe"}`, kurs: !m.marketing };
+  const kopf: Record<string,string> = { "Message-ID": `<kurs-${m.id}@sabala-mentoring.com>` };
+  if (m.marketing && m.abmelden) { kopf["List-Unsubscribe"] = `<${basis}/api/newsletter/abmelden?t=${m.abmelden}>`; kopf["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"; }
+  await senden(m.an, { betreff: d.betreff, text: streckenText(d), html: streckenHtml(d) }, kopf);
+}
