@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
-import { Motive } from "@/components/webkurs/Scheibe";
-import SchichtenKopf from "@/components/webkurs/SchichtenKopf";
-import Schichten from "@/components/webkurs/Schichten";
-import { Fragen, HeuteDanach, MaschinenBlick, Mitgaben, Rahmen } from "@/components/webkurs/Abschnitte";
+import WerkstattReise from "@/components/webkurs/WerkstattReise";
+import WerkstattVerbindungen from "@/components/webkurs/WerkstattVerbindungen";
+import { WerkstattKurs, WerkstattFragen } from "@/components/webkurs/WerkstattInhalte";
 import Warteliste from "@/components/webkurs/Warteliste";
-import { FRAGEN, KURS_NAME, KURS_PFAD, SCHICHTEN, SEITEN_BESCHREIBUNG, SEITEN_TITEL, WEBKURS_LIVE_ZEIT, WEBKURS_PREIS } from "@/components/webkurs/daten";
+import { ANTWORT, FRAGEN, KURS_NAME, KURS_PFAD, SCHICHTEN, SEITEN_BESCHREIBUNG, SEITEN_TITEL, WEBKURS_LIVE_ZEIT, WEBKURS_PREIS } from "@/components/webkurs/daten";
+import "@/components/webkurs/werkstatt.css";
+import "@/components/webkurs/werkstatt-zukunft.css";
 
-/* Ankündigungsseite für den Kurs „Webseiten bauen mit Claude Code“. Der Kurs ist noch nicht buchbar:
-   Es gibt eine Warteliste, keinen Termin. Acht kurze Abschnitte: Kopf als Scroll-Film, sechs Schichten,
-   was sich ändert, was du mitbekommst, Google und KI, der Rahmen mit Preis, Warteliste, Fragen. */
+/* Drei zusammenhängende Szenen führen in die ruhige Kursseite.
+   Der Kurs ist angekündigt; Termin und Buchung sind noch nicht geöffnet. */
 
 const SEITE = `https://sabala-mentoring.com${KURS_PFAD}`;
-const KURZ = "Live-Kurs in sechs Wochen: Du lernst KI-Webdesign wie die Profis, baust deine eigene Webseite mit Claude Code, stellst sie auf deiner Domain live und machst sie sichtbar bei Google und in KI-Antworten. Skills, Prompts und Code-Bibliothek gehören dazu.";
 
 export const metadata: Metadata = {
-  title: SEITEN_TITEL,
+  title: { absolute: `${SEITEN_TITEL} · Sabala Mentoring` },
   description: SEITEN_BESCHREIBUNG,
   alternates: { canonical: KURS_PFAD },
   openGraph: {
@@ -23,10 +22,10 @@ export const metadata: Metadata = {
     url: KURS_PFAD,
     type: "website",
     locale: "de_DE",
-    siteName: "Sabala Studios",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `Sabala Academy · ${KURS_NAME}` }],
+    siteName: "Sabala Mentoring",
+    images: [{ url: "/akademie/webkurs/werkstatt/closed.png", width: 1672, height: 941, alt: `Die schwebende Werkstatt · ${KURS_NAME}` }],
   },
-  twitter: { card: "summary_large_image", title: SEITEN_TITEL, description: SEITEN_BESCHREIBUNG, images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", title: SEITEN_TITEL, description: SEITEN_BESCHREIBUNG, images: ["/akademie/webkurs/werkstatt/closed.png"] },
 };
 
 /* Maschinenlesbare Angaben: der Kurs mit Preis und Gruppengröße und die Fragen.
@@ -39,7 +38,7 @@ function angaben() {
         "@type": "Course",
         "@id": `${SEITE}#kurs`,
         name: KURS_NAME,
-        description: KURZ,
+        description: ANTWORT,
         url: SEITE,
         inLanguage: "de-DE",
         teaches: SCHICHTEN.map((s) => s.name),
@@ -70,19 +69,13 @@ function angaben() {
 
 export default function WebkursPage() {
   return (
-    <main className="wk wk-seite flex-1">
+    <div className="ww-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(angaben()).replace(/</g, "\\u003c") }} />
-      <Motive />
-      <SchichtenKopf />
-      <div className="wk-danach">
-        <Schichten />
-        <HeuteDanach />
-        <Mitgaben />
-        <MaschinenBlick />
-        <Rahmen />
-        <Warteliste />
-        <Fragen />
-      </div>
-    </main>
+      <WerkstattReise />
+      <WerkstattKurs />
+      <WerkstattVerbindungen />
+      <div className="wk ww-anmeldung"><Warteliste kompakt /></div>
+      <WerkstattFragen />
+    </div>
   );
 }

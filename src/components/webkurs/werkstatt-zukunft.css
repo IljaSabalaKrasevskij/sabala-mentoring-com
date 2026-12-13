@@ -1,0 +1,418 @@
+/* The course becomes a spatial atelier. Legibility is the starting point. */
+.ww-page{--ww-gold-text:#755521;--ww-rand:clamp(24px,6vw,116px);--ww-mx:0;--ww-my:0}
+.ww-page .ww-kicker{font-size:14px;letter-spacing:.11em;line-height:1.6}
+.ww-page .ww-knopf,.ww-page .ww-textlink{font-size:18px;min-height:48px}
+.ww-page .ww-knopf{padding:15px 24px;gap:24px}
+.ww-ruhe-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#d3c5af;text-decoration:underline;text-underline-offset:4px;margin-top:8px}
+.ww-kursinhalt-lesehilfe{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ww-reise[data-bewegung="aus"] .ww-kursinhalt-lesehilfe{display:none}
+.ww-page :is(a,button,input,summary):focus-visible{outline:3px solid #d8ac50;outline-offset:5px}
+.ww-page :is(h1,h2,h3){text-wrap:balance}
+
+/* The floating surfaces keep their identity when the scroll crosses a section. */
+.ww-flugraum{position:fixed;left:40%;top:16%;width:56%;height:68%;z-index:8;perspective:1500px;perspective-origin:50% 50%;pointer-events:none;visibility:hidden;clip-path:inset(-30% -10% -30% -10%);--ww-mx:0;--ww-my:0;--ww-strom:0}
+.ww-flugraum .ww-modell-position{top:50%;opacity:1}
+.ww-flugraum .ww-modell-mass{transform:none}
+.ww-flugraum .ww-blatt{background:transparent;border:0;border-radius:8px;box-shadow:none;color:#fff1d9}
+.ww-flugraum .ww-blatt:before,.ww-flugraum .ww-blatt:after{display:none}
+.ww-holo-parallaxe{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--ww-my,0) * -5deg)) rotateY(calc(var(--ww-mx,0) * 7deg));will-change:transform}
+.ww-holo-glas{position:absolute;inset:0;overflow:hidden;border:1px solid #f1d59c77;border-radius:7px;background:#15130f;box-shadow:0 1px 0 #ffe1a5,0 3px 0 #846035,0 7px 0 #17150e,0 28px 70px #0009,inset 0 0 30px #d6aa5e1a;transform:translateZ(0)}
+.ww-holo-glas img{object-fit:cover;object-position:50% 50%}
+.ww-holo-ferne{transform:scale(1.055) translate(calc(var(--ww-mx,0) * -5px),calc(var(--ww-my,0) * -4px))}
+.ww-holo-vordergrund{position:absolute;inset:0;mask-image:radial-gradient(ellipse 42% 64% at 69% 51%,#000 20%,#000d 47%,transparent 83%);transform:scale(1.055) translate(calc(var(--ww-mx,0) * 9px),calc(var(--ww-my,0) * 7px))}
+.ww-holo-schatten{position:absolute;inset:0;background:linear-gradient(90deg,#080b0fe6,transparent 58%),linear-gradient(0deg,#0a0b0e8c,transparent 30%)}
+.ww-holo-reflex{position:absolute;inset:-70%;background:linear-gradient(112deg,transparent 42%,#ffe6bd14 48%,#fff7e029 50%,transparent 57%);transform:translateX(calc(var(--ww-mx,0) * 100px + var(--ww-strom,0) * 4px)) rotate(calc(var(--ww-my,0) * 8deg));mix-blend-mode:screen}
+.ww-holo-rahmen{position:absolute;inset:-6px;border:1px solid #c9a16a3b;border-radius:10px;transform:translateZ(9px)}
+.ww-holo-rahmen i{position:absolute;width:29px;height:16px;border-color:#f0d9ae;border-style:solid;border-width:0;filter:drop-shadow(0 0 6px #e0b57166)}
+.ww-holo-rahmen i:nth-child(1){left:-1px;top:-1px;border-top-width:1px;border-left-width:1px}
+.ww-holo-rahmen i:nth-child(2){right:-1px;top:-1px;border-top-width:1px;border-right-width:1px}
+.ww-holo-rahmen i:nth-child(3){right:-1px;bottom:-1px;border-bottom-width:1px;border-right-width:1px}
+.ww-holo-rahmen i:nth-child(4){left:-1px;bottom:-1px;border-bottom-width:1px;border-left-width:1px}
+.ww-holo-orbit{position:absolute;inset:0;width:100%;height:100%;color:#e9c180;transform:translateZ(27px) translate(calc(var(--ww-mx,0) * 5px),calc(var(--ww-my,0) * 4px));opacity:calc(.12 + var(--ww-lesefokus,1) * .42);stroke-dashoffset:calc(var(--ww-strom,0) * -6px)}
+.ww-holo-nummer{position:absolute;left:27px;top:22px;font-family:var(--font-geist-mono),monospace;font-size:23px;letter-spacing:.06em;color:#e8c38a;transform:translateZ(32px)}
+.ww-holo-caption{position:absolute;left:27px;bottom:33px;width:47%;transform:translateZ(42px) translate(calc(var(--ww-mx,0) * 3px),calc(var(--ww-my,0) * 3px))}
+.ww-page .ww-holo-caption h3{font-size:43px;line-height:1.03;color:#fff2db;letter-spacing:-.025em;text-shadow:0 2px 12px #0009;text-wrap:balance}
+.ww-holo-sichtbarkeit .ww-holo-caption h3{font-size:39px}
+.ww-reise[data-bewegung="an"]{height:760svh}
+.ww-szene{left:40%;right:3%;top:15%;height:72%}
+.ww-ruhe-licht{background:radial-gradient(ellipse at 75% 46%,#57432a33,transparent 47%),linear-gradient(150deg,#0d1014,#1a1815 72%,#121212);overflow:hidden}
+.ww-raumnetz{position:absolute;inset:5% -20% -80%;background-image:linear-gradient(#d8b16c15 1px,transparent 1px),linear-gradient(90deg,#d8b16c15 1px,transparent 1px);background-size:90px 90px;transform:perspective(700px) rotateX(62deg) translateY(120px);mask-image:radial-gradient(ellipse,#0008,transparent 66%)}
+.ww-raumring{position:absolute;left:36%;top:12%;width:65%;aspect-ratio:1;border:1px solid #d6b67c21;border-radius:50%;transform:rotateX(53deg) rotateZ(-24deg);box-shadow:0 0 65px #b98a3f0d,inset 0 0 80px #b98a3f0a}
+.ww-kopfzeile{font-size:15px;height:86px;padding:0 var(--ww-rand);padding-left:max(90px,var(--ww-rand));padding-right:125px;gap:15px}
+.ww-kopfzeile a{min-height:44px;display:inline-flex;align-items:center}
+.ww-page .ww-kopfzeile>a:last-child{font-size:15px}
+.ww-page .ww-geschichte :is(h1,h2) br{display:block}
+.ww-objekt-welt{position:absolute;inset:0}
+.ww-objekt-foto{object-fit:contain}
+.ww-reise[data-objekt="bereit"] .ww-objekt-foto{opacity:0}
+.ww-kulisse{background:#151514}
+.ww-kulisse>img{opacity:.4}
+.ww-flugraum .ww-holo-caption,.ww-flugraum .ww-holo-nummer{opacity:var(--ww-lesefokus,1)}
+.ww-geschichte{width:34%;top:49%;max-width:520px}
+.ww-geschichte :is(h1,h2){font-size:clamp(60px,6.3vw,110px);line-height:1.02;margin-top:22px}
+.ww-story-text{font-size:clamp(20px,1.55vw,24px);line-height:1.55;max-width:420px;margin-top:28px;color:#f0e3cc}
+.ww-detail{font-size:17px;line-height:1.6;color:#d9c9ab;margin-top:22px}
+.ww-story-knopf{margin-top:30px}
+.ww-ebenen-kapitel{left:var(--ww-rand);top:29%;width:29%;max-width:460px;color:#fff1dc}
+.ww-page .ww-ebenen-kapitel h2{font-size:clamp(50px,5.1vw,82px);line-height:1.04;margin-top:22px;color:#fff1dc;text-wrap:balance}
+.ww-page .ww-ebenen-kapitel p:not(.ww-kicker){font-size:clamp(20px,1.55vw,24px);line-height:1.6;color:#e1d4bf;max-width:420px;margin-top:24px}
+.ww-page .ww-ebenen-kapitel .ww-ebenen-zaehler{font-family:var(--font-geist-mono),monospace;font-size:20px;letter-spacing:.05em;line-height:1;margin:0;color:#e8c58b}
+.ww-ebenen-zaehler span{color:#b9ad98}
+.ww-weiter{font-size:14px;letter-spacing:.04em;color:#d7c29b;bottom:28px}
+.ww-weiter-text{font-size:16px}
+.ww-kapitel-name{min-width:150px}
+
+/* The last image arrives, then becomes the visitor's own unfolding composition. */
+.ww-atelier{height:190svh;background:#121212;--ww-entwurf:1;--ww-landung:1}
+.ww-atelier-buehne{min-height:750px}
+.ww-atelier-hintergrund img{transform:scale(1.13) translate(calc(var(--ww-mx,0) * -8px),calc(var(--ww-my,0) * -6px))}
+.ww-atelier-hintergrund>div{background:linear-gradient(90deg,#121212f5 10%,#121212df 42%,#121212b3),linear-gradient(0deg,#121212,transparent 38%,#121212 100%)}
+.ww-atelier-gitter{background-size:100px 100px;opacity:.5}
+.ww-atelier-worte{top:22%;left:var(--ww-rand);width:34%;max-width:520px}
+.ww-atelier h2{font-size:clamp(74px,7.3vw,122px);line-height:.97;margin-top:24px}
+.ww-atelier-einladung{font-size:clamp(20px,1.55vw,24px);line-height:1.6;max-width:420px;color:#e3d8c5;margin-top:30px}
+.ww-atelier-papier{right:4%;top:29%;width:54%;aspect-ratio:1.6875;transform:none;perspective:1500px;opacity:var(--ww-landung)}
+.ww-atelier-ankunft{position:absolute;inset:0;opacity:calc(1 - var(--ww-entwurf));transform:scale(calc(1 - .04 * var(--ww-entwurf)))}
+.ww-atelier-ankunft .ww-holo-parallaxe{transform:none}
+.ww-atelier-ankunft .ww-holo-caption,.ww-atelier-ankunft .ww-holo-nummer{transform:none}
+.ww-atelier-ankunft .ww-holo-caption h3{font-size:clamp(26px,3.1vw,52px)}
+.ww-atelier-entwurf{position:absolute;inset:0;opacity:var(--ww-entwurf);transform-style:preserve-3d;transform:rotateY(calc(var(--ww-mx,0) * 5deg)) rotateX(calc(var(--ww-my,0) * -4deg))}
+.ww-atelier-bild{position:absolute;inset:0;width:auto;height:auto;transform:none;box-shadow:0 30px 90px #0009;border:1px solid #d2af7766;border-radius:8px;overflow:hidden}
+.ww-atelier-bild img{object-fit:cover;transform:scale(1.05) translate(calc(var(--ww-mx,0) * -6px),calc(var(--ww-my,0) * -5px))}
+.ww-entwurf-glas{position:absolute;inset:0;border:1px solid #d9ba7d55;border-radius:8px;transform:translate3d(calc(-16px * var(--ww-entwurf)),calc(18px * var(--ww-entwurf)),30px);background:linear-gradient(110deg,#ffe9b30b,transparent 50%);pointer-events:none}
+.ww-entwurf-wort{position:absolute;left:7%;bottom:12%;font-family:var(--font-instrument),Georgia,serif;font-size:clamp(40px,5vw,80px);line-height:.95;color:#fff1da;transform:translateZ(55px);text-shadow:0 3px 25px #000}
+.ww-entwurf-wort em{color:#e9c58c}
+.ww-entwurf-linie{position:absolute;inset:-3%;width:106%;height:106%;pointer-events:none;stroke-dasharray:100;stroke-dashoffset:calc(100 - 100 * var(--ww-atelier));opacity:.55}
+.ww-atelier-voraussetzung{bottom:6%;left:var(--ww-rand);right:var(--ww-rand);align-items:center}
+.ww-atelier-voraussetzung p,.ww-atelier-voraussetzung a{font-size:18px;line-height:1.65;color:#d9cab1;max-width:570px}
+.ww-atelier-voraussetzung a{padding:12px 0;color:#efd29c;min-height:44px}
+.ww-bildreise{position:fixed;visibility:hidden;pointer-events:none;z-index:9;overflow:hidden;border:1px solid #d9bd8d77;border-radius:8px;box-shadow:0 30px 80px #0007;will-change:transform}
+.ww-bildreise img{object-fit:cover}
+
+/* A shared dark space carries the picture into a larger, tactile gallery. */
+.ww-bildwelten{position:relative;background:#121212;color:#f7eddb;padding-top:120px;padding-bottom:130px}
+.ww-bildwelten-kopf{padding:0;min-height:0}
+.ww-bildwelten .ww-kicker,.ww-bildwelten em{color:#e5c68c}
+.ww-bildwelten-kopf h2{font-size:clamp(68px,7.4vw,116px);line-height:.98;margin-top:24px}
+.ww-bildwelten-kopf>p:last-child{font-size:22px;line-height:1.6;color:#ddd1be;max-width:550px;margin-top:28px}
+.ww-akkordeon{height:570px;margin-top:62px;gap:18px}
+.ww-akkordeon-bild{border:1px solid #bd9a6055;border-radius:7px;background:#151515;isolation:isolate}
+.ww-akkordeon-bild:after{background:linear-gradient(0deg,#0e0e0ef5,transparent 68%)}
+.ww-akkordeon-bild>img{transform:scale(1.06) translate(calc(var(--ww-mx,0) * -8px),calc(var(--ww-my,0) * -7px));transition:transform .2s ease-out;object-position:64% 50%}
+.ww-akkordeon-bild.ww-akkordeon-aktiv>img{transform:scale(1.04) translate(calc(var(--ww-mx,0) * -8px),calc(var(--ww-my,0) * -7px))}
+.ww-akkordeon-licht{position:absolute;inset:0;background:radial-gradient(ellipse at calc(50% + var(--ww-mx,0) * 35%) calc(50% + var(--ww-my,0) * 35%),#ffe8bd16,transparent 55%);z-index:1}
+.ww-akkordeon-nummer{font-size:18px;top:27px;left:26px;right:26px}
+.ww-akkordeon-text{left:28px;right:28px;bottom:32px;z-index:2}
+.ww-akkordeon-text strong,.ww-akkordeon-aktiv .ww-akkordeon-text strong{font-size:clamp(35px,3.7vw,56px);line-height:1.08}
+.ww-akkordeon-text>span{font-size:20px;line-height:1.6;max-width:440px}
+.ww-archiv{background:#121212}
+.ww-archiv-hintergrund{inset:-50px 0}
+.ww-archiv-hintergrund img,.ww-pass-hintergrund img{transform:scale(1.1) translateY(var(--ww-tiefe,0px))}
+.ww-archiv-hintergrund>div{background:linear-gradient(180deg,#121212 0%,#1212128c 30%,#121212b0 70%,#121212)}
+.ww-archiv-kopf h2,.ww-bibliothek-kopf h2{font-size:clamp(72px,7.4vw,118px)}
+.ww-mappen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:55px 32px;max-width:1050px;margin:85px auto 0;padding:0 15px 40px}
+.ww-mappe+.ww-mappe{margin-left:0}
+.ww-mappe{width:auto;max-width:none;--ww-versatz:0;--ww-winkel:-2deg}
+.ww-mappe-2,.ww-mappe-4{--ww-winkel:2deg}
+.ww-mappe summary{min-height:230px;padding:30px}
+.ww-mappen-reiter{font-size:16px;color:#755521}
+.ww-mappen-symbol{font-size:55px;margin:20px 0}
+.ww-mappe h3{font-size:40px;max-width:100%}
+.ww-mappen-inhalt{padding:0 30px 30px}
+.ww-mappen-inhalt p{font-size:20px;line-height:1.65;color:#59472d}
+.ww-mappen-oeffnen{font-size:28px}
+.ww-mappe-4 .ww-mappen-inhalt p{color:#f2dfbd}
+.ww-bibliothek-welt{background:#121212}
+.ww-bibliothek-kopf>p:last-child{font-size:22px;color:#ddd1bc;line-height:1.6;max-width:600px}
+.ww-spirale-bedienung>div>span,.ww-spirale-hinweis{font-size:16px}
+.ww-spirale-bedienung h3{font-size:38px}
+.ww-spirale-chrom>span{display:none}
+.ww-spirale-hinweis{margin-top:24px}
+
+/* The portrait remains personal: one message, room for the face, no signature. */
+.ww-mentor-text{top:23%;width:42%;max-width:650px}
+.ww-mentor-text .ww-kicker{font-size:14px}
+.ww-mentor h2{font-size:clamp(64px,6.5vw,108px);line-height:1.01;margin-top:24px}
+.ww-mentor-text>p:not(.ww-kicker){font-size:clamp(21px,1.65vw,25px);line-height:1.6;color:#f1e2c8;max-width:400px;margin-top:32px}
+.ww-mentor .ww-textlink{font-size:18px;margin-top:22px}
+.ww-mentor-zeiten{left:var(--ww-rand);right:var(--ww-rand);bottom:7%;font-size:18px;gap:40px;border-top:1px solid #c7a66d55;padding-top:28px}
+.ww-mentor-zeiten span{gap:14px}
+.ww-mentor-zeiten b{font-size:58px;line-height:1}
+.ww-mentor-schatten{background:linear-gradient(90deg,#17110dec,#17110d9c 38%,transparent 70%),linear-gradient(0deg,#17110ff2,transparent 35%,transparent 88%,#121212)}
+.ww-kurspass-welt{background:#17110f}
+.ww-pass-hintergrund>div{background:linear-gradient(180deg,#17110f,transparent 35%,#17110fbb)}
+.ww-pass-titel h2{font-size:clamp(54px,6vw,86px)}
+.ww-pass-preis p,.ww-pass-fakten dd,.ww-pass-mitgabe p,.ww-pass-abriss strong,.ww-pass-abriss p{font-size:18px;line-height:1.65;color:#604d32}
+.ww-pass-preis{align-items:center}
+.ww-pass-fakten dt{font-size:14px;color:#755521;line-height:1.5}
+.ww-pass-fakten{gap:28px 38px}
+.ww-pass-abriss{flex-wrap:wrap}
+.ww-pass-titel em{color:#755521}
+.ww-pass-abriss .ww-knopf{font-size:18px}
+.ww-anmeldung .wk-zeile2{font-size:14px}
+.ww-anmeldung .wk-h2{font-size:clamp(48px,5vw,78px);line-height:1.08}
+.ww-anmeldung .wk-h2>span{font-size:1em;line-height:1.08;display:block;margin-top:0}
+.ww-anmeldung .wk-fakten li,.ww-anmeldung .wk-klein,.ww-anmeldung .wk-form-titel,.ww-anmeldung .wk-feld,.ww-anmeldung .wk-knopf{font-size:18px;line-height:1.65}
+.ww-anmeldung .wk-feld{min-height:54px}
+.ww-anmeldung .wk-form :is(label,label span){font-size:16px!important;line-height:1.65!important}
+.ww-anmeldung .wk-form label{padding:8px 0}
+.ww-anmeldung .wk-form input[type=checkbox]{min-width:22px;min-height:22px}
+.ww-anmeldung .wk-klein{color:#e0d0b5}
+.ww-anmeldung .wk-form{gap:18px}
+.ww-fragen-kopf p:last-child{font-size:20px;color:#665437}
+.ww-fragen-neu .ww-fragen-liste summary{font-size:clamp(28px,2.6vw,40px);line-height:1.25}
+.ww-fragen-neu .ww-fragen-liste summary>b{font-size:14px;color:#755521}
+.ww-fragen-neu .ww-fragen-liste details p{font-size:20px;line-height:1.7;color:#5b4c39;padding-top:10px}
+.ww-schluss>p,.ww-schluss>a:last-child{font-size:18px}
+.ww-stille-welten{display:grid;grid-template-columns:1fr 1fr;gap:55px 35px;list-style:none;padding:0;margin-top:50px}
+.ww-stille-bild{position:relative;aspect-ratio:1.6875;margin-bottom:26px;--ww-mx:0;--ww-my:0}
+.ww-stille-bild .ww-holo-caption,.ww-stille-bild .ww-holo-nummer{display:none}
+.ww-stille-welten h3{font-size:42px}
+.ww-stille-welten p{font-size:20px;line-height:1.65;margin-top:16px}
+
+@media(max-width:1100px){
+ .ww-geschichte{width:35%}.ww-geschichte :is(h1,h2){font-size:64px}.ww-kopfzeile{padding-right:110px}
+ .ww-ebenen-kapitel{top:29%;width:29%}.ww-page .ww-ebenen-kapitel h2{font-size:52px}
+ .ww-atelier-worte{top:22%;width:33%}.ww-atelier h2{font-size:78px}
+ .ww-atelier-papier{top:32%;width:54%;right:4%}
+ .ww-mentor h2{font-size:67px}.ww-mentor-text{width:45%;top:22%}
+ .ww-akkordeon{height:490px}.ww-akkordeon-nummer{left:22px;right:22px}
+}
+@media(max-width:850px) and (min-width:701px){
+ .ww-geschichte{width:37%}.ww-geschichte :is(h1,h2){font-size:61px}
+ .ww-kopfzeile{font-size:14px;gap:12px}
+ .ww-atelier-voraussetzung{gap:25px}.ww-atelier-voraussetzung p{max-width:390px}
+ .ww-mappe{max-width:none}.ww-mappe-4{margin-top:0}
+ .ww-mentor-text{width:47%;top:25%}.ww-mentor h2{font-size:61px}
+ .ww-mentor-text>p:not(.ww-kicker){font-size:21px;max-width:300px}
+ .ww-mentor-zeiten{font-size:18px;gap:20px}.ww-mentor-zeiten span{display:block}.ww-mentor-zeiten b{display:block;margin-bottom:8px}
+ .ww-pass-preis{display:block}.ww-pass-preis p{margin-top:20px}
+}
+@media(max-width:700px){
+ .ww-page{--ww-rand:24px}
+ .ww-reise[data-bewegung="an"]{height:800svh}
+ .ww-buehne{min-height:660px}
+ .ww-kopfzeile{height:76px;left:0;padding:0 24px;padding-right:83px;font-size:14px;gap:12px}
+ .ww-kopfzeile>span{display:none}.ww-kopfzeile>a:last-child{gap:8px}
+ .ww-geschichte{left:24px;top:99px;width:calc(100% - 48px);max-width:none;transform:none}
+ .ww-geschichte .ww-kicker{font-size:14px;letter-spacing:.04em}
+ .ww-geschichte :is(h1,h2){font-size:55px;line-height:.99;margin-top:17px;max-width:100%}
+ .ww-story-text{font-size:18px;line-height:1.5;margin-top:18px;max-width:330px}
+ .ww-story-knopf{margin-top:20px}
+ .ww-story-knopf .ww-knopf{font-size:18px;min-height:50px;padding:12px 18px}
+ .ww-detail{font-size:16px;margin-top:14px}
+ .ww-ruhe-link{font-size:14px;min-height:34px;margin-top:8px}
+ .ww-szene{left:0;right:0;top:58%;height:38%}
+ .ww-page .ww-kopfzeile>a:last-child{font-size:14px}
+ .ww-kopfzeile>a:first-child{margin-left:56px}
+ .ww-kopfzeile{padding-left:12px;padding-right:80px;gap:8px}
+ .ww-ebenen-kapitel{left:24px;top:108px;width:calc(100% - 48px);max-width:none}
+ .ww-page .ww-ebenen-kapitel h2{font-size:48px;line-height:1.04;margin-top:18px;max-width:100%}
+ .ww-page .ww-ebenen-kapitel p:not(.ww-kicker){font-size:18px;line-height:1.55;margin-top:20px;max-width:500px}
+ .ww-page .ww-ebenen-kapitel .ww-ebenen-zaehler{font-size:18px;margin:0}
+ .ww-weiter{left:24px;right:24px;bottom:20px;font-size:14px;gap:12px;flex-wrap:nowrap}
+ .ww-kapitel-name{min-width:0}.ww-weiter-text{display:none}.ww-scroll-linie{min-width:30px}
+ .ww-atelier{height:auto}.ww-atelier-buehne{height:auto;min-height:0;padding:90px 24px 55px;overflow:hidden}
+ .ww-atelier-worte{position:relative;left:auto;top:auto;width:100%;max-width:600px}
+ .ww-atelier .ww-kicker{font-size:14px}.ww-atelier h2{font-size:80px;line-height:.96;margin-top:24px}
+ .ww-atelier-einladung{font-size:20px;line-height:1.6;margin-top:26px;max-width:500px}
+ .ww-atelier-papier{position:relative;top:auto;right:auto;width:100%;aspect-ratio:1.6875;margin:70px auto 66px}
+ .ww-atelier-ankunft .ww-holo-caption h3{font-size:28px}
+ .ww-entwurf-wort{font-size:45px}
+ .ww-atelier-voraussetzung{position:relative;left:auto;right:auto;bottom:auto;padding-top:25px;display:block}
+ .ww-atelier-voraussetzung p,.ww-atelier-voraussetzung a{font-size:18px;line-height:1.65;max-width:none}
+ .ww-atelier-voraussetzung a{margin-top:16px;display:inline-flex;align-items:center;gap:15px}
+ .ww-bildwelten{padding-top:60px;padding-bottom:85px}
+ .ww-bildwelten-kopf h2{font-size:66px;line-height:1.01}.ww-bildwelten-kopf>p:last-child{font-size:20px;line-height:1.6;margin-top:24px;max-width:100%}
+ .ww-akkordeon{height:640px;margin-top:36px;gap:12px}
+ .ww-akkordeon-bild{min-height:86px}.ww-akkordeon-bild.ww-akkordeon-aktiv{flex:5}
+ .ww-akkordeon-nummer{font-size:16px;left:18px;right:18px;top:18px}
+ .ww-akkordeon-nummer i{width:30px;height:30px;font-size:21px}
+ .ww-akkordeon-text{left:18px;right:18px;bottom:22px}
+ .ww-akkordeon-text strong{font-size:29px;padding-left:29px}
+ .ww-akkordeon-aktiv .ww-akkordeon-text strong{font-size:42px;line-height:1.05;padding-left:0}
+ .ww-akkordeon-text>span{font-size:18px;line-height:1.55}
+ .ww-archiv{padding:75px 24px 80px}
+ .ww-archiv-kopf h2,.ww-bibliothek-kopf h2{font-size:70px;line-height:1;margin-top:22px}
+ .ww-mappen{display:grid;grid-template-columns:1fr;gap:35px;margin-top:55px;padding:0 4px 25px}
+ .ww-mappe{width:100%;max-width:100%}
+ .ww-mappe summary{padding:26px;min-height:190px}.ww-mappe h3{font-size:38px;margin-top:35px;max-width:100%}
+ .ww-mappen-symbol{font-size:44px;right:26px;top:36px;margin:0;opacity:.55}
+ .ww-mappen-reiter{font-size:16px}.ww-mappen-inhalt{padding:0 26px 27px}.ww-mappen-inhalt p{font-size:18px;line-height:1.65}
+ .ww-bibliothek-kopf>p:last-child{font-size:20px;line-height:1.6;margin-top:24px}
+ .ww-spirale-bedienung{gap:14px}.ww-spirale-bedienung h3{font-size:32px}.ww-spirale-bedienung>div>span{font-size:16px}
+ .ww-spirale-hinweis{font-size:16px;line-height:1.65;margin-top:25px}
+ .ww-mentor{height:auto}.ww-mentor-buehne{height:auto;min-height:0;padding:420px 24px 55px}
+ .ww-mentor-fotowelt{bottom:auto;height:700px}
+ .ww-mentor-fotowelt>img{object-position:70% 50%}
+ .ww-mentor-schatten{background:linear-gradient(0deg,#17110f 0%,#17110f 18%,#17110ff2 40%,transparent 70%),linear-gradient(180deg,#121212,transparent 12%)}
+ .ww-mentor-text{position:relative;left:auto;right:auto;top:auto;width:auto;max-width:none}
+ .ww-mentor-text .ww-kicker{font-size:14px}
+ .ww-mentor h2{font-size:60px;line-height:1.02;margin-top:22px}
+ .ww-mentor-text>p:not(.ww-kicker){font-size:20px;line-height:1.6;margin-top:26px;max-width:500px}
+ .ww-mentor .ww-textlink{font-size:18px;margin-top:22px}
+ .ww-mentor-zeiten{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:1fr;gap:20px;font-size:20px;margin-top:40px;padding-top:30px}
+ .ww-mentor-zeiten span{display:flex;align-items:center;gap:20px;max-width:none}.ww-mentor-zeiten b{font-size:52px;width:38px;margin:0}
+ .ww-kurspass-welt{padding:75px 25px 85px}.ww-kurspass{padding:27px 23px 0}
+ .ww-pass-titel h2{font-size:49px;line-height:1.04}.ww-pass-preis>strong{font-size:88px}
+ .ww-pass-preis p,.ww-pass-fakten dd,.ww-pass-mitgabe p,.ww-pass-abriss strong,.ww-pass-abriss p{font-size:18px;line-height:1.65;color:#604d32}
+ .ww-pass-fakten dt{font-size:14px}.ww-pass-fakten{gap:25px;padding:28px 0}
+ .ww-pass-abriss{margin:0 -23px;padding:26px 23px 30px}
+ .ww-pass-abriss .ww-knopf{font-size:18px;padding:14px;min-height:54px}
+ .ww-anmeldung .wk-form{padding:26px 18px}
+ .ww-anmeldung .wk-h2{font-size:49px}
+ .ww-anmeldung .wk-form label,.ww-anmeldung .wk-form label span{font-size:16px!important}
+ .ww-fragen-kopf{gap:15px;align-items:start}.ww-fragen-kopf>span{font-size:110px}
+ .ww-fragen-kopf h2{font-size:59px}.ww-fragen-kopf p:last-child{font-size:18px;max-width:none}
+ .ww-fragen-neu .ww-fragen-liste summary{font-size:28px;line-height:1.25;gap:12px}
+ .ww-fragen-neu .ww-fragen-liste summary>b{font-size:14px;width:24px}
+ .ww-fragen-neu .ww-fragen-liste details p{font-size:18px;line-height:1.7;padding:4px 0 28px 36px}
+ .ww-schluss>p,.ww-schluss>a:last-child{font-size:18px;line-height:1.65}
+ .ww-stille-welten{grid-template-columns:1fr;gap:42px}.ww-stille-welten p{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ww-flugraum,.ww-bildreise{display:none}
+ .ww-holo-parallaxe,.ww-holo-ferne,.ww-holo-vordergrund,.ww-holo-reflex,.ww-holo-orbit,.ww-atelier-hintergrund img,.ww-atelier-entwurf,.ww-atelier-bild img,.ww-akkordeon-bild>img,.ww-pass-hintergrund img,.ww-archiv-hintergrund img{transform:none!important}
+ .ww-atelier-papier{opacity:1!important}.ww-atelier-ankunft{display:none}.ww-atelier-entwurf{opacity:1}
+ .ww-atelier-bild{opacity:1!important}.ww-atelier,.ww-mentor{height:auto}.ww-atelier-buehne,.ww-mentor-buehne{position:relative}
+ .ww-reise .ww-buehne{position:relative}
+ .ww-page *, .ww-page *:before,.ww-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.ww-reise[data-bewegung="aus"]+.ww-flugraum{display:none}
+.ww-reise[data-bewegung="aus"] .ww-objekt{display:none}
+.ww-reise[data-bewegung="aus"] .ww-objekt-foto{opacity:1!important}
+.ww-page[data-ruhe="an"] .ww-bildreise{display:none}
+.ww-page[data-ruhe="an"] :is(.ww-holo-parallaxe,.ww-holo-ferne,.ww-holo-vordergrund,.ww-holo-reflex,.ww-holo-orbit,.ww-atelier-hintergrund img,.ww-atelier-entwurf,.ww-atelier-bild img,.ww-akkordeon-bild>img,.ww-pass-hintergrund img,.ww-archiv-hintergrund img){transform:none!important}
+.ww-page[data-ruhe="an"] .ww-atelier-papier{opacity:1!important}
+.ww-page[data-ruhe="an"] .ww-atelier-ankunft{display:none}
+.ww-page[data-ruhe="an"] .ww-atelier-entwurf{opacity:1}
+.ww-page[data-ruhe="an"] .ww-atelier-bild{opacity:1!important}
+.ww-page[data-ruhe="an"] :is(.ww-atelier,.ww-mentor){height:auto}
+.ww-page[data-ruhe="an"] :is(.ww-atelier-buehne,.ww-mentor-buehne){position:relative}
+.ww-page[data-ruhe="an"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.ww-page[data-ruhe="an"] .ww-mentor-fotowelt>canvas{display:none}
+.ww-page[data-ruhe="an"] .ww-mentor-fotowelt>img{opacity:1!important}
+@media(max-width:700px) and (max-height:649px){
+ .ww-reise[data-bewegung]{height:auto}
+ .ww-reise .ww-buehne{position:relative;height:800px;min-height:800px}
+ .ww-reise .ww-szene{top:500px;height:260px}
+ .ww-reise .ww-ebenen-kapitel,.ww-reise .ww-weiter{display:none}
+ .ww-stille-schichten{display:block}
+ .ww-flugraum{display:none}
+}
+
+/* The offer is readable before the cinematic journey starts. Long headers scroll naturally. */
+.ww-reise[data-bewegung="an"]{height:calc(760svh + var(--ww-ueberhang,0px))}
+.ww-reise .ww-buehne{height:var(--ww-buehnenhoehe,100svh);min-height:700px;top:calc(-1 * var(--ww-ueberhang,0px))}
+.ww-reise[data-bewegung="aus"] .ww-buehne{top:0}
+.ww-geschichte{top:110px;transform:none;width:47%;max-width:760px}
+.ww-story-panel{display:block;position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.ww-story-panel.ww-aktiv{position:relative;inset:auto;visibility:visible;pointer-events:auto}
+.ww-story-panel:first-child{width:min(47vw,760px)}
+.ww-reise[data-kapitel="kursweg"] .ww-geschichte{top:calc(var(--ww-ueberhang,0px) + 110px);width:37%;max-width:530px}
+.ww-geschichte :is(h1,h2){font-size:clamp(46px,4.5vw,76px);line-height:1.04;margin-top:18px;text-wrap:pretty}
+.ww-story-text{font-size:clamp(18px,1.3vw,22px);line-height:1.55;max-width:640px;margin-top:20px}
+.ww-header-umfang{display:flex;flex-direction:column;gap:4px;border-left:2px solid #d8b471;padding-left:18px;margin-top:24px;font-size:clamp(18px,1.3vw,21px);line-height:1.5;color:#f4e7d1}
+.ww-header-umfang strong{font-weight:600;color:#f9ebd2}
+.ww-header-format,.ww-header-preis{font-size:16px;line-height:1.6;color:#dfd1ba;margin-top:12px;max-width:640px}
+.ww-story-knopf{margin-top:22px;gap:14px 24px}
+.ww-geschichte .ww-story-knopf>.ww-textlink{display:inline-flex;font-size:18px;color:#efd7a5}
+.ww-ruhe-link{margin-top:6px;font-size:15px;min-height:44px}
+.ww-story-loesung{margin-top:26px;padding-top:22px;border-top:1px solid #d6b77366;max-width:520px}
+.ww-story-loesung h3{font-family:var(--font-satoshi),Arial,sans-serif;font-size:23px;line-height:1.35;letter-spacing:0;color:#f3d6a1;font-weight:500}
+.ww-story-loesung p{font-size:19px;line-height:1.6;color:#e4d5bd;margin-top:12px}
+.ww-szene{top:calc(var(--ww-ueberhang,0px) + 16svh);height:72svh;left:45%;right:0}
+.ww-ebenen-kapitel{top:calc(var(--ww-ueberhang,0px) + 22svh);width:32%;max-width:500px}
+.ww-page .ww-ebenen-kapitel h2{font-size:clamp(43px,4.5vw,72px);overflow-wrap:break-word}
+.ww-page .ww-ebenen-kapitel p:not(.ww-kicker){font-size:clamp(19px,1.4vw,23px);line-height:1.55}
+.ww-page .ww-holo-caption h3{font-size:38px}
+.ww-holo-caption{width:58%;bottom:29px}
+.ww-atelier h2{font-size:clamp(64px,6vw,104px);line-height:1.04}
+.ww-atelier-worte{width:38%;max-width:570px;top:19%}
+.ww-atelier-einladung{max-width:510px;font-size:clamp(20px,1.5vw,24px)}
+.ww-entwurf-url{position:absolute;left:7%;top:8%;display:flex;align-items:center;gap:10px;color:#fff0d9;font-size:clamp(14px,1.5vw,22px);font-family:var(--font-satoshi),Arial,sans-serif;text-shadow:0 2px 14px #000}
+.ww-entwurf-url i{width:9px;height:9px;border-radius:50%;background:#cce1a6;box-shadow:0 0 15px #cce1a655}
+.ww-entwurf-wort{font-size:clamp(35px,4vw,66px)}
+.ww-fundament{background:#121212;color:#f5ead7;padding-top:100px;padding-bottom:100px}
+.ww-fundament-innen{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%}
+.ww-fundament header{align-self:start;position:sticky;top:110px}
+.ww-fundament h2{font-size:clamp(54px,5vw,82px);margin-top:24px;line-height:1.06}
+.ww-fundament .ww-kicker,.ww-fundament em{color:#e5c68c}
+.ww-fundament header>p:last-child{font-size:21px;line-height:1.65;margin-top:25px;color:#ddd0bb}
+.ww-aufgaben{list-style:none;margin:0;padding:0}
+.ww-aufgaben li{display:flex;gap:22px;padding:32px 0 38px;border-top:1px solid #ad8d5759}
+.ww-aufgabe-nummer{flex:none;font-family:var(--font-geist-mono),monospace;font-size:18px;color:#dcb777;line-height:1.8}
+.ww-aufgaben .ww-aufgabe-frage{font-size:16px;line-height:1.55;color:#d5be94;margin:0 0 14px}
+.ww-aufgaben h3{font-size:clamp(32px,3vw,46px);line-height:1.1;color:#f6ead5}
+.ww-aufgaben p{font-size:20px;line-height:1.65;color:#ded2c1;margin-top:20px}
+.ww-aufgaben .ww-aufgabe-werkzeug{font-size:17px;line-height:1.6;color:#eccd97;margin-top:20px;border-left:2px solid #ad8d57;padding-left:15px}
+.ww-material-intro{font-size:22px;line-height:1.65;max-width:650px;color:#e4d7c2;margin:26px auto 0}
+.ww-archiv-kopf h2,.ww-bibliothek-kopf h2{font-size:clamp(60px,6.1vw,98px)}
+.ww-spirale-nutzen{font-size:20px;line-height:1.65;text-align:center;max-width:650px;margin:26px auto 0;color:#e7d9c2;min-height:3.3em}
+.ww-akkordeon{height:620px}
+.ww-akkordeon-text strong,.ww-akkordeon-aktiv .ww-akkordeon-text strong{font-size:clamp(32px,3vw,50px)}
+.ww-mentor-text{top:18%}
+.ww-mentor-text>p:not(.ww-kicker){max-width:520px}
+.ww-mentor-zeiten{gap:30px;align-items:start}
+.ww-mentor-zeiten span{flex:1;font-size:18px;line-height:1.5;max-width:350px}
+.ww-pass-titel h2{font-size:clamp(50px,5vw,77px);line-height:1.06}
+.ww-pass-voraussetzung{padding:28px 0 34px;border-top:1px solid #b99a6255}
+.ww-pass-voraussetzung h3{font-size:36px;line-height:1.15}
+.ww-pass-voraussetzung p{font-size:18px;line-height:1.65;color:#604d32;margin-top:18px}
+.ww-pass-voraussetzung .ww-textlink{margin-top:12px}
+.ww-stille-einstieg{max-width:820px;margin-bottom:90px}
+.ww-stille-einstieg>p{font-size:21px;line-height:1.65;margin-top:25px}
+.ww-stille-einstieg .ww-story-loesung{max-width:none}
+.ww-stille-einstieg .ww-story-loesung h3{color:#755521}
+.ww-stille-einstieg .ww-story-loesung p{color:#59472d}
+@media(max-width:1100px){
+ .ww-kopfzeile{height:76px}
+ .ww-geschichte :is(h1,h2){font-size:46px}
+ .ww-story-loesung h3{font-size:22px}.ww-story-loesung p{font-size:18px}
+ .ww-atelier-worte{top:16%;width:40%}.ww-atelier h2{font-size:65px}
+ .ww-atelier-einladung{font-size:20px}
+ .ww-mentor-text{top:13%;width:45%}.ww-mentor h2{font-size:62px}
+ .ww-mentor-text>p:not(.ww-kicker){font-size:20px;line-height:1.55;margin-top:25px}
+ .ww-mentor-zeiten{font-size:17px;gap:22px}
+ .ww-fundament-innen{gap:6%}.ww-fundament h2{font-size:58px}
+}
+@media(max-width:700px){
+ .ww-reise[data-bewegung="an"]{height:calc(800svh + var(--ww-ueberhang,0px))}
+ .ww-reise .ww-buehne{height:var(--ww-buehnenhoehe,1180px);min-height:0}
+ .ww-geschichte,.ww-reise[data-kapitel="kursweg"] .ww-geschichte{left:24px;width:calc(100% - 48px);max-width:none;top:98px;transform:none}
+ .ww-story-panel:first-child{width:calc(100vw - 48px)}
+ .ww-reise[data-kapitel="kursweg"] .ww-geschichte{top:calc(var(--ww-ueberhang,0px) + 70px)}
+ .ww-geschichte .ww-kicker{max-width:310px;font-size:14px;line-height:1.6}
+ .ww-geschichte :is(h1,h2){font-size:44px;line-height:1.06;margin-top:17px}
+ .ww-story-text{font-size:18px;line-height:1.55;max-width:none;margin-top:20px}
+ .ww-header-umfang{font-size:18px;margin-top:24px;padding-left:14px;gap:8px}
+ .ww-header-format,.ww-header-preis{font-size:16px;line-height:1.6;margin-top:16px}
+ .ww-story-knopf{margin-top:22px;gap:8px 18px}.ww-story-knopf>.ww-textlink{font-size:18px}
+ .ww-ruhe-link{font-size:15px;min-height:44px;margin-top:8px}
+ .ww-szene{left:0;right:0;top:calc(var(--ww-ueberhang,0px) + 64svh);height:30svh}
+ .ww-reise[data-bewegung="aus"] .ww-szene{top:auto;bottom:24px;height:36svh}
+ .ww-story-loesung{margin-top:20px;padding-top:18px}
+ .ww-story-loesung h3{font-size:21px}.ww-story-loesung p{font-size:18px;line-height:1.5;margin-top:12px}
+ .ww-ebenen-kapitel{left:24px;width:calc(100% - 48px);max-width:none;top:calc(var(--ww-ueberhang,0px) + 82px)}
+ .ww-page .ww-ebenen-kapitel h2{font-size:43px;line-height:1.08;margin-top:18px}
+ .ww-page .ww-ebenen-kapitel p:not(.ww-kicker){font-size:18px;line-height:1.55;margin-top:20px}
+ .ww-atelier-worte{position:relative;top:auto;left:auto;width:100%;max-width:none}
+ .ww-atelier h2{font-size:61px;line-height:1.05}.ww-atelier-einladung{font-size:20px}
+ .ww-entwurf-wort{font-size:36px}.ww-entwurf-url{font-size:15px}
+ .ww-bildwelten-kopf h2{font-size:56px}
+ .ww-fundament{padding-top:65px;padding-bottom:65px}
+ .ww-fundament-innen{grid-template-columns:1fr;gap:44px}
+ .ww-fundament header{position:relative;top:auto}
+ .ww-fundament h2{font-size:54px}.ww-fundament header>p:last-child{font-size:20px}
+ .ww-aufgaben li{gap:15px;padding:28px 0 35px}.ww-aufgaben h3{font-size:36px}
+ .ww-aufgaben p{font-size:18px}.ww-aufgaben .ww-aufgabe-werkzeug{font-size:16px}
+ .ww-archiv-kopf h2,.ww-bibliothek-kopf h2{font-size:57px;line-height:1.05}
+ .ww-material-intro,.ww-spirale-nutzen{font-size:18px;line-height:1.65}
+ .ww-spirale-nutzen{min-height:6.6em}
+ .ww-akkordeon{height:700px}.ww-akkordeon-text strong{font-size:25px;line-height:1.1}
+ .ww-akkordeon-aktiv .ww-akkordeon-text strong{font-size:37px}
+ .ww-mentor-text{top:auto;width:auto}.ww-mentor h2{font-size:60px}
+ .ww-mentor-zeiten span{font-size:18px;max-width:none}
+ .ww-pass-titel h2{font-size:47px}.ww-pass-voraussetzung h3{font-size:33px}
+ .ww-stille-einstieg>p{font-size:18px}.ww-stille-einstieg{margin-bottom:65px}
+}
