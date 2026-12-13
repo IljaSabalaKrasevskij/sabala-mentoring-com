@@ -20,12 +20,12 @@ import AnmeldeForm from "./AnmeldeForm";
    die Warteliste. Alle Knöpfe weiter oben und Links von anderen Seiten springen per #termine hierher. */
 
 const DRIN: [was: string, wert: number | string][] = [
-  ["Workshop 1 live (2,5 Stunden): dein Wissen an einem Ort", 249],
-  ["Workshop 2 live (2,5 Stunden): Claude bekommt ein Gedächtnis", 249],
-  ["Skill-Paket: fünf Skills von Closing-Routine bis Repo-Vetting", 19],
+  ["Workshop 1 live (3 Stunden): Claude Code und dein Second Brain einrichten", 249],
+  ["Workshop 2 live (3 Stunden): Skills und eigene Projekte umsetzen", 249],
+  ["Skill-Paket für Wissen, Recherche, Schreiben und Projektarbeit", 19],
   ["Live-Umsetzung und Fragen in beiden Workshops", 49],
   ["Fragestunde (1 Stunde live)", "inklusive"],
-  ["Starter-Vault, Vorlagen und alle Prompts", "inklusive"],
+  ["Vorbereitung, Starter-Vault, Vorlagen und alle Prompts", "inklusive"],
   ["Bonus: Design-Paket und ein Werkzeug nach Wahl, Social Media Cockpit oder Mail- und Newsletter-Programm", "geschenkt"],
 ];
 
@@ -68,7 +68,9 @@ function BuchungsKarte({ cohort }: { cohort: Cohort }) {
         <span className="pb-1 text-[0.95rem] leading-snug" style={{ color: TEXT_AUF_DUNKEL }}>
           netto zzgl. MwSt.
           <br />
-          oder 2 × {KURS_RATE} €
+          oder 2 Monatsraten à {KURS_RATE} €
+          <br />
+          (gesamt {KURS_RATE * 2} € netto)
         </span>
       </div>
 
@@ -127,7 +129,7 @@ export default function Termine({ laeufe }: { laeufe: Cohort[] }) {
 
       {/* Drei Teile: Kopf, Buchungskarte, Liste. Am Handy in dieser Reihenfolge, damit Termine, Preis und Knopf
           gleich oben stehen. Am Laptop stehen Kopf und Liste links, die Karte rechts daneben. */}
-      <div className="relative mx-auto grid max-w-6xl gap-x-14 gap-y-8 min-[56.25rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[56.25rem]:gap-y-6">
+      <div className="relative mx-auto grid max-w-6xl gap-x-14 gap-y-8 min-[56.25rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[56.25rem]:gap-y-6 min-[56.25rem]:grid-rows-[auto_1fr]">
         <div className="min-[56.25rem]:col-start-1 min-[56.25rem]:row-start-1">
           <SektionsKopf links zeile="Dein Platz" titel="Alles drin. Ein Preis." />
         </div>

@@ -35,7 +35,7 @@ export default function Werkzeuge() {
           zeile="Die Werkzeuge"
           titel={
             <>
-              Vier Werkzeuge. Einmal richtig verbunden. <span className="text-gold-light">Ein System.</span>
+              Claude Code und dein Wissen. <span className="text-gold-light">Werkzeuge passend zum Projekt.</span>
             </>
           }
         />
@@ -90,7 +90,7 @@ export default function Werkzeuge() {
                       <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-gold text-tech-bg">
                         <Check aria-hidden size={14} strokeWidth={3} />
                       </span>
-                      Gemeinsam eingerichtet
+                      Im Kurs erklärt
                     </p>
                   </div>
                 </div>

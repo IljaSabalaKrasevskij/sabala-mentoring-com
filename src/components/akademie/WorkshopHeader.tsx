@@ -52,13 +52,13 @@ export default function WorkshopHeader({ lauf }: { lauf?: Cohort }) {
         </p>
 
         <h1 className="cs-rise mt-4 text-balance font-serif text-cream" style={{ fontSize: "clamp(2.5rem, 4.6vw, 4.1rem)", lineHeight: 1.05, ...EIN(0.05) }}>
-          Claude vergisst nach jeder Session alles. <span className="text-gold-light min-[56.25rem]:block">Das hier ändert das.</span>
+          Dein Second Brain. <span className="text-gold-light min-[56.25rem]:block">Mit Claude Code.</span>
         </h1>
 
         <div className="mt-8 grid items-start gap-10 min-[56.25rem]:mt-7 min-[56.25rem]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[56.25rem]:gap-14">
           <div className="cs-rise" style={EIN(0.12)}>
             <p className="max-w-xl text-pretty text-[1.06rem] leading-relaxed min-[56.25rem]:text-[1.12rem]" style={{ color: "rgba(250,248,245,0.86)" }}>
-              In zwei Live-Workshops richten wir dein Second Brain ein, mit Obsidian, Gemini Notebook und Claude Code. Danach kennt Claude dein Wissen, deine Kunden und deine Projekte, und jede Session beginnt dort, wo die letzte aufgehört hat.
+              Vom ersten Start bis zu deinem eigenen Projekt: Wir richten Claude Code und dein Second Brain ein, geben deiner Arbeit Kontext und setzen passende Skills ein. Zwei Workshops mit je drei Stunden, eine Stunde Q&A und klare Vorbereitung. Maximal sechs Menschen in der Runde.
             </p>
 
             {/* Die Handy-Leiste (PlatzLeiste) zeigt sich, sobald dieser Knopf aus dem Bild ist */}
