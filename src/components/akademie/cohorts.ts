@@ -15,9 +15,78 @@ export type Cohort = {
 };
 
 export const COHORTS: Cohort[] = [
-  // Neue Läufe in zeitlicher Reihenfolge eintragen. Ein Lauf ist buchbar bis zum Beginn von Workshop 1,
-  // danach fällt er von selbst heraus. Ohne buchbaren Lauf zeigt /akademie statt Kauf-Knöpfen die Warteliste.
-  // Historie steht im Vault, nicht hier.
+  {
+    "id": "second-brain-2027-01-13",
+    "start": "2027-01-13",
+    "sessions": [
+      {
+        "label": "Workshop 1",
+        "date": "2027-01-13",
+        "time": "10:00–13:00 Uhr MEZ"
+      },
+      {
+        "label": "Workshop 2",
+        "date": "2027-01-20",
+        "time": "10:00–13:00 Uhr MEZ"
+      },
+      {
+        "label": "Q&A",
+        "date": "2027-01-27",
+        "time": "17:00–18:00 Uhr MEZ"
+      }
+    ],
+    "capacity": 6,
+    "checkoutUrl": "https://sabala-mentoring.thrivecart.com/second-brain-claude-code-januar-2027/",
+    "status": "offen"
+  },
+  {
+    "id": "second-brain-2027-02-24",
+    "start": "2027-02-24",
+    "sessions": [
+      {
+        "label": "Workshop 1",
+        "date": "2027-02-24",
+        "time": "10:00–13:00 Uhr MEZ"
+      },
+      {
+        "label": "Workshop 2",
+        "date": "2027-03-03",
+        "time": "10:00–13:00 Uhr MEZ"
+      },
+      {
+        "label": "Q&A",
+        "date": "2027-03-10",
+        "time": "17:00–18:00 Uhr MEZ"
+      }
+    ],
+    "capacity": 6,
+    "checkoutUrl": "https://sabala-mentoring.thrivecart.com/second-brain-claude-code-februar-2027/",
+    "status": "offen"
+  },
+  {
+    "id": "second-brain-2027-03-24",
+    "start": "2027-03-24",
+    "sessions": [
+      {
+        "label": "Workshop 1",
+        "date": "2027-03-24",
+        "time": "10:00–13:00 Uhr MEZ"
+      },
+      {
+        "label": "Workshop 2",
+        "date": "2027-03-31",
+        "time": "10:00–13:00 Uhr MESZ"
+      },
+      {
+        "label": "Q&A",
+        "date": "2027-04-07",
+        "time": "17:00–18:00 Uhr MESZ"
+      }
+    ],
+    "capacity": 6,
+    "checkoutUrl": "https://sabala-mentoring.thrivecart.com/second-brain-claude-code-maerz-2027/",
+    "status": "offen"
+  }
 ];
 
 /* Buchbar bis zum Beginn von Workshop 1, deutsche Zeit (sessionZeiten).

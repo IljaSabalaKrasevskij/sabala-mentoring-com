@@ -9,18 +9,18 @@ import type { Cohort } from "./cohorts";
 
 const FUER = [
   "du schon mit Kunden oder an eigenen Projekten arbeitest",
-  "du mit Claude angefangen hast und merkst, dass es ohne Setup zäh wird",
+  "du mit Claude Code starten oder dein bisheriges Setup verbessern willst",
   "du beide Workshops live einplanst und zwei Wochen dranbleibst",
   "du Token sparen und spürbar schneller arbeiten willst",
   "du bessere Ergebnisse für deine Kundenprojekte willst",
 ];
 
 const NOCH_NICHT = [
-  "du kein Claude Code Pro holen willst",
+  "du keinen passenden Claude-Code-Zugang einrichten willst",
   "du nur die Aufzeichnung ansehen möchtest",
   "du nicht beide Workshops einplanen kannst",
   "du deine Arbeitsweise nicht ändern möchtest",
-  "du noch ganz am Anfang stehst",
+  "du kein eigenes Projekt oder keine konkrete Aufgabe mitbringen möchtest",
 ];
 
 export default function Qualify({ lauf }: { lauf?: Cohort }) {
@@ -88,11 +88,11 @@ export default function Qualify({ lauf }: { lauf?: Cohort }) {
                 ))}
               </ul>
               <p className="mt-6 border-t pt-4 text-[0.95rem] leading-relaxed" style={{ borderColor: "rgba(250,248,245,0.14)", color: TEXT_AUF_DUNKEL }}>
-                Du stehst noch am Anfang? Dann ist die{" "}
+                Du möchtest zuerst deine Möglichkeiten sortieren? Die{" "}
                 <a href="/beratung" className="text-gold-light underline underline-offset-4">
                   Beratungsstunde
                 </a>{" "}
-                der bessere erste Schritt.
+                gibt dir dafür Raum.
               </p>
             </TiltCard>
           </Reveal>

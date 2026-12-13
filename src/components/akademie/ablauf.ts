@@ -13,7 +13,7 @@ export const WERKZEUGE: Werkzeug[] = [
   { id: "comet", name: "Comet Browser", zusatz: "mit Perplexity", rolle: "Deine Recherche", text: "Dein KI-Browser. Perplexity ist direkt eingebaut, du findest und liest Quellen ohne 20 offene Tabs.", workshop: 1 },
   { id: "notebooklm", name: "Gemini Notebook", zusatz: "früher NotebookLM", rolle: "Deine Expertendatenbank", text: "Videos, PDFs und Webseiten werden zu einer Wissensdatenbank, die du befragen kannst.", workshop: 1 },
   { id: "obsidian", name: "Obsidian", zusatz: "mit PARA-Struktur", rolle: "Dein Second Brain", text: "Dein Wissen als einfache Dateien auf deinem Rechner, verlinkt und geordnet. Es gehört dir.", workshop: 1 },
-  { id: "claude", name: "Claude Code", zusatz: "mit Memory-System", rolle: "Dein Gedächtnis", text: "Claude arbeitet direkt in deinem Second Brain und weiß, woran ihr gearbeitet habt.", workshop: 2 },
+  { id: "claude", name: "Claude Code", zusatz: "mit deinem Projektkontext", rolle: "Dein Arbeitswerkzeug", text: "Claude arbeitet mit den Dateien und dem Kontext, die du für dein Projekt freigibst.", workshop: 1 },
 ];
 
 /* Ein Schritt im Workshop. `art`: "werkzeug" = eines der vier Werkzeuge oben (mit `id`),
@@ -24,43 +24,93 @@ export type Workshop = { nr: 1 | 2; art: string; titel: string; mit: string; sch
 
 export const WORKSHOPS: Workshop[] = [
   {
-    nr: 1,
-    art: "Workshop 1 · 2,5 Stunden live",
-    titel: "Dein Wissen an einem Ort",
-    mit: "Comet Browser, Gemini Notebook und Obsidian",
-    schritte: [
-      { art: "rahmen", name: "Ankommen", text: "Kurze Runde: Wo stehst du, was willst du mitnehmen? Dazu ein Blick in mein eigenes Second Brain." },
-      { art: "werkzeug", id: "comet", name: "Comet Browser mit drei Erweiterungen", text: "Wir richten Comet ein. Damit hast du Perplexity direkt im Browser und schickst Webseiten und YouTube-Videos mit einem Klick in dein Notebook." },
-      { art: "baustein", name: "Firecrawl", text: "Holt ganze Webseiten sauber als Text. Claude besorgt sich seine Quellen damit selbst, ohne Kopieren und Einfügen." },
-      { art: "werkzeug", id: "notebooklm", name: "Gemini Notebook", text: "Dein erstes Notebook mit eigenen Quellen. Aus Videos, PDFs und Webseiten wird eine Wissensdatenbank, die antwortet." },
-      { art: "werkzeug", id: "obsidian", name: "Obsidian mit PARA-Struktur", text: "Dein Second Brain entsteht: dein Wissen als einfache Dateien auf deinem Rechner. Das Einsortieren übernimmt danach Claude." },
-      { art: "rahmen", name: "Abschluss", text: "Rückblick, deine Fragen und deine Aufgabe bis Workshop 2." },
+    "nr": 1,
+    "art": "Workshop 1 · 3 Stunden live",
+    "titel": "Claude Code und dein Second Brain",
+    "mit": "Claude Code, Obsidian und deiner CLAUDE.md",
+    "schritte": [
+      {
+        "art": "rahmen",
+        "name": "Dein Ziel",
+        "text": "Welches Projekt bringst du mit? Wir wählen einen ersten Anwendungsfall und prüfen die Vorbereitung."
+      },
+      {
+        "art": "werkzeug",
+        "id": "claude",
+        "name": "Claude Code startklar machen",
+        "text": "Installation, Anmeldung, Terminal und erste Aufgabe. Du verstehst, wo Claude arbeitet und wie du Änderungen prüfst."
+      },
+      {
+        "art": "werkzeug",
+        "id": "obsidian",
+        "name": "Dein Second Brain",
+        "text": "Wir strukturieren Wissen, Projekte und Notizen in einem eigenen Ordner. Ein vorhandener Vault kann die Basis sein."
+      },
+      {
+        "art": "baustein",
+        "name": "Deine CLAUDE.md",
+        "text": "Dein Kontext: Ziele, Arbeitsweise, Schreibstil und klare Grenzen für den Zugriff auf Dateien."
+      },
+      {
+        "art": "baustein",
+        "name": "Ein Setup für echte Arbeit",
+        "text": "Projektordner, Sicherung und wiederholbare Abläufe. Wir prüfen Ergebnisse, bevor Änderungen übernommen werden."
+      },
+      {
+        "art": "rahmen",
+        "name": "Deine erste Anwendung",
+        "text": "Du bearbeitest eine kleine Aufgabe aus deinem Projekt und hältst die nächsten Schritte fest."
+      }
     ],
-    danach: [
-      "Ein Recherche-Setup, das aus Stunden Minuten macht",
-      "Dein Wissen aus Videos, PDFs und Webseiten, durchsuchbar",
-      "Ein Second Brain auf deinem Rechner, das Claude lesen kann",
-    ],
+    "danach": [
+      "Ein eingerichtetes Claude Code mit einem getesteten Arbeitsablauf",
+      "Dein Second Brain und eine persönliche CLAUDE.md",
+      "Eine erste Anwendung für dein eigenes Projekt"
+    ]
   },
   {
-    nr: 2,
-    art: "Workshop 2 · 2,5 Stunden live",
-    titel: "Claude bekommt ein Gedächtnis",
-    mit: "Claude Code, deiner CLAUDE.md und MCP",
-    schritte: [
-      { art: "rahmen", name: "Ankommen", text: "Steht dein Second Brain? Wir klären, was seit Workshop 1 offen ist." },
-      { art: "werkzeug", id: "claude", name: "Terminal und Claude Code", text: "Wir installieren alles Schritt für Schritt, auch wenn du das Terminal noch nie geöffnet hast." },
-      { art: "baustein", name: "Deine CLAUDE.md", text: "Die eine Datei, die Claude sagt, wer du bist, wie du arbeitest und worauf er zugreifen darf." },
-      { art: "baustein", name: "MCP-Verbindungen", text: "So bekommt Claude Zugriff auf Obsidian und Gemini Notebook, also auf dein Wissen." },
-      { art: "baustein", name: "Fünf Skills", text: "Closing-Routine, Repo-Vetting, Humanizer, Notebook-Skill und Memory. Die Regel dabei: erst prüfen, dann installieren." },
-      { art: "rahmen", name: "Abschluss", text: "Der Test: Du fragst Claude, woran ihr gearbeitet habt. Dazu Rückblick und Ausblick auf die Fragestunde." },
+    "nr": 2,
+    "art": "Workshop 2 · 3 Stunden live",
+    "titel": "Skills für deine Projekte",
+    "mit": "deinem Setup, passenden Skills und eigenen Anwendungsfällen",
+    "schritte": [
+      {
+        "art": "rahmen",
+        "name": "Was hat funktioniert?",
+        "text": "Wir klären offene Setup-Fragen und schauen auf deine Erfahrungen seit Workshop 1."
+      },
+      {
+        "art": "baustein",
+        "name": "Skills verstehen und prüfen",
+        "text": "Was macht ein Skill, wann hilft er und wie passt du ihn an? Wir prüfen Quelle, Anforderungen und Zugriffe vor dem Einrichten."
+      },
+      {
+        "art": "baustein",
+        "name": "Wissen und Recherche",
+        "text": "Quellen sammeln, Notizen strukturieren und Projektergebnisse im Second Brain wiederfinden."
+      },
+      {
+        "art": "baustein",
+        "name": "Schreiben und Projektarbeit",
+        "text": "Texte in deinem Stil, klare nächste Schritte und wiederkehrende Aufgaben. Du wählst Skills passend zu deiner Arbeit."
+      },
+      {
+        "art": "baustein",
+        "name": "Verbindungen nach Bedarf",
+        "text": "Wir besprechen, wann weitere Werkzeuge und MCP-Verbindungen deinem Projekt helfen, und richten einen passenden Anwendungsfall ein."
+      },
+      {
+        "art": "rahmen",
+        "name": "Dein Projekt weiterführen",
+        "text": "Du testest den Ablauf, dokumentierst ihn und bringst offene Fragen zur Q&A mit."
+      }
     ],
-    danach: [
-      "Du fragst: „Woran haben wir gearbeitet?“ Claude weiß es.",
-      "Nach jeder Session schreibt Claude von selbst eine Tagesnotiz",
-      "Claude greift bei jeder Aufgabe auf dein Wissen zu",
-    ],
-  },
+    "danach": [
+      "Passende Skills für deine Arbeit, die du verstehst und anpassen kannst",
+      "Ein erprobter Anwendungsfall aus deinem Projekt",
+      "Eine Routine, mit der du dein Second Brain weiterführst"
+    ]
+  }
 ];
 
 export const FRAGESTUNDE = {
@@ -74,7 +124,7 @@ export const FRAGESTUNDE = {
    `symbol` ist der Name eines lucide-Symbols (Seite: Werkzeuge der Bibliothek, PDF: dieselbe Datei). */
 export type Posten = { symbol: string; name: string; text: string };
 
-/* Die Skills richten wir in Workshop 2 gemeinsam ein. Die Sätze sind bewusst kurz:
+/* Aus diesen Skills wählen wir in Workshop 2 passend zum Projekt aus. Die Sätze sind bewusst kurz:
    auf der Seite steht jeder Posten in einer Zeile, damit der Abschnitt in ein Laptop-Fenster passt. */
 export const SKILLS: Posten[] = [
   { symbol: "notebook-pen", name: "Closing-Routine", text: "Ein Wort am Ende, und Claude schreibt deine Tagesnotiz." },
@@ -85,6 +135,7 @@ export const SKILLS: Posten[] = [
 ];
 
 export const VORLAGEN: Posten[] = [
+  { symbol: "book-open-check", name: "Weitere Skills mit Anwendungsfällen", text: "Die Bibliothek unterstützt Wissen, Recherche, Schreiben und Projektarbeit." },
   { symbol: "folder-tree", name: "Starter-Vault mit PARA-Struktur", text: "Acht Ordner, fertig angelegt." },
   { symbol: "file-text", name: "Vorlage für deine CLAUDE.md", text: "Claude befragt dich und schreibt die Datei." },
   { symbol: "clipboard-copy", name: "Alle Prompts und Befehle", text: "Zum Kopieren auf deiner Kurs-Seite." },

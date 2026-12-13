@@ -91,15 +91,15 @@ export default function BonusMaterial() {
           zeile="Skills und Bonus-Material"
           titel={
             <>
-              Fünf Skills, fertige Vorlagen, <span style={{ color: GOLD_AUF_HELL }}>ein Design-Paket.</span>
+              Skills, fertige Vorlagen, <span style={{ color: GOLD_AUF_HELL }}>ein Design-Paket.</span>
             </>
           }
         />
 
         <div className="mt-7 grid gap-4 min-[56.25rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
           <Reveal className="flex flex-col rounded-2xl p-6" style={{ background: "linear-gradient(180deg, #17120b, #0a0806)", border: "1px solid rgba(184,150,62,0.5)", boxShadow: "0 30px 70px rgba(46,43,38,0.3)" }}>
-            <p className="font-mono text-[12.5px] uppercase tracking-[0.16em] text-gold-light">Richten wir im Kurs gemeinsam ein</p>
-            <h3 className="mt-2 font-serif text-[1.7rem] leading-tight text-cream">Fünf Skills für Claude</h3>
+            <p className="font-mono text-[12.5px] uppercase tracking-[0.16em] text-gold-light">Wählen wir passend zu deinem Projekt</p>
+            <h3 className="mt-2 font-serif text-[1.7rem] leading-tight text-cream">Skills für deinen Start</h3>
             <Klapptafel />
             {/* Iljas goldene Regel aus dem Kurs. Sie füllt den Platz neben den zwei Karten rechts. */}
             <p className="mt-auto pt-5">

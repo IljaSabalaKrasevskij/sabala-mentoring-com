@@ -16,12 +16,12 @@ import { fragen } from "@/components/akademie/fragen";
 import { WERKZEUGE } from "@/components/akademie/ablauf";
 
 const SEITE = "https://sabala-mentoring.com/akademie";
-const KURS = "Dein Second Brain: Live-Kurs mit Claude Code, Obsidian und Gemini Notebook";
-const KURZ = "In zwei Live-Workshops und einer Fragestunde richten wir dein Second Brain ein, mit Obsidian, Gemini Notebook und Claude Code. Danach kennt Claude dein Wissen, deine Kunden und deine Projekte.";
+const KURS = "Second Brain mit Claude Code: Setup, Skills und eigene Projekte";
+const KURZ = "Zwei Live-Workshops mit je drei Stunden plus eine Stunde Q&A: Claude Code einrichten, dein Second Brain aufbauen und Skills auf eigene Projekte anwenden.";
 
 /* Für die Suchergebnisse: unter 160 Zeichen, damit Start, Plätze und Preis nicht abgeschnitten werden.
    Der lange Satz `KURZ` bleibt für die maschinenlesbaren Angaben unten. */
-const KURZ_SUCHE = "Claude vergisst nach jeder Session alles? Live-Kurs: dein Second Brain mit Obsidian, Gemini Notebook und Claude Code.";
+const KURZ_SUCHE = "Claude Code einrichten, Second Brain aufbauen und Skills nutzen.";
 
 /* Titel und Beschreibung hängen am buchbaren Lauf, deshalb eine Funktion: Sie läuft bei jedem Neubau mit. */
 export function generateMetadata(): Metadata {
@@ -88,7 +88,7 @@ function angaben(cohort?: Cohort) {
           hasCourseInstance: {
             "@type": "CourseInstance",
             courseMode: "Online",
-            courseWorkload: "PT6H",
+            courseWorkload: "PT7H",
             startDate: lauf.start,
             endDate: lauf.ende,
             instructor: { "@id": "https://sabala-mentoring.com/#ilja" },
@@ -140,6 +140,7 @@ export default function AkademiePage() {
       <AboutIlja />
       <BonusWahl />
       <Termine laeufe={laeufe} />
+      <section className="bg-cream px-6 py-16 text-deep"><div className="mx-auto max-w-3xl"><p className="font-mono text-sm uppercase tracking-widest">Nach dem Kurs</p><h2 className="mt-4 font-serif text-3xl">Dein Projekt geht weiter.</h2><p className="mt-4 text-lg leading-relaxed">Im Sparringsraum für Claude-Code-Projekte bringst du deine nächsten Schritte, Fragen und Ergebnisse mit. Wir schauen gemeinsam darauf und arbeiten weiter. Das ist ein separates Folgeangebot; du entscheidest nach dem Kurs, ob es für dich passt.</p><a className="mt-6 inline-block font-semibold underline underline-offset-4" href="/sparringsraum">Den Sparringsraum kennenlernen</a></div></section>
       <Faq lauf={lauf} />
       <PlatzLeiste lauf={lauf} />
     </main>
