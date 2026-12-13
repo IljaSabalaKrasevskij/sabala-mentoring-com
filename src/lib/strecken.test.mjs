@@ -5,7 +5,7 @@ import { anmelden, bestaetigen } from "./einwilligung.ts";
 import { abmelden, JE_TAKT, merkmalSetzen, streckenVorbereiten, streckeSchalten, takt } from "./strecken.ts";
 import { streckenHtml, streckenText } from "./mail-html.ts";
 
-// Läuft gegen eine Datenbank im Speicher. Kein Netz, keine Mail, kein echter Kontakt: Das Postfach und ActiveCampaign sind Attrappen.
+// Läuft gegen eine Datenbank im Speicher. Kein Netz, keine Mail, kein echter Kontakt: Das Postfach ist eine Attrappe.
 const frisch = () => createClient({ url: ":memory:" });
 const um = (minuten) => new Date(Date.UTC(2026, 10, 12, 10, 0) + minuten * 60_000); // 12.11.2026, 10:00 UTC
 const TEST_AN = "test@sabala.example";
@@ -107,26 +107,23 @@ test("Kauf stoppt, Abmelden stoppt sofort, und der Abmelde-Link gilt auch nach e
 
 test("Testmodus: Mails gehen nur ins Test-Postfach, ohne echten Abmelde-Link; echte Läufe warten so lange", async () => {
   const db = frisch();
-  const gefragt = [];
-  const pruefen = async (email) => { gefragt.push(email); return "aktiv"; };
   await kontakt(db, "echt@example.com");
   await strecke(db, { status: "test", schritte: [{ warten: 0 }, { warten: 60 }] });
   const p = postfach();
-  await t(db, p, 1, { pruefen });
+  await t(db, p, 1);
   assert.deepEqual(p.mails.map((m) => ({ an: m.an, fuer: m.fuer, abmelden: m.abmelden, test: m.test })), [{ an: TEST_AN, fuer: "echt@example.com", abmelden: null, test: true }]);
 
   // Eingeschaltet: Die Testläufe fallen weg. Wer im Test kam, bekommt die Strecke jetzt echt, dazu wer neu kommt.
   await streckeSchalten(db, "probe", "an", um(2));
   await kontakt(db, "neu@example.com", "2026-11-12 10:03:00");
-  await t(db, p, 5, { pruefen });
+  await t(db, p, 5);
   assert.deepEqual(p.mails.slice(1).map((m) => [m.an, m.test]), [["echt@example.com", false], ["neu@example.com", false]]);
 
   // Zurück auf Test: Echte Läufe warten, wer jetzt kommt, läuft als Test.
   await streckeSchalten(db, "probe", "test", um(6));
   await kontakt(db, "spaet@example.com", "2026-11-12 10:10:00");
-  await t(db, p, 70, { pruefen });
+  await t(db, p, 70);
   assert.deepEqual(p.mails.slice(3).map((m) => [m.an, m.fuer]), [[TEST_AN, "spaet@example.com"]], "Mail 2 der echten Läufe wartet");
-  assert.deepEqual(gefragt, ["echt@example.com", "neu@example.com"], "ActiveCampaign wird nur vor echten Mails gefragt");
   const arten = (await spalte(db, "SELECT art FROM nl_ereignisse WHERE art LIKE 'strecke%' ORDER BY id")).map((x) => x.art);
   assert.deepEqual(arten, ["strecke-test", "strecke", "strecke", "strecke-test"]);
 });
@@ -200,47 +197,6 @@ test("Höchstens zehn Mails je Takt; ein verpasster fester Termin wird überspru
   await t(db3, z, 1);
   await t(db3, z, 6);
   assert.deepEqual(z.mails.map((m) => m.betreff), ["Mail 2"]);
-});
-
-test("Bei ActiveCampaign abgemeldet: keine Mail, der Lauf endet, die Einwilligung hier bleibt; bei Störung wird neu gefragt", async () => {
-  const db = frisch();
-  await kontakt(db, "ac-weg@example.com");
-  await kontakt(db, "ac-stoerung@example.com");
-  await strecke(db);
-  const p = postfach();
-  const r = await t(db, p, 1, { pruefen: async (email) => (email.startsWith("ac-weg") ? "abgemeldet" : "fehler") });
-  assert.equal(p.mails.length, 0);
-  assert.deepEqual({ gestoppt: r.gestoppt, fehler: r.fehler }, { gestoppt: 1, fehler: 1 });
-  const zeilen = await spalte(db, "SELECT k.email, e.status AS einwilligung, l.status AS lauf, l.grund FROM nl_laeufe l JOIN nl_kontakte k ON k.id = l.kontakt_id JOIN nl_einwilligungen e ON e.kontakt_id = k.id ORDER BY k.email");
-  assert.deepEqual(zeilen.map((x) => [x.email, x.einwilligung, x.lauf, x.grund]), [
-    ["ac-stoerung@example.com", "aktiv", "laeuft", ""],
-    ["ac-weg@example.com", "aktiv", "gestoppt", "in ActiveCampaign abgemeldet"],
-  ]);
-});
-
-test("ActiveCampaign: nur „abgemeldet“ zählt, Abmelden nimmt die Adresse von jeder aktiven Liste", async () => {
-  const { acAbmelden, acStand } = await import("./activecampaign.ts");
-  const vorher = { fetch: globalThis.fetch, url: process.env.AC_API_URL, key: process.env.AC_API_KEY };
-  process.env.AC_API_URL = "https://ac.example";
-  process.env.AC_API_KEY = "probe";
-  // Attrappe der Schnittstelle. Kontakt 7: aktiv und abgemeldet gemischt, 8: abgemeldet, 9: nur unzustellbar.
-  const ids = { "a@example.com": "7", "b@example.com": "8", "c@example.com": "9" };
-  const listen = { 7: [{ list: "1", status: "1" }, { list: "26", status: "1" }, { list: "4", status: "2" }], 8: [{ list: "1", status: "2" }], 9: [{ list: "1", status: "3" }] };
-  const posts = [];
-  globalThis.fetch = async (url, init = {}) => {
-    const u = new URL(url);
-    if (init.method === "POST") { posts.push(JSON.parse(init.body).contactList); return Response.json({}); }
-    if (u.pathname === "/api/3/contacts") { const id = ids[u.searchParams.get("email")]; return Response.json({ contacts: id ? [{ id }] : [] }); }
-    return Response.json({ contactLists: listen[u.pathname.split("/")[4]] }); // /api/3/contacts/<id>/contactLists
-  };
-  try {
-    assert.deepEqual(await Promise.all(["a", "b", "c", "x"].map((n) => acStand(`${n}@example.com`))), ["aktiv", "abgemeldet", "unbekannt", "unbekannt"]);
-    assert.equal(await acAbmelden("a@example.com"), "ok");
-    assert.deepEqual(posts, [{ list: 1, contact: 7, status: 2 }, { list: 26, contact: 7, status: 2 }], "nur aktive Listen, mit Status 2");
-  } finally {
-    globalThis.fetch = vorher.fetch;
-    for (const [k, v] of [["AC_API_URL", vorher.url], ["AC_API_KEY", vorher.key]]) v === undefined ? delete process.env[k] : (process.env[k] = v);
-  }
 });
 
 test("Strecken-Mail: Name maskiert, Links nur mit https, Knopf, Abmelde-Link im Fuß", () => {

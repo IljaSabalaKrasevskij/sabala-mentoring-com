@@ -413,7 +413,7 @@ export function downloadText(d: Download): string {
    Alles wird zuerst maskiert, erst danach werden Links und Fett eingesetzt. Links nur mit https, sonst bleibt der Text stehen, wie er ist.
    ────────────────────────────────────────────────────────────────────────── */
 
-export type StreckenInhalt = { betreff: string; vorschau: string; inhalt: string; vorname: string; abmelden: string };
+export type StreckenInhalt = { betreff: string; vorschau: string; inhalt: string; vorname: string; abmelden: string; kurs?: boolean };
 
 const LINK = /\[([^\]\n]+)\]\((https:\/\/[^\s)"<>]+)\)/g;
 const absaetze = (inhalt: string) => inhalt.replace(/\r/g, "").split(/\n[ \t]*\n/).map((t) => t.trim()).filter(Boolean);
@@ -446,7 +446,7 @@ export function streckenHtml(m: StreckenInhalt): string {
         ${html}
       </td>
     </tr>`;
-  return mailRahmen({ titel: m.betreff, vorschau: m.vorschau, zeile: "Sabala Newsletter", inhalt, abmelden: m.abmelden });
+  return mailRahmen({ titel: m.betreff, vorschau: m.vorschau, zeile: m.kurs ? "Sabala Academy · Kursbegleitung" : "Sabala Newsletter", inhalt, abmelden: m.kurs ? undefined : m.abmelden });
 }
 
 export function streckenText(m: StreckenInhalt): string {
@@ -455,7 +455,7 @@ export function streckenText(m: StreckenInhalt): string {
     .replace(LINK, "$1: $2")
     .replace(/\*\*([^*\n]+)\*\*/g, "$1")
     .replaceAll("{vorname}", () => m.vorname.trim() || "du");
-  return [text, "", ...FUSS_TEXT, "", "Du bekommst diese Mail, weil du dich auf sabala-mentoring.com eingetragen hast.", `Abmelden mit einem Klick: ${m.abmelden}`].join("\n");
+  return [text, "", ...FUSS_TEXT, "", ...(m.kurs ? ["Diese Mail gehört zur Organisation deines gebuchten Kurses. Bei Fragen antworte auf diese Mail."] : ["Du bekommst diese Mail, weil du dich auf sabala-mentoring.com eingetragen hast.", `Abmelden mit einem Klick: ${m.abmelden}`])].join("\n");
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
