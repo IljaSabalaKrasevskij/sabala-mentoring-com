@@ -21,7 +21,7 @@ export const KURS_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS kurs_teilnahmen (id TEXT PRIMARY KEY, durchgang_id TEXT NOT NULL REFERENCES kurs_durchgaenge(id), konto TEXT NOT NULL, bestellung TEXT NOT NULL, produkt_id INTEGER NOT NULL, modus TEXT NOT NULL, email TEXT NOT NULL, vorname TEXT NOT NULL, status TEXT NOT NULL, grund TEXT NOT NULL DEFAULT '', bezahlt INTEGER NOT NULL DEFAULT 0, erstattet INTEGER NOT NULL DEFAULT 0, gestartet_am TEXT NOT NULL, UNIQUE(konto,bestellung,produkt_id,modus))`,
   `CREATE TABLE IF NOT EXISTS kurs_ereignisse (id TEXT PRIMARY KEY, teilnahme_id TEXT NOT NULL REFERENCES kurs_teilnahmen(id), art TEXT NOT NULL, betrag INTEGER NOT NULL, am TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS kurs_mails (id TEXT PRIMARY KEY, teilnahme_id TEXT NOT NULL REFERENCES kurs_teilnahmen(id), vorlage_id TEXT NOT NULL, faellig_am TEXT NOT NULL, ablauf_am TEXT, status TEXT NOT NULL DEFAULT 'geplant', versuche INTEGER NOT NULL DEFAULT 0, gesperrt_am TEXT, gesendet_am TEXT, grund TEXT NOT NULL DEFAULT '', UNIQUE(teilnahme_id,vorlage_id))`,
-  `CREATE TABLE IF NOT EXISTS nl_abmelden (token TEXT PRIMARY KEY, einwilligung_id TEXT NOT NULL UNIQUE)`,
+  `CREATE TABLE IF NOT EXISTS nl_abmelden (token TEXT PRIMARY KEY, einwilligung_id INTEGER NOT NULL UNIQUE REFERENCES nl_einwilligungen(id) ON DELETE CASCADE, erstellt_am TEXT NOT NULL DEFAULT (datetime('now')))`,
   `CREATE INDEX IF NOT EXISTS kurs_mails_faellig ON kurs_mails(status,faellig_am)`,
   `CREATE INDEX IF NOT EXISTS kurs_teilnahmen_email ON kurs_teilnahmen(email,modus)`,
 ];
