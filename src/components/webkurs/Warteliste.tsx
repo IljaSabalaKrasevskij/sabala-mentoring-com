@@ -18,7 +18,7 @@ import { WEBKURS_PREIS_TEXT } from "./daten";
 
 type Status = "idle" | "loading" | "success" | "error" | "unconfigured";
 
-const FAKTEN = ["Du erfährst den Termin zuerst.", "Live per Zoom, in kleiner Gruppe.", `${WEBKURS_PREIS_TEXT} netto je Platz, zzgl. MwSt.`];
+const FAKTEN = ["6 Wochen Live-Training für deine eigene Webseite.", "6 Workshops, 5 Fragestunden und 1 Einzelstunde.", `${WEBKURS_PREIS_TEXT} netto je Platz, zzgl. MwSt.`];
 
 function Haken({ gross = false }: { gross?: boolean }) {
   return (
@@ -28,7 +28,7 @@ function Haken({ gross = false }: { gross?: boolean }) {
   );
 }
 
-export default function Warteliste() {
+export default function Warteliste({ kompakt = false }: { kompakt?: boolean }) {
   const id = useId();
   const [vorname, setVorname] = useState("");
   const [nachname, setNachname] = useState("");
@@ -54,9 +54,9 @@ export default function Warteliste() {
       <div className="wk-innen">
         <div className="wk-warte-scheibe">
           <div>
-            <p className="wk-zeile2">Warteliste</p>
+            <p className="wk-zeile2">Webseiten bauen mit Claude Code</p>
             <h2 className="wk-h2">
-              Sei dabei, wenn es losgeht. <span>Die Warteliste erfährt den Termin zuerst.</span>
+              {kompakt ? <>Erfahre, wann <span>dein Kurs startet.</span></> : <>Sei dabei, wenn es losgeht. <span>Die Warteliste erfährt den Termin zuerst.</span></>}
             </h2>
             <ul className="wk-fakten">
               {FAKTEN.map((fakt) => (
@@ -66,7 +66,7 @@ export default function Warteliste() {
                 </li>
               ))}
             </ul>
-            <p className="wk-klein">Der Termin steht noch nicht fest. Eintragen verpflichtet dich zu nichts.</p>
+            <p className="wk-klein">Du bekommst eine E-Mail, sobald der Termin feststeht, und entscheidest dann. Die Warteliste ist unverbindlich.</p>
           </div>
 
           <div>
