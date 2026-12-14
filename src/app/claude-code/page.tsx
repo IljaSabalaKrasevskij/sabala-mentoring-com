@@ -437,7 +437,7 @@ export default function ClaudeCodeThemenSeite() {
             </div>
             <h2 className="mb-6 font-instrument text-3xl text-white md:text-4xl">Claude Code gemeinsam einrichten.</h2>
             <p className="mb-8 max-w-[640px] font-satoshi text-lg leading-relaxed text-[#E9E4DA]">
-              In der Beratungsstunde richten wir Claude Code bei dir ein und klären deine Fragen, 60 Minuten per Video mit geteiltem Bildschirm. Wenn du danach tiefer einsteigen willst, gilt der Gutschein aus der Stunde für den Second-Brain-Kurs.
+              In der Beratungsstunde richten wir Claude Code bei dir ein und klären deine Fragen, 60 Minuten per Video mit geteiltem Bildschirm. Wenn du danach tiefer einsteigen willst, gilt der Gutschein aus der Stunde für den Claude Code Kickstarter.
             </p>
             <Link href="/beratung" className="inline-flex items-center justify-center rounded-full bg-gold-light px-8 py-4 font-satoshi text-[16px] font-semibold text-deep-charcoal transition-colors hover:bg-white">
               Zur Beratungsstunde

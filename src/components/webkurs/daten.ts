@@ -8,7 +8,8 @@ export const KURS_NAME = "Webseiten bauen mit Claude Code";
 /* Preis je Platz, netto in Euro. Quelle: Vault, Sabala_Mentoring/Preise. */
 export const WEBKURS_PREIS = 1500;
 export const WEBKURS_PREIS_TEXT = `${WEBKURS_PREIS.toLocaleString("de-DE")} €`;
-/* Die Gruppengröße nennt die Seite bewusst nicht: Ilja hat sie noch nicht festgelegt (12.11.2026). */
+/* Von Ilja am 14.12.2026 festgelegt. */
+export const WEBKURS_MAX_TEILNEHMER = 10;
 /* Live-Zeit für die maschinenlesbaren Angaben: 6 Workshops zu je 2 Stunden, 5 Fragestunden, 1 Einzelstunde, Technik-Check (30 Minuten). */
 export const WEBKURS_LIVE_ZEIT = "PT18H30M";
 
@@ -79,7 +80,7 @@ export const RAHMEN: [string, string][] = [
   ["Dauer", "Sechs Wochen"],
   ["Live per Zoom", "6 Workshops à 2 Stunden und 5 Fragestunden"],
   ["Persönlich", "1 Einzelstunde und ein Technik-Check vor dem Start"],
-  ["Gruppe", "Klein, damit in jedem Workshop Zeit für deine Seite bleibt"],
+  ["Gruppe", `Maximal ${WEBKURS_MAX_TEILNEHMER} Teilnehmer`],
   ["Dein Projekt", "Deine eigene Unternehmenswebseite oder Landingpage, von der Idee bis zum Launch"],
   ["Danach", "Code und Hosting in deinen Konten. Du kannst deine Seite selbst ändern und erweitern."],
 ];
@@ -90,7 +91,7 @@ export const FRAGEN: [string, string][] = [
   ["Wie läuft das Live-Training ab?", "Über sechs Wochen treffen wir uns zu sechs Workshops à zwei Stunden per Zoom. Du arbeitest an deiner eigenen Webseite und baust zwischen den Terminen weiter. Fünf Fragestunden, eine persönliche Einzelstunde und ein Technik-Check vor dem Start gehören dazu. Alle Workshops werden aufgezeichnet."],
   ["Was bekomme ich mit?", "Skills für Claude Code, fertige Sektionen und Animationen als Code, die Prompts jeder Woche, Vorlagen und die Aufzeichnungen aller sechs Workshops. Du lernst, die Bausteine an dein eigenes Projekt anzupassen."],
   ["Wie groß ist die Gruppe?", "Ich trainiere in kleinen Gruppen. So bleibt in jedem Workshop Zeit für deine Seite."],
-  ["Brauche ich Programmierkenntnisse?", "Programmieren musst du nicht können. Erste Erfahrung mit Claude Code solltest du mitbringen. Du brauchst einen Rechner mit Claude Code und ein bezahltes Claude-Abo. Vor dem Start prüfen wir gemeinsam dein Setup. Für den Einstieg in Claude Code gibt es den Second-Brain-Kurs in der KI-Akademie."],
+  ["Brauche ich Programmierkenntnisse?", "Programmieren musst du nicht können. Erste Erfahrung mit Claude Code solltest du mitbringen. Du brauchst einen Rechner mit Claude Code und ein bezahltes Claude-Abo. Vor dem Start prüfen wir gemeinsam dein Setup. Für den Einstieg in Claude Code gibt es den Claude Code Kickstarter mit Second-Brain-Einrichtung."],
   ["Welche Webseite kann ich im Kurs bauen?", "Der Kurs ist für Selbständige und Unternehmen, die ihre eigene Unternehmenswebseite oder Landingpage bauen wollen. Bring dein Angebot und erste Ideen für Texte und Bilder mit. Shops, Mitgliederbereiche und umfangreiche Web-Apps gehören nicht zum Kursumfang."],
   ["Wie viel Zeit brauche ich zwischen den Terminen?", "Plane neben den Live-Terminen Zeit für deine eigene Webseite ein. Du sammelst Inhalte, baust Abschnitte und setzt Rückmeldungen um. Wie viel Zeit du brauchst, hängt von deinem Vorhaben und deiner Erfahrung ab."],
   ["Sind SEO und GEO Teil des Kurses?", "Ja. Du lernst, Suchintention, Inhalte, Seitenstruktur und technische Angaben für Google und KI-Suche aufzubauen und mit den bereitgestellten Skills zu prüfen. GEO bedeutet, Inhalte für KI-Suchen und KI-Antwortsysteme verständlich aufzubereiten. Bestimmte Rankings oder Erwähnungen in KI-Antworten lassen sich nicht zusichern."],

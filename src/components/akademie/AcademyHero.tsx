@@ -222,7 +222,7 @@ export default function AcademyHero({ lauf }: { lauf?: Cohort }) {
         <div className="cs-rise mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={EIN(0.22)}>
           <Knopf href="#einstieg">Deinen Einstieg finden</Knopf>
           <Knopf zweit href="/akademie">
-            {lauf ? `Kurs ab ${formatTagMonat(lauf.start)}` : "Zum Second-Brain-Kurs"}
+            {lauf ? `Kurs ab ${formatTagMonat(lauf.start)}` : "Zum Claude Code Kickstarter"}
           </Knopf>
         </div>
       </div>

@@ -51,7 +51,7 @@ export default function CourseGrid({ lauf }: { lauf?: Cohort }) {
                 <p className="mt-2.5 text-[1.04rem] leading-relaxed" style={{ color: "rgba(250,248,245,0.86)" }}>
                   Du fragst, ich zeige es dir live am Bildschirm, an deinem Fall. Danach bekommst du alles schriftlich.
                 </p>
-                <Punkte punkte={["Kein Vorwissen nötig", "Den Termin suchst du dir nach der Buchung aus", `Dazu ein Gutschein über ${BERATUNG_GUTSCHEIN} € für den Second-Brain-Kurs`]} />
+                <Punkte punkte={["Kein Vorwissen nötig", "Den Termin suchst du dir nach der Buchung aus", `Dazu ein Gutschein über ${BERATUNG_GUTSCHEIN} € für den Claude Code Kickstarter`]} />
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-5">
                   <p className="leading-none">
                     <span className="font-serif text-[2.5rem] text-gold-light">{BERATUNG_PREIS} €</span>
@@ -86,7 +86,7 @@ export default function CourseGrid({ lauf }: { lauf?: Cohort }) {
                     </p>
                   )}
                 </div>
-                <h3 className="mt-2 font-serif text-[1.9rem] leading-tight text-deep">Dein Second Brain</h3>
+                <h3 className="mt-2 font-serif text-[1.9rem] leading-tight text-deep">Claude Code Kickstarter</h3>
                 <p className="mt-2.5 text-[1.04rem] leading-relaxed text-deep">
                   Claude vergisst nach jeder Session alles. Nach zwei Live-Workshops kennt er dein Wissen, deine Kunden und deine Projekte.
                 </p>

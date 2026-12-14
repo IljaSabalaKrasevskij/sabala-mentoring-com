@@ -4,7 +4,9 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { KOPF_ZEILE_1, KOPF_ZEILE_2, KOPF_SATZ, WEBKURS_PREIS_TEXT } from "./daten";
+import { KOPF_ZEILE_1, KOPF_ZEILE_2, KOPF_SATZ } from "./daten";
+import TrainingFakten from "../akademie/TrainingFakten";
+import { webkursFakten } from "../akademie/training-fakten";
 import WerkstattModell, { HOLO_WELTEN, HoloBild } from "./WerkstattModell";
 import { REISE_ENDE as ENDE, WELTEN_START as SCHICHT_START, WELTEN_SCHRITT as SCHRITT, begrenzen as clamp, weich as ease, mischen as mix, modulEntfaltung, weltenAnkunft, type ModulProjektion } from "./werkstatt-reiseablauf";
 
@@ -209,7 +211,7 @@ export default function WerkstattReise() {
               <div className="ww-header-umfang"><strong>6 Live-Workshops à 2 Stunden</strong><span>5 Fragestunden · 1 persönliche Einzelstunde</span></div>
               <p className="ww-header-format">Live per Zoom · Technik-Check vorab · Aufzeichnungen</p>
               <div className="ww-story-knopf"><a className="ww-knopf ww-knopf-gold" href="#warteliste">Auf die Warteliste<span aria-hidden="true">↗</span></a><a className="ww-textlink" href="#schichten">Kursinhalte ansehen <span aria-hidden="true">↓</span></a></div>
-              <p className="ww-header-preis">{WEBKURS_PREIS_TEXT} netto zzgl. MwSt. · Für Selbständige und Unternehmen.<br />Starttermin folgt. Warteliste unverbindlich.</p>
+              <div className="ww-training-fakten"><TrainingFakten angebot={webkursFakten} dunkel kompakt /></div>
               <a className="ww-ruhe-link" href="?bewegung=aus#top">Ohne Bewegung ansehen</a>
             </> : <KursBegleitung />}
           </div>)}

@@ -24,7 +24,7 @@ const STUFEN: Stufe[] = [
     level: 2,
     hier: "Du nutzt KI schon, aber planlos. Du spürst das Potenzial, kommst aber nicht ins System.",
     weiter: "Bau dein Fundament live mit mir: Claude Code, Obsidian und Gemini Notebook.",
-    ziel: { text: "Zum Second-Brain-Kurs", href: "/akademie" },
+    ziel: { text: "Zum Claude Code Kickstarter", href: "/akademie" },
   },
   {
     level: 3,

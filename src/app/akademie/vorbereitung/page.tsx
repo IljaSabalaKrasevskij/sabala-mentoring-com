@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-export const metadata:Metadata={title:"Vorbereitung · Second Brain mit Claude Code",description:"So bereitest du dich auf deinen Claude-Code-Kurs bei Sabala vor.",robots:{index:false,follow:false}};
+export const metadata:Metadata={title:"Vorbereitung · Claude Code Kickstarter",description:"So bereitest du dich auf deinen Claude-Code-Kurs bei Sabala vor.",robots:{index:false,follow:false}};
 const schritte=[
  ["Dein Projekt auswählen","Bring eine konkrete Aufgabe mit: Wissen für ein Kundenprojekt ordnen, Recherche zusammenführen, Texte in deinem Stil schreiben oder einen wiederkehrenden Ablauf vereinfachen. Notiere dein Ziel und woran du ein gutes Ergebnis erkennst."],
  ["Deinen Rechner vorbereiten","Arbeite an dem Computer, den du auch später nutzt. Halte dein Ladekabel bereit und prüfe Kamera, Mikrofon und Bildschirmfreigabe in Zoom. Die aktuellen Systemanforderungen stehen in der offiziellen Anleitung unten."],

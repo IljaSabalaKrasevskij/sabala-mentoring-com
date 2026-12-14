@@ -3,7 +3,7 @@ import WerkstattReise from "@/components/webkurs/WerkstattReise";
 import WerkstattVerbindungen from "@/components/webkurs/WerkstattVerbindungen";
 import { WerkstattKurs, WerkstattFragen } from "@/components/webkurs/WerkstattInhalte";
 import Warteliste from "@/components/webkurs/Warteliste";
-import { ANTWORT, FRAGEN, KURS_NAME, KURS_PFAD, SCHICHTEN, SEITEN_BESCHREIBUNG, SEITEN_TITEL, WEBKURS_LIVE_ZEIT, WEBKURS_PREIS } from "@/components/webkurs/daten";
+import { ANTWORT, FRAGEN, KURS_NAME, KURS_PFAD, SCHICHTEN, SEITEN_BESCHREIBUNG, SEITEN_TITEL, WEBKURS_LIVE_ZEIT, WEBKURS_PREIS, WEBKURS_MAX_TEILNEHMER } from "@/components/webkurs/daten";
 import "@/components/webkurs/werkstatt.css";
 import "@/components/webkurs/werkstatt-zukunft.css";
 
@@ -55,6 +55,7 @@ function angaben() {
           "@type": "CourseInstance",
           courseMode: "Online",
           courseWorkload: WEBKURS_LIVE_ZEIT,
+          maximumAttendeeCapacity: WEBKURS_MAX_TEILNEHMER,
           instructor: { "@id": "https://sabala-mentoring.com/#ilja" },
         },
       },

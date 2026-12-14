@@ -7,7 +7,7 @@ const SEITE = "https://sabala-mentoring.com/beratung";
 
 /* Mit dem Zusatz „ · Sabala Studios“ aus dem Layout 58 Zeichen, die Beschreibung bleibt unter 160. */
 const title = "Beratungsstunde 1:1 zu Claude Code und KI";
-const description = `Eine Stunde 1:1: deine Fragen zu Claude Code, Webseiten, Second Brain und Agenten. ${BERATUNG_PREIS} € statt ${BERATUNG_PREIS_REGULAER} € netto, dazu ${BERATUNG_GUTSCHEIN} € Gutschein für den Second-Brain-Kurs.`;
+const description = `Eine Stunde 1:1: deine Fragen zu Claude Code, Webseiten, Second Brain und Agenten. ${BERATUNG_PREIS} € statt ${BERATUNG_PREIS_REGULAER} € netto, dazu ${BERATUNG_GUTSCHEIN} € Gutschein für den Claude Code Kickstarter.`;
 const TEILEN = "Eine Stunde. Deine Fragen. Klare Antworten.";
 
 export const metadata: Metadata = {

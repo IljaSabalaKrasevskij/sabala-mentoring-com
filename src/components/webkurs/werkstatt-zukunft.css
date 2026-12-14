@@ -416,3 +416,6 @@
  .ww-pass-titel h2{font-size:47px}.ww-pass-voraussetzung h3{font-size:33px}
  .ww-stille-einstieg>p{font-size:18px}.ww-stille-einstieg{margin-bottom:65px}
 }
+
+/* Lesbare Kursinfos direkt am Einstieg, im mitgemessenen Story-Panel. */
+.ww-training-fakten{margin-top:28px;max-width:760px}

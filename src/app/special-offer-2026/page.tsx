@@ -30,7 +30,7 @@ const ANGEBOTE = [
   {
     id: "second-brain",
     nr: 1,
-    name: "Second Brain mit Claude Code",
+    name: "Claude Code Kickstarter",
     bild: "/newsletter/second-brain-banner.jpg",
     alt: "Dein Second Brain: die lokale Datenbasis, mit der Claude nie vergisst",
     satz: "Claude bekommt ein Gedächtnis: dein Wissen, deine Kunden und deine Projekte an einem Ort.",
@@ -72,7 +72,7 @@ const FRAGEN: [string, string][] = [
 ];
 
 const title = "Special Offer 2026: Kurs-Gutschein für 2027";
-const description = `Zwei Angebote für 2027, je 50 % gespart: Second Brain mit Claude Code für ${euro(PREIS_SB)} statt ${euro(KURS_PREIS)}, der Webseiten-Kurs für ${euro(PREIS_WEB)} statt ${euro(WEBKURS_PREIS)}, netto.`;
+const description = `Zwei Angebote für 2027, je 50 % gespart: Claude Code Kickstarter für ${euro(PREIS_SB)} statt ${euro(KURS_PREIS)}, der Webseiten-Kurs für ${euro(PREIS_WEB)} statt ${euro(WEBKURS_PREIS)}, netto.`;
 
 export const metadata: Metadata = {
   title,
@@ -105,10 +105,10 @@ function Kopf() {
             <span className="block text-gold-light">Heute zum halben Preis.</span>
           </h1>
           <p className="cs-rise mt-5 max-w-xl text-pretty text-[1.04rem] leading-relaxed min-[56.25rem]:text-[1.08rem]" style={{ color: "rgba(250,248,245,0.86)", ...EIN(0.12) }}>
-            Sichere dir jetzt deinen Platz im Second-Brain-Kurs, im Webseiten-Kurs oder in beiden. Du zahlst heute die Hälfte, 2027 ist dein Platz bezahlt.
+            Sichere dir jetzt deinen Platz im Claude Code Kickstarter, im Webseiten-Kurs oder in beiden. Du zahlst heute die Hälfte, 2027 ist dein Platz bezahlt.
           </p>
           <div className="cs-rise mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={EIN(0.18)}>
-            <Knopf href="#second-brain">Second Brain ansehen</Knopf>
+            <Knopf href="#second-brain">Kickstarter ansehen</Knopf>
             <Knopf zweit href="#webseiten-kurs">
               Webseiten-Kurs ansehen
             </Knopf>
@@ -263,7 +263,7 @@ function SecondBrainKopf() {
       id="second-brain"
       nr={1}
       zeile2="50 % gespart"
-      titel="Second Brain mit Claude Code."
+      titel="Claude Code Kickstarter."
       gold="Claude vergisst nie wieder."
       satz="In zwei Live-Workshops baust du dein eigenes KI-System. Danach kennt Claude dein Wissen, deine Kunden und deine Projekte. Alles liegt auf deinem Rechner und gehört dir."
       zahlen={[[2, "Live-Workshops"], [1, "Fragestunde"], [4, "Werkzeuge"], [5, "Skills"]]}
@@ -294,9 +294,8 @@ function WebkursKopf() {
       satz="Du baust deine eigene Webseite, Schicht für Schicht. Danach änderst du sie selbst, in Minuten, und verstehst, was dahinter passiert. Code und Domain gehören dir."
       zahlen={[[6, "Wochen"], [6, "Workshops"], [5, "Fragestunden"], [1, "Einzelstunde"]]}
     >
-      {/* ponytail: „Gruppe“ fehlt bewusst. Die Teilnehmerzahl nennt Ilja noch nicht (12.11.2026). */}
       <dl className="mt-5 grid gap-3 md:grid-cols-2">
-        {RAHMEN.filter(([k]) => k !== "Gruppe").map(([k, v], i) => (
+        {RAHMEN.map(([k, v], i) => (
           <Reveal key={k} delay={i * 0.06} className="flex gap-4 rounded-2xl p-4" style={{ background: "rgba(250,248,245,0.04)", border: "1px solid rgba(184,150,62,0.3)" }}>
             <dt className="w-28 shrink-0 font-mono text-[12.5px] uppercase tracking-[0.16em] text-gold">{k}</dt>
             <dd className="text-[1rem] leading-relaxed text-cream">{v}</dd>
@@ -404,7 +403,7 @@ function FragenSchluss() {
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             {ANGEBOTE.map((a) => (
               <Knopf key={a.id} href={a.kasse} neuerTab>
-                {a.nr === 1 ? "Second Brain" : "Webseiten-Kurs"} · {euro(a.preis)}
+                {a.nr === 1 ? "Claude Code Kickstarter" : "Webseiten-Kurs"} · {euro(a.preis)}
               </Knopf>
             ))}
           </div>

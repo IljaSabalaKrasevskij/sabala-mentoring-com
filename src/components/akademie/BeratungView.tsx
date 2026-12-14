@@ -8,6 +8,8 @@ import type { LucideIcon } from "lucide-react";
 import { Brackets, GOLD_AUF_HELL, HEBT, Knopf, Reveal, SektionsKopf, TEXT_AUF_DUNKEL, TEXT_AUF_HELL, TiltCard, Weiter } from "./shared";
 import { BERATUNG_GUTSCHEIN, BERATUNG_PREIS, BERATUNG_PREIS_REGULAER, KURS_PREIS } from "./cohorts";
 import { ABLAUF, BERATUNG_CHECKOUT, DANACH, EINWAENDE, FRAGEN_ZAHL, FUER_DICH, THEMEN, type ThemaSymbol } from "./beratung";
+import TrainingFakten from "./TrainingFakten";
+import { beratungFakten } from "./training-fakten";
 
 /* Beratungsseite /beratung: die Verkaufsseite für die Beratungsstunde (Mini-Produkt), im Aufbau und Aussehen
    der Kursseite /akademie. Sechs Abschnitte, jeder passt in ein Laptop-Fenster:
@@ -63,7 +65,7 @@ function Kopf() {
   const fakten = [
     { symbol: Video, text: "60 Minuten 1:1 per Video, Bildschirm geteilt" },
     { symbol: Euro, text: `${BERATUNG_PREIS} € statt ${BERATUNG_PREIS_REGULAER} €, netto` },
-    { symbol: Gift, text: `Dazu ein Gutschein über ${BERATUNG_GUTSCHEIN} € für den Second-Brain-Kurs` },
+    { symbol: Gift, text: `Dazu ein Gutschein über ${BERATUNG_GUTSCHEIN} € für den Claude Code Kickstarter` },
   ];
 
   return (
@@ -120,6 +122,7 @@ function Kopf() {
             </div>
           </TiltCard>
         </div>
+        <div className="min-[56.25rem]:col-span-2"><TrainingFakten angebot={beratungFakten} dunkel /></div>
       </div>
     </section>
   );
@@ -306,7 +309,7 @@ function Ablauf() {
 
 /* Das Angebot: links der Gutschein (er ist mehr wert, als die Stunde kostet), rechts hell die Stunde mit Preis und Knopf. */
 function Angebot() {
-  const drin = ["60 Minuten 1:1 per Video, Bildschirm geteilt", "Deinen Termin suchst du dir direkt nach dem Kauf aus", "Schriftliche Zusammenfassung mit Links und Schritten", `Gutschein über ${BERATUNG_GUTSCHEIN} € für den Second-Brain-Kurs`];
+  const drin = ["60 Minuten 1:1 per Video, Bildschirm geteilt", "Deinen Termin suchst du dir direkt nach dem Kauf aus", "Schriftliche Zusammenfassung mit Links und Schritten", `Gutschein über ${BERATUNG_GUTSCHEIN} € für den Claude Code Kickstarter`];
 
   return (
     <section id="angebot" className="relative scroll-mt-4 overflow-hidden px-6 py-[6.5vh]" style={{ background: "var(--tech-bg)" }}>
@@ -331,14 +334,14 @@ function Angebot() {
                   {BERATUNG_GUTSCHEIN} €
                 </p>
                 <p className="mt-3 text-[1.08rem] leading-relaxed text-cream">
-                  für den nächsten Second-Brain-Kurs. Aus <span className="line-through decoration-[rgba(250,248,245,0.6)]">{KURS_PREIS} €</span> werden{" "}
+                  für den nächsten Claude Code Kickstarter. Aus <span className="line-through decoration-[rgba(250,248,245,0.6)]">{KURS_PREIS} €</span> werden{" "}
                   <span className="font-semibold text-gold-light">{KURS_PREIS - BERATUNG_GUTSCHEIN} €</span>.
                 </p>
                 <p className="mt-2 text-[0.97rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
                   Code und Terminlink kommen direkt nach dem Kauf. Kein Zwang: Ohne Kurs behältst du alles aus der Stunde.
                 </p>
                 <p className="mt-auto pt-3">
-                  <Weiter href="/akademie">Zum Second-Brain-Kurs</Weiter>
+                  <Weiter href="/akademie">Zum Claude Code Kickstarter</Weiter>
                 </p>
               </div>
             </TiltCard>

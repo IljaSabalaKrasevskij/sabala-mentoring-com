@@ -13,7 +13,7 @@ const LAEUFT = Date.now() < ANGEBOT_ENDE;
 export default function SpecialOfferHinweis() {
   if (!LAEUFT) return null;
   const angebote = [
-    { name: "Second Brain", preis: PREIS_SB, statt: KURS_PREIS },
+    { name: "Claude Code Kickstarter", preis: PREIS_SB, statt: KURS_PREIS },
     { name: "Webseiten-Kurs", preis: PREIS_WEB, statt: WEBKURS_PREIS },
   ];
   return (
@@ -25,7 +25,7 @@ export default function SpecialOfferHinweis() {
             Zwei Kurse für 2027. <span className="block" style={{ color: GOLD_AUF_HELL }}>Heute zum halben Preis.</span>
           </h2>
           <p className="mt-4 max-w-xl text-pretty text-[1.04rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
-            Sichere dir jetzt deinen Platz im Second-Brain-Kurs, im Webseiten-Kurs oder in beiden. Du zahlst heute die Hälfte, 2027 ist dein Platz bezahlt.
+            Sichere dir jetzt deinen Platz im Claude Code Kickstarter, im Webseiten-Kurs oder in beiden. Du zahlst heute die Hälfte, 2027 ist dein Platz bezahlt.
           </p>
           <ul className="mt-5 space-y-2">
             {angebote.map((a) => (
