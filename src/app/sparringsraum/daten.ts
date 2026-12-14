@@ -21,6 +21,11 @@ export const START = "Januar 2027";
 /* Iljas Termine bis April 2027 (12.12.2026): freitags 15:00 bis 16:15 Uhr deutscher Zeit, live per Zoom.
    Der 19.3. ersetzt Karfreitag (26.3.), im März liegen die Termine deshalb nur eine Woche auseinander. */
 export const ERSTER = "15. Januar 2027";
+export const SPARRING_TERMINE = ["2027-01-15", "2027-01-29", "2027-02-12", "2027-02-26", "2027-03-12", "2027-03-19", "2027-04-09", "2027-04-23"];
+export function naechsterSparringTermin(jetzt = Date.now()) {
+  const datum = SPARRING_TERMINE.find(d => jetzt < Date.parse(`${d}T15:00:00${d >= "2027-03-28" ? "+02:00" : "+01:00"}`));
+  return datum ? datum.split("-").reverse().join(".") : "Termine folgen";
+}
 export const KALENDER: [string, string][] = [
   ["Jan", "15. · 29."],
   ["Feb", "12. · 26."],
@@ -48,8 +53,8 @@ export const BAUSTEINE = [
     beispiel: "Recherche, die Quellen gleich mitliefert",
   },
   {
-    name: "Hilfe mit Claude",
-    satz: "Projekte, Skills, Claude Code: Wo es hakt, schauen wir gemeinsam drauf.",
+    name: "Hilfe mit Claude Code und Codex",
+    satz: "Projekte, Skills, eigene Werkzeuge: Wo es hakt, schauen wir gemeinsam drauf.",
     beispiel: "Ein Skill, der in deinem Schreibstil textet",
   },
   {
@@ -62,14 +67,14 @@ export const BAUSTEINE = [
 export const WEG = [
   {
     name: "Idee",
-    satz: "Du bringst eine Idee oder ein Problem mit. Wir machen daraus einen Plan, mit dem Claude arbeiten kann.",
+    satz: "Du bringst eine Idee oder ein Problem mit. Wir machen daraus einen Plan, mit dem du und deine KI arbeiten können.",
     bild: "/sparringsraum/idee.jpg",
     alt: "Aufgeschlagenes Notizbuch auf dem Schreibtisch im Licht einer Lampe, daneben ein Laptop",
     marke: "Dein Plan",
   },
   {
     name: "Umsetzung",
-    satz: "Du baust mit Claude Code eine Seite, ein Werkzeug oder einen Ablauf. Wir schauen gemeinsam drauf.",
+    satz: "Du baust mit Claude Code oder Codex eine Seite, ein Werkzeug oder einen Ablauf. Wir schauen gemeinsam drauf.",
     bild: "/sparringsraum/umsetzung.jpg",
     alt: "Erste Frage in Iljas Umfrage „KI im Business-Alltag 2027“, gebaut mit Claude Code",
     marke: "Beispiel: meine Umfrage",
@@ -100,7 +105,7 @@ export const ABLAUF: [string, string][] = [
 ];
 
 export const PASST = [
-  "Du arbeitest schon mit KI, zum Beispiel seit dem Second-Brain-Kurs, und willst dranbleiben.",
+  "Du arbeitest schon mit KI, zum Beispiel seit dem Claude Code Kickstarter, und willst dranbleiben.",
   "Du hast eine Idee oder ein Projekt und willst es umsetzen, einbinden und zeigen.",
   "Du lernst gern an echten Fällen, zusammen mit anderen, die gerade Ähnliches bauen.",
 ];
@@ -109,7 +114,7 @@ export const PASST_NICHT = "Du suchst jemanden, der es für dich baut.";
 export const DRIN = [
   "Zwei Live-Termine im Monat per Zoom, je 75 Minuten",
   "Dein Fall und deine Fragen, live gelöst in der Gruppe",
-  "Tool-Vorstellungen und Hilfe mit Claude",
+  "Tool-Vorstellungen und Hilfe mit Claude Code oder Codex",
   "Die Aufzeichnung jedes Termins",
 ];
 
@@ -117,10 +122,10 @@ export const FRAGEN: [string, string][] = [
   ["Wann sind die Termine?", "Zweimal im Monat, immer freitags von 15:00 bis 16:15 Uhr deutscher Zeit. Bis April: 15. und 29. Januar, 12. und 26. Februar, 12. und 19. März, 9. und 23. April 2027. Den Zoom-Link schicke ich dir nach deiner Buchung per Mail."],
   ["Was, wenn ich einen Termin nicht schaffe?", "Dann schaust du die Aufzeichnung. Deine Frage kannst du mir vorher per Mail schicken, wir nehmen sie trotzdem dran."],
   ["Wie kündige ich?", `Monatlich: jederzeit zum Ende des bezahlten Monats, eine kurze Mail an mich reicht. Bei drei Monaten zahlst du dreimal ${euro(PREIS_DREI)} netto, danach endet dein Platz von selbst. Weiter geht es dann monatlich oder mit neuen drei Monaten.`],
-  ["Brauche ich ein bezahltes Claude-Abo?", "Zum Zuhören und Fragen nicht. Wer mitbauen will, nimmt am besten Claude Pro oder höher, darin ist Claude Code enthalten."],
+  ["Kann ich mit Claude Code oder mit Codex teilnehmen?", "Beides ist willkommen. Zum Zuhören und Fragen brauchst du keinen bezahlten KI-Zugang. Wenn du mitbauen willst, richte vorab einen passenden Zugang für das Werkzeug ein, mit dem du arbeitest. Software-Abos und Verbrauch sind nicht im Preis enthalten."],
   ["Muss ich meinen Fall vor der Gruppe zeigen?", "Nein. Du kannst zuhören, fragen oder deinen Fall zeigen. Vertrauliches zeigst du nur, wenn du willst. Kamera und Name dürfen aus bleiben."],
   ["Was ist der Unterschied zur Beratungsstunde?", "Die Beratungsstunde ist einmal 60 Minuten nur mit mir. Im KI-Sparringsraum bist du zweimal im Monat dabei, in der Gruppe, und lernst auch an den Fällen der anderen."],
-  ["Muss ich programmieren können?", "Nein. Wir arbeiten in normalen Sätzen mit Claude. Wo Code entsteht, schreibt ihn Claude."],
+  ["Muss ich programmieren können?", "Nein. Du beschreibst deine Aufgabe in normalen Sätzen. Claude Code oder Codex unterstützen dich beim Bauen. Die Ergebnisse schauen und prüfen wir gemeinsam."],
   ["Bekomme ich eine Rechnung?", "Ja, die Kasse schickt sie dir direkt nach jeder Zahlung. Die Preise sind netto, die Mehrwertsteuer rechnet die Kasse dazu."],
 ];
 

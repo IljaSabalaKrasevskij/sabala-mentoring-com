@@ -340,8 +340,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: "Built with Claude Code as a standalone app: weekly plan and monthly calendar with one card per post, approval with one click, publishing through the official Instagram API with a dry run first. The app fetches the numbers itself. Once a week Claude reads them and suggests what comes next.",
     },
     result: {
-      de: "Im täglichen Einsatz: Freigegebene Beiträge gehen zum geplanten Termin von selbst raus, und jede Woche liegen neue Vorschläge bereit. Den Code bekommen die Teilnehmer des Second-Brain-Kurses als Bonus dazu.",
-      en: "In daily use: approved posts go out on their own at the scheduled time, and new suggestions are ready every week. Participants of the Second Brain course receive the code as a bonus.",
+      de: "Im täglichen Einsatz: Freigegebene Beiträge gehen zum geplanten Termin von selbst raus, und jede Woche liegen neue Vorschläge bereit. Im Claude Code Kickstarter bekommst du den Code als Bonus dazu.",
+      en: "In daily use: approved posts go out on their own at the scheduled time, and new suggestions are ready every week. Participants of the Claude Code Kickstarter course receive the code as a bonus.",
     },
     tags: ["Claude Code", "Instagram API", "SQLite", "Next.js"],
     isPrivate: true,

@@ -1,13 +1,16 @@
+import TrainingFakten from "@/components/akademie/TrainingFakten";
+import { sparringsraumFakten } from "@/components/akademie/training-fakten";
+import { naechsterSparringTermin } from "./daten";
 import type { Metadata } from "next";
+
+// Auch die Detailseite wechselt stündlich auf den nächsten bestätigten Termin.
+export const revalidate = 3600;
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
-  BadgeEuro,
   Cable,
-  CalendarDays,
   Check,
-  Clock,
   Hammer,
   Lightbulb,
   Mail,
@@ -17,7 +20,6 @@ import {
   Rocket,
   Sparkles,
   Users,
-  Video,
   Wrench,
   X,
 } from "lucide-react";
@@ -60,7 +62,7 @@ const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSPropertie
 /* Titel samt Vorlage „ · Sabala Studios“ höchstens 60 Zeichen, Beschreibung höchstens 160. */
 const title = "KI-Sparringsraum: live in der Gruppe";
 const TEILEN = "KI-Sparringsraum: zweimal im Monat live mit Ilja, ab Januar 2027.";
-const description = `Zweimal im Monat live per Zoom: echte Fälle, neue KI-Werkzeuge, Hilfe mit Claude und Zeit für deine Fragen. Ab ${START}, ab ${PREIS_DREI} € netto im Monat.`;
+const description = `Zweimal im Monat live per Zoom: echte Fälle, neue KI-Werkzeuge, Hilfe mit Claude Code oder Codex und Zeit für deine Fragen. Ab ${START}, ab ${PREIS_DREI} € netto im Monat.`;
 const BILD = "/sparringsraum/og.jpg";
 
 export const metadata: Metadata = {
@@ -122,27 +124,9 @@ const FUNKEN_KOPF: [string, string, number, string][] = [
   ["86%", "90%", 4, "-3.5s"],
 ];
 
-/* Die Leiste mit den fünf Fakten schwebt halb über dem Kopf und halb über dem nächsten Abschnitt. */
+/* Die Kursinfos stehen im normalen Lesefluss direkt im Seitenkopf. */
 function Fakten() {
-  const fakten: [LucideIcon, string][] = [
-    [Video, "Live per Zoom"],
-    [CalendarDays, "2 Termine im Monat, freitags"],
-    [Clock, "Je 75 Minuten, ab 15 Uhr"],
-    [BadgeEuro, `Ab ${euro(PREIS_DREI)} netto im Monat`],
-    [Rocket, `Start am ${ERSTER}`],
-  ];
-  return (
-    <div className="absolute inset-x-0 bottom-0 z-10 translate-y-1/2 px-4 sm:px-6">
-      <ul className="sr-leiste mx-auto grid max-w-[1320px] list-none grid-cols-2 gap-x-5 gap-y-3.5 px-5 py-4 md:grid-cols-5 md:px-7">
-        {fakten.map(([Symbol, text], i) => (
-          <li key={text} className={`flex items-center gap-3 text-[0.95rem] leading-snug text-cream ${i === fakten.length - 1 ? "col-span-2 md:col-span-1" : ""}`}>
-            <Muenze Symbol={Symbol} mass="h-8 w-8" punkt={16} />
-            {text}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <div className="relative mx-auto max-w-[1400px] px-6 pb-10 sm:px-[6vw]"><TrainingFakten angebot={sparringsraumFakten(naechsterSparringTermin())} dunkel /></div>;
 }
 
 function Kopf() {
@@ -152,7 +136,7 @@ function Kopf() {
         <div className="sr-licht absolute -right-[10%] top-[5%] h-[90%] w-[60%]" style={{ background: "radial-gradient(closest-side, rgba(184,150,62,0.24), transparent)" }} />
         <Funken punkte={FUNKEN_KOPF} />
       </div>
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-6 pb-32 pt-24 sm:px-[6vw] md:pb-24 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pb-[calc(7vh+3.5rem)] min-[56.25rem]:pt-[max(8vh,5.4rem)]">
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-6 pb-10 pt-24 sm:px-[6vw] md:pb-10 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pb-10 min-[56.25rem]:pt-[max(8vh,5.4rem)]">
         <div>
           <p className="cs-rise pr-14 font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.2em] text-gold sm:pr-0 sm:tracking-[0.24em]" style={EIN(0)}>
             <span className="whitespace-nowrap">KI-Sparringsraum ·</span> <span className="whitespace-nowrap">ab {START}</span>
@@ -161,7 +145,7 @@ function Kopf() {
             <span className="block">Bring mit, was du baust.</span> <span className="block text-gold-light">Zweimal im Monat live mit mir.</span>
           </h1>
           <p className="cs-rise mt-5 max-w-xl text-pretty text-[1.08rem] leading-relaxed" style={{ color: "rgba(250,248,245,0.86)", ...EIN(0.12) }}>
-            Echte Fälle aus der Gruppe, neue Werkzeuge, Hilfe mit Claude und Zeit für deine Fragen. Von der ersten Idee bis zur Vermarktung.
+            Echte Fälle aus der Gruppe, neue Werkzeuge, Hilfe mit Claude Code oder Codex und Zeit für deine Fragen. Von der ersten Idee bis zur Vermarktung.
           </p>
           <div className="cs-rise mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={EIN(0.18)}>
             <Knopf href="#preis">Platz sichern</Knopf>
@@ -180,7 +164,7 @@ function Kopf() {
 /* Links drei Monatsblätter mit je zwei Terminen, rechts Stufen: „Heute“ liegt in einer Mulde, „Danach“ steht als Platte davor. */
 function VorherNachher() {
   return (
-    <section className="sr-tag sr-abschnitt sr-abschnitt-erster relative overflow-hidden px-6 pb-[7vh] pt-[calc(7vh+6rem)] md:pt-[calc(7vh+3.5rem)]">
+    <section className="sr-tag sr-abschnitt sr-abschnitt-erster relative overflow-hidden px-6 pb-[7vh] pt-[7vh]">
       <div className="mx-auto max-w-6xl">
         <SektionsKopf
           hell

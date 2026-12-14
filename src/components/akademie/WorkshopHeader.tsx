@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { BadgeCheck, CalendarDays, Play, Users } from "lucide-react";
+import { BadgeCheck, Play } from "lucide-react";
 import { Brackets, Knopf, PlatzKnopf, TEXT_AUF_DUNKEL } from "./shared";
-import { type Cohort, formatTagMonat } from "./cohorts";
+import { type Cohort } from "./cohorts";
+import TrainingFakten from "./TrainingFakten";
+import { secondBrainFakten } from "./training-fakten";
 
 /* Kopf der Kursseite. Oben das Versprechen, darunter links der nächste Schritt, rechts das Erklärvideo.
    Das Video steht hier statt eines Porträts, weil es in zwei Minuten zeigt, worum es geht.
@@ -32,8 +34,6 @@ export default function WorkshopHeader({ lauf }: { lauf?: Cohort }) {
   }
 
   const fakten = [
-    { symbol: CalendarDays, text: lauf ? `Start am ${formatTagMonat(lauf.start)}, live per Zoom` : "Nächster Termin in Planung, live per Zoom" },
-    { symbol: Users, text: `Kleine Runde, maximal ${lauf?.capacity ?? 6} Plätze` },
     { symbol: BadgeCheck, text: "Dein Trainer: Ilja Krasevskij, zertifizierter digitaler Trainer und KI-Dozent" },
   ];
 
@@ -47,18 +47,18 @@ export default function WorkshopHeader({ lauf }: { lauf?: Cohort }) {
       </div>
 
       <div className="relative mx-auto max-w-[1400px] px-6 pb-14 pt-24 sm:px-[6vw] min-[56.25rem]:pb-[max(1.6rem,7vh_-_1.3rem)] min-[56.25rem]:pt-[max(9vh,5.4rem)]">
-        <p style={EIN(0)} className="cs-rise max-w-[84%] font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.16em] text-gold sm:tracking-[0.24em]">
-          Sabala Academy · Live-Workshop für Selbständige und Unternehmen
+        <p style={EIN(0)} className="cs-rise max-w-[84%] text-base leading-relaxed tracking-[0.04em] text-gold-light">
+          Sabala KI-Akademie · Live-Kurs
         </p>
 
         <h1 className="cs-rise mt-4 text-balance font-serif text-cream" style={{ fontSize: "clamp(2.5rem, 4.6vw, 4.1rem)", lineHeight: 1.05, ...EIN(0.05) }}>
-          Dein Second Brain. <span className="text-gold-light min-[56.25rem]:block">Mit Claude Code.</span>
+          Claude Code Kickstarter<span className="mt-3 block text-[.7em] text-gold-light">+ Second-Brain-Einrichtung</span>
         </h1>
 
         <div className="mt-8 grid items-start gap-10 min-[56.25rem]:mt-7 min-[56.25rem]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[56.25rem]:gap-14">
           <div className="cs-rise" style={EIN(0.12)}>
-            <p className="max-w-xl text-pretty text-[1.06rem] leading-relaxed min-[56.25rem]:text-[1.12rem]" style={{ color: "rgba(250,248,245,0.86)" }}>
-              Vom ersten Start bis zu deinem eigenen Projekt: Wir richten Claude Code und dein Second Brain ein, geben deiner Arbeit Kontext und setzen passende Skills ein. Zwei Workshops mit je drei Stunden, eine Stunde Q&A und klare Vorbereitung. Maximal sechs Menschen in der Runde.
+            <p className="max-w-xl text-pretty text-lg leading-relaxed min-[56.25rem]:text-xl" style={{ color: "rgba(250,248,245,0.86)" }}>
+              Vom ersten Start bis zu deinem eigenen Projekt: Wir richten Claude Code und dein Second Brain ein, geben deiner Arbeit Kontext und setzen passende Skills ein. Zwei Workshops mit je drei Stunden und eine Fragestunde, live zum Mitmachen.
             </p>
 
             {/* Die Handy-Leiste (PlatzLeiste) zeigt sich, sobald dieser Knopf aus dem Bild ist */}
@@ -90,7 +90,7 @@ export default function WorkshopHeader({ lauf }: { lauf?: Cohort }) {
           </div>
 
           {/* Ab 1280 px rückt das Video neben die zweite Zeile der Überschrift: die ist kurz, rechts von ihr ist Platz */}
-          <div id="video" className="cs-rise scroll-mt-8 xl:-mt-16" style={EIN(0.2)}>
+          <div id="video" className="cs-rise scroll-mt-8" style={EIN(0.2)}>
             <div className="relative aspect-video overflow-hidden rounded-xl" style={{ background: "#0a0806", border: "1px solid rgba(184,150,62,0.5)", boxShadow: "0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(184,150,62,0.12)" }}>
               <video
                 ref={video}
@@ -124,6 +124,7 @@ export default function WorkshopHeader({ lauf }: { lauf?: Cohort }) {
             </p>
           </div>
         </div>
+        <div className="mt-10"><TrainingFakten angebot={secondBrainFakten(lauf)} dunkel /></div>
       </div>
     </section>
   );

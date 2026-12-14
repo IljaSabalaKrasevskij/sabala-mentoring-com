@@ -42,10 +42,10 @@ export function SecondBrain() {
             zeile={lauf ? `Live-Kurs · Start ${formatTagMonat(lauf.start)}` : "Live-Kurs · Termin in Planung"}
             titel={
               <>
-                Claude vergisst alles. <span className="block" style={{ color: GOLD_AUF_HELL }}>Dein Second Brain nicht.</span>
+                Claude Code Kickstarter<span className="block" style={{ color: GOLD_AUF_HELL }}>+ Second-Brain-Einrichtung</span>
               </>
             }
-            text={<span style={{ color: LEISE_HELL }}>Nach zwei Live-Workshops kennt Claude dein Wissen, deine Kunden und deine Projekte und fängt nie wieder bei null an.</span>}
+            text={<span style={{ color: LEISE_HELL }}>Richte Claude Code und deinen Wissensraum ein. In zwei Live-Workshops und einer Fragestunde verbindest du dein Wissen, nutzt Skills und arbeitest an deinem ersten Projekt.</span>}
           />
           <ul className="mt-5 space-y-2.5">
             {kursPunkte(lauf).map((p) => (

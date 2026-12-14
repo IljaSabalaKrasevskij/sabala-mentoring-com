@@ -1,13 +1,12 @@
+import TrainingFakten from "@/components/akademie/TrainingFakten";
+import { weihnachtsFakten } from "@/components/akademie/training-fakten";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
-  CalendarDays,
   Check,
-  Clock,
   Film,
-  Gift,
   Images,
   Laptop,
   Mic,
@@ -22,7 +21,6 @@ import {
   Sparkles,
   Terminal,
   Users,
-  Video,
   X,
 } from "lucide-react";
 import AboutIlja from "@/components/akademie/AboutIlja";
@@ -43,6 +41,7 @@ import {
   PASST_NICHT,
   PREIS,
   preisJetzt,
+  workshopVorbei,
   SEITE,
   TERMINE,
   UNABHAENGIG,
@@ -191,28 +190,9 @@ const KOPF_SCHILDER: { Symbol: LucideIcon; text: string; ort: string; stil: Stil
   { Symbol: Mic, text: "Deine Stimme", ort: "hidden sm:block bottom-1 right-[7%]", stil: { "--tx": "34px", "--ty": "20px", "--sd": "-4.5s" } },
 ];
 
-/* Die Leiste mit den fünf Fakten schwebt halb über dem Kopf und halb über dem nächsten Abschnitt. */
+/* Die Kursinfos stehen im normalen Lesefluss direkt im Seitenkopf. */
 function Fakten() {
-  const { frueh } = preisJetzt();
-  const fakten: [LucideIcon, string][] = [
-    [Video, "Live per Zoom"],
-    [CalendarDays, TERMINE[1].wann],
-    [Clock, "2 Stunden live plus Technik-Check"],
-    [Gift, frueh ? `${euro(frueh.preis)} netto bis ${frueh.bis}` : `${euro(PREIS)} netto`],
-    [Package, "Aufzeichnung und Skill-Paket"],
-  ];
-  return (
-    <div className="absolute inset-x-0 bottom-0 z-10 translate-y-1/2 px-4 sm:px-6">
-      <ul className="wv-leiste mx-auto grid max-w-[1320px] list-none grid-cols-2 gap-x-5 gap-y-3.5 px-5 py-4 md:grid-cols-5 md:px-7">
-        {fakten.map(([Symbol, text], i) => (
-          <li key={i} className={`flex items-center gap-3 text-[0.95rem] leading-snug text-cream ${i === fakten.length - 1 ? "col-span-2 md:col-span-1" : ""}`}>
-            <Muenze Symbol={Symbol} mass="h-8 w-8" punkt={16} />
-            {text}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <div className="relative mx-auto max-w-[1400px] px-6 pb-10 sm:px-[6vw]"><TrainingFakten angebot={weihnachtsFakten(preisJetzt().preis, workshopVorbei())} dunkel /></div>;
 }
 
 function Kopf() {
@@ -223,7 +203,7 @@ function Kopf() {
         <div className="wv-licht absolute -right-[10%] top-[5%] h-[90%] w-[60%]" style={{ background: "radial-gradient(closest-side, rgba(184,150,62,0.22), transparent)" }} />
         <Funken punkte={FUNKEN_KOPF} />
       </div>
-      <Zeiger className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-6 pb-32 pt-24 sm:px-[6vw] md:pb-24 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pb-[calc(7vh+3.5rem)] min-[56.25rem]:pt-[max(8vh,5.4rem)]">
+      <Zeiger className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-6 pb-10 pt-24 sm:px-[6vw] md:pb-10 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pb-10 min-[56.25rem]:pt-[max(8vh,5.4rem)]">
         <div>
           <p className="cs-rise pr-14 font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.2em] text-gold sm:pr-0 sm:tracking-[0.24em]" style={EIN(0)}>
             Live-Training · {KOPF_TERMIN} · online
@@ -290,7 +270,7 @@ function Kopf() {
 
 function VorherNachher() {
   return (
-    <section className="wv-tag wv-abschnitt wv-abschnitt-erster relative overflow-hidden px-6 pb-[7vh] pt-[calc(7vh+6rem)] md:pt-[calc(7vh+3.5rem)]">
+    <section className="wv-tag wv-abschnitt wv-abschnitt-erster relative overflow-hidden px-6 pb-[7vh] pt-[7vh]">
       <div className="mx-auto max-w-6xl">
         <SektionsKopf
           hell

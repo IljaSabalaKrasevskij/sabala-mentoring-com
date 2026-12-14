@@ -6,7 +6,7 @@ import Einwilligung, { bestaetigungsHinweis } from "@/components/formular/Einwil
 import Telefon, { FeldMeldung } from "@/components/formular/Telefon";
 import { EINWILLIGUNG_VERSION } from "@/lib/einwilligung-text";
 import { formularBeruehrt, formularSenden } from "@/lib/formular-senden";
-import { Eyebrow, Reveal, TEXT_AUF_DUNKEL } from "./shared";
+import { Eyebrow, TEXT_AUF_DUNKEL } from "./shared";
 
 /* ─────────────────────────────────────────────────────────────────────────
    AcademyNewsletter — „Bleib auf dem Laufenden"
@@ -50,7 +50,7 @@ export default function AcademyNewsletter() {
   return (
     <section id="newsletter" className="relative px-6 py-[8vh]" style={{ background: "var(--tech-bg)" }}>
       <div className="mx-auto max-w-6xl">
-        <Reveal>
+        <div>
           <div
             className="relative grid items-center gap-x-14 gap-y-8 overflow-hidden rounded-2xl p-7 sm:p-10 min-[56.25rem]:grid-cols-2 min-[56.25rem]:p-12"
             style={{ background: "linear-gradient(135deg, rgba(212,174,90,0.12) 0%, rgba(16,12,7,0.96) 60%)", border: "1px solid rgba(212,174,90,0.35)" }}
@@ -150,7 +150,7 @@ export default function AcademyNewsletter() {
               )}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

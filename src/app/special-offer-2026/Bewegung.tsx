@@ -36,7 +36,7 @@ export function Zaehler({ bis, art = "zahl", dauer = 1.6 }: { bis: number; art?:
 type Gutschein = { id: "second-brain" | "webseiten-kurs"; name: string; zusatz: string; preis: number; statt: number; kasse: string };
 
 const GUTSCHEINE: Gutschein[] = [
-  { id: "second-brain", name: "Second Brain", zusatz: "mit Claude Code", preis: PREIS_SB, statt: KURS_PREIS, kasse: KASSE_SB },
+  { id: "second-brain", name: "Claude Code Kickstarter", zusatz: "+ Second-Brain-Einrichtung", preis: PREIS_SB, statt: KURS_PREIS, kasse: KASSE_SB },
   { id: "webseiten-kurs", name: "Webseiten-Kurs", zusatz: "mit Claude Code", preis: PREIS_WEB, statt: WEBKURS_PREIS, kasse: KASSE_WEB },
 ];
 
@@ -173,7 +173,7 @@ export function MailVorschau() {
         <p><span className="text-[rgba(46,43,38,0.6)]">Betreff:</span> <span className="font-semibold">Dein Gutscheincode für 2027</span></p>
       </div>
       <div className="px-5 pb-5 pt-4">
-        <p className="text-[1rem] leading-relaxed">Danke für deinen Kauf! Dein Gutscheincode für den Second-Brain-Kurs 2027:</p>
+        <p className="text-[1rem] leading-relaxed">Danke für deinen Kauf! Dein Gutscheincode für den Claude Code Kickstarter 2027:</p>
         <p className="mt-3 inline-flex items-center rounded-lg bg-tech-bg px-4 py-2.5 font-mono text-[1.15rem] tracking-[0.12em] text-gold-light">
           <motion.span>{getippt}</motion.span>
           <span aria-hidden className="so-cursor ml-0.5 inline-block h-[1.1em] w-[2px] bg-gold-light" />

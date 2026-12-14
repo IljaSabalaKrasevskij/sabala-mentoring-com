@@ -15,7 +15,7 @@ export default function SparringsraumHinweis() {
             Der <span className="whitespace-nowrap">KI-Sparringsraum.</span> <span className="block text-gold-light">Zweimal im Monat live mit mir.</span>
           </h2>
           <p className="mt-4 max-w-xl text-pretty text-[1.04rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
-            Echte Fälle aus der Gruppe, neue Werkzeuge, Hilfe mit Claude und Zeit für deine Fragen. Je 75 Minuten, von der Idee bis zur Vermarktung.
+            Echte Fälle aus der Gruppe, neue Werkzeuge, Hilfe mit Claude Code oder Codex und Zeit für deine Fragen. Je 75 Minuten, von der Idee bis zur Vermarktung.
           </p>
           <p className="mt-4 text-[1.02rem] text-cream">
             <b className="font-semibold">Ab {euro(PREIS_DREI)} netto im Monat</b>

@@ -16,7 +16,7 @@ import { fragen } from "@/components/akademie/fragen";
 import { WERKZEUGE } from "@/components/akademie/ablauf";
 
 const SEITE = "https://sabala-mentoring.com/akademie";
-const KURS = "Second Brain mit Claude Code: Setup, Skills und eigene Projekte";
+const KURS = "Claude Code Kickstarter + Second-Brain-Einrichtung";
 const KURZ = "Zwei Live-Workshops mit je drei Stunden plus eine Stunde Q&A: Claude Code einrichten, dein Second Brain aufbauen und Skills auf eigene Projekte anwenden.";
 
 /* Für die Suchergebnisse: unter 160 Zeichen, damit Start, Plätze und Preis nicht abgeschnitten werden.
@@ -27,7 +27,7 @@ const KURZ_SUCHE = "Claude Code einrichten, Second Brain aufbauen und Skills nut
 export function generateMetadata(): Metadata {
   const lauf = aktuellerLauf();
   /* Mit dem Zusatz „ · Sabala Studios“ aus dem Layout höchstens 60 Zeichen, sonst schneidet Google den Titel ab. */
-  const title = lauf ? `Second Brain für Claude: Kurs ab ${formatShortDate(lauf.start)}` : "Dein Second Brain · Sabala KI Academy";
+  const title = "Claude Code Kickstarter + Second-Brain-Einrichtung";
   const description = lauf
     ? `${KURZ_SUCHE} Start ${formatShortDate(lauf.start)}, ${lauf.capacity} Plätze, ${KURS_PREIS} € netto.`
     : `${KURZ_SUCHE} Live per Zoom, ${KURS_PREIS} € netto.`;
@@ -42,7 +42,7 @@ export function generateMetadata(): Metadata {
       type: "website",
       locale: "de_DE",
       siteName: "Sabala Studios",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Sabala Academy · Dein Second Brain" }],
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Sabala KI-Akademie · Claude Code Kickstarter" }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
   };
@@ -100,7 +100,7 @@ function angaben(cohort?: Cohort) {
             {
               "@type": "Event",
               "@id": `${SEITE}#termin`,
-              name: `Dein Second Brain: Live-Kurs ab ${formatShortDate(cohort.start)}`,
+              name: `Claude Code Kickstarter: Live-Kurs ab ${formatShortDate(cohort.start)}`,
               description: KURZ,
               startDate: lauf.start,
               endDate: lauf.ende,
