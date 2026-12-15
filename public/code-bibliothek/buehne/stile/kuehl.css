@@ -1,0 +1,25 @@
+/* Stil „Kühl“: dunkel und technisch. Nachtblau und Eisweiß, ein klares Blau als Akzent, Überschriften fett und eng
+   in der Schrift des Geräts. Die Datei setzt nur die Werte aus sektionen.css neu. Alle Schriften sind Systemschriften.
+   Jede Schrift hat auf jedem Grund einen Kontrast von mindestens 4,5 zu 1 (beim Bau der Bibliothek geprüft). */
+
+:root {
+  --s-dunkel: #0b1220;
+  --s-flaeche-auf-dunkel: #131c2e;
+  --s-hell: #f4f7fb;
+  --s-flaeche-auf-hell: #ffffff;
+  --s-text-auf-dunkel: #eef3fa;
+  --s-leise-auf-dunkel: #a9b6c9;
+  --s-text-auf-hell: #0f1b2d;
+  --s-leise-auf-hell: #4a5870;
+  --s-akzent: #2563eb;
+  --s-auf-akzent: #ffffff;
+  --s-akzent-auf-dunkel: #7db0ff;
+  --s-akzent-auf-hell: #1d4fd0;
+  --s-linie-auf-dunkel: #26334a;
+  --s-linie-auf-hell: #d5dde9;
+  --s-schrift-titel: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --s-schrift-text: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --s-schrift-zeile: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --s-titel-gewicht: 700;
+  --s-titel-laufweite: -0.025em;
+}

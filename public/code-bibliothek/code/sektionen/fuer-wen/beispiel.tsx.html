@@ -1,0 +1,34 @@
+<span class="cb-k">import</span> <span class="cb-nx">FuerWen</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./fuer-wen&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">FuerWen</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Für wen&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Für manche zu früh.&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Vielleicht genau richtig für dich.&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-s">&quot;Das Angebot passt zu einer bestimmten Phase deiner Arbeit. Schau, ob du gerade dort stehst.&quot;</span>
+      <span class="cb-na">fuer</span><span class="cb-o">=</span><span class="cb-p">{{</span>
+        <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Für dich, wenn&quot;</span><span class="cb-p">,</span>
+        <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span>
+          <span class="cb-s2">&quot;du schon mit Kunden arbeitest&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du merkst, dass es ohne feste Abläufe zäh wird&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du beide Termine fest einplanst&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du Zeit sparen und ruhiger arbeiten willst&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du bessere Ergebnisse für deine Kunden willst&quot;</span><span class="cb-p">,</span>
+        <span class="cb-p">],</span>
+        <span class="cb-nx">knopf</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Platz sichern&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#termine&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-nx">hinweis</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Kleine Runde, höchstens 8 Plätze.&quot;</span><span class="cb-p">,</span>
+      <span class="cb-p">}}</span>
+      <span class="cb-na">nichtFuer</span><span class="cb-o">=</span><span class="cb-p">{{</span>
+        <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Noch zu früh, wenn&quot;</span><span class="cb-p">,</span>
+        <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span>
+          <span class="cb-s2">&quot;du noch keine Kunden hast&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du nur die Aufzeichnung ansehen möchtest&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du nicht beide Termine einplanen kannst&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du deine Arbeitsweise behalten möchtest&quot;</span><span class="cb-p">,</span>
+          <span class="cb-s2">&quot;du noch ganz am Anfang stehst&quot;</span><span class="cb-p">,</span>
+        <span class="cb-p">],</span>
+        <span class="cb-nx">ausweg</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">vor</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Du stehst noch am Anfang? Dann ist das&quot;</span><span class="cb-p">,</span> <span class="cb-nx">link</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Einzelgespräch&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#einstieg&quot;</span> <span class="cb-p">},</span> <span class="cb-nx">nach</span><span class="cb-o">:</span> <span class="cb-s2">&quot;der bessere erste Schritt.&quot;</span> <span class="cb-p">},</span>
+      <span class="cb-p">}}</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

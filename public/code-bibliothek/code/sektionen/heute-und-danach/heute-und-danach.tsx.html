@@ -1,0 +1,68 @@
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">Abschnitt</span><span class="cb-p">,</span> <span class="cb-nx">Einblenden</span><span class="cb-p">,</span> <span class="cb-nx">HakenPunkt</span><span class="cb-p">,</span> <span class="cb-nx">SektionsKopf</span><span class="cb-p">,</span> <span class="cb-nb">Symbol</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Titel</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Was sich ändert: einige Zeilen, links der Alltag heute, rechts der Alltag danach.</span>
+<span class="cb-cm">   Der rechte Satz ist der wichtige: Er steht groß in einem Feld, das am Laptop über alle Zeilen durchläuft.</span>
+<span class="cb-cm">   Fährt die Maus über eine Zeile, wird links das Heute durchgestrichen, und rechts kommt das Danach nach vorn.</span>
+<span class="cb-cm">   Die Sätze links am besten in den Worten der Zielgruppe schreiben. */</span>
+
+<span class="cb-kd">const</span> <span class="cb-nx">SPALTEN</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;md:grid-cols-[minmax(0,0.8fr)_1.5rem_minmax(0,1.3fr)]&quot;</span><span class="cb-p">;</span>
+<span class="cb-kd">const</span> <span class="cb-nx">WEICH</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;transition-[scale,translate,box-shadow,background-color,border-radius] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]&quot;</span><span class="cb-p">;</span>
+<span class="cb-kd">const</span> <span class="cb-nx">FELD</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;border-[color-mix(in_srgb,var(--g-akzent)_45%,transparent)] bg-[linear-gradient(90deg,color-mix(in_srgb,var(--s-akzent)_28%,transparent),color-mix(in_srgb,var(--s-akzent)_9%,transparent))]&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Das Feld kommt beim Darüberfahren auf dich zu: größer, deckend, mit Schatten und Rand rundum.</span>
+<span class="cb-cm">   Größer über `scale`, nie über translateZ: So zeichnet der Browser die Schrift neu und sie bleibt scharf. */</span>
+<span class="cb-kd">const</span> <span class="cb-nx">VOR</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;motion-safe:group-hover/zeile:scale-[1.045] group-hover/zeile:z-10 group-hover/zeile:bg-g-flaeche group-hover/zeile:bg-none group-hover/zeile:shadow-[0_22px_54px_rgba(0,0,0,0.45),0_0_0_1px_var(--g-akzent)] md:group-hover/zeile:rounded-xl&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">HeuteUndDanach</span><span class="cb-p">({</span>
+  <span class="cb-nx">id</span><span class="cb-p">,</span>
+  <span class="cb-nx">hell</span> <span class="cb-o">=</span> <span class="cb-kc">false</span><span class="cb-p">,</span>
+  <span class="cb-nx">zeile</span><span class="cb-p">,</span>
+  <span class="cb-nx">titel</span><span class="cb-p">,</span>
+  <span class="cb-nx">heuteTitel</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;Heute&quot;</span><span class="cb-p">,</span>
+  <span class="cb-nx">danachTitel</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;Danach&quot;</span><span class="cb-p">,</span>
+  <span class="cb-nx">zeilen</span><span class="cb-p">,</span>
+<span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span>
+  <span class="cb-nx">id?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">hell?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+  <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-kt">Titel</span><span class="cb-p">;</span>
+  <span class="cb-nx">heuteTitel?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">danachTitel?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">zeilen</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-nx">heute</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">,</span> <span class="cb-nx">danach</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">][];</span>
+<span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">Abschnitt</span> <span class="cb-na">id</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">id</span><span class="cb-p">}</span> <span class="cb-na">hell</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">hell</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;py-[6vh]&quot;</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">SektionsKopf</span> <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">zeile</span><span class="cb-p">}</span> <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">titel</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-8&quot;</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`hidden gap-x-6 pb-3 font-s-zeile text-[12.5px] uppercase tracking-[0.22em] md:grid </span><span class="cb-si">${</span><span class="cb-nx">SPALTEN</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;text-g-leise&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">heuteTitel</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-p">/&gt;</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;pl-5 text-g-akzent&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">danachTitel</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+
+        <span class="cb-p">{</span><span class="cb-nx">zeilen</span><span class="cb-p">.</span><span class="cb-nx">map</span><span class="cb-p">(([</span><span class="cb-nx">heute</span><span class="cb-p">,</span> <span class="cb-nx">danach</span><span class="cb-p">],</span> <span class="cb-nx">i</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+          <span class="cb-kd">const</span> <span class="cb-nx">erste</span> <span class="cb-o">=</span> <span class="cb-nx">i</span> <span class="cb-o">===</span> <span class="cb-mf">0</span><span class="cb-p">;</span>
+          <span class="cb-kd">const</span> <span class="cb-nx">letzte</span> <span class="cb-o">=</span> <span class="cb-nx">i</span> <span class="cb-o">===</span> <span class="cb-nx">zeilen</span><span class="cb-p">.</span><span class="cb-nx">length</span> <span class="cb-o">-</span> <span class="cb-mf">1</span><span class="cb-p">;</span>
+          <span class="cb-k">return</span> <span class="cb-p">(</span>
+            <span class="cb-p">&lt;</span><span class="cb-nt">Einblenden</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">heute</span><span class="cb-p">}</span> <span class="cb-na">delay</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">i</span> <span class="cb-o">*</span> <span class="cb-mf">0.07</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`group/zeile grid items-stretch gap-x-6 gap-y-2.5 pb-5 md:pb-0 </span><span class="cb-si">${</span><span class="cb-nx">SPALTEN</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+              <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex items-center gap-3 border-t border-g-linie pt-5 text-[1rem] leading-snug text-g-leise md:py-[18px] group-hover/zeile:line-through&quot;</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">Symbol</span> <span class="cb-na">art</span><span class="cb-o">=</span><span class="cb-s">&quot;kreuz&quot;</span> <span class="cb-na">size</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-mf">17</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+                <span class="cb-p">{</span><span class="cb-nx">heute</span><span class="cb-p">}</span>
+              <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+              <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;hidden items-center border-t border-g-linie md:flex&quot;</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">Symbol</span> <span class="cb-na">art</span><span class="cb-o">=</span><span class="cb-s">&quot;pfeil&quot;</span> <span class="cb-na">size</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-mf">20</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`text-g-akzent group-hover/zeile:translate-x-1.5 </span><span class="cb-si">${</span><span class="cb-nx">WEICH</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+              <span class="cb-p">&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+              <span class="cb-p">{</span><span class="cb-cm">/* Am Laptop schließen die Zellen bündig aneinander und bilden ein Feld. Am Handy ist jede ein eigenes Kästchen. */</span><span class="cb-p">}</span>
+              <span class="cb-p">{</span><span class="cb-cm">/* Die Schrift wächst mit der Fensterbreite: So bleibt der Satz auch im schmalen Laptop-Fenster einzeilig. */</span><span class="cb-p">}</span>
+              <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`flex items-center gap-3 rounded-xl border px-4 py-3.5 font-s-titel text-[1.35rem] leading-tight md:rounded-none md:border-x md:border-b-0 md:border-t md:px-5 md:py-[18px] md:text-[clamp(1.3rem,2vw,1.55rem)] </span><span class="cb-si">${</span><span class="cb-nx">erste</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;md:rounded-t-2xl&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;&quot;</span><span class="cb-si">}</span><span class="cb-sb"> </span><span class="cb-si">${</span><span class="cb-nx">letzte</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;md:rounded-b-2xl md:border-b&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;&quot;</span><span class="cb-si">}</span><span class="cb-sb"> </span><span class="cb-si">${</span><span class="cb-nx">FELD</span><span class="cb-si">}</span><span class="cb-sb"> </span><span class="cb-si">${</span><span class="cb-nx">VOR</span><span class="cb-si">}</span><span class="cb-sb"> </span><span class="cb-si">${</span><span class="cb-nx">WEICH</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">HakenPunkt</span> <span class="cb-na">gross</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-0&quot;</span> <span class="cb-p">/&gt;</span>
+                <span class="cb-p">{</span><span class="cb-nx">danach</span><span class="cb-p">}</span>
+              <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+            <span class="cb-p">&lt;/</span><span class="cb-nt">Einblenden</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">);</span>
+        <span class="cb-p">})}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">Abschnitt</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

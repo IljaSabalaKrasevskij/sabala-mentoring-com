@@ -1,0 +1,45 @@
+<span class="cb-s2">&quot;use client&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">useEffect</span><span class="cb-p">,</span> <span class="cb-nx">useRef</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;react&quot;</span><span class="cb-p">;</span>
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nb">Symbol</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Gefüllter Knopf mit einer Lichtkante, die schräg darüberläuft: alle paar Sekunden von selbst und sofort,</span>
+<span class="cb-cm">   wenn Maus oder Tastatur kommen. Lenkt den Blick auf den einen wichtigen Knopf einer Seite.</span>
+<span class="cb-cm">   Bei „Bewegung reduzieren“ bleibt das Licht aus. `abstand` ist die Zeit zwischen zwei Durchläufen in ms. */</span>
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">KnopfGlanz</span><span class="cb-p">({</span> <span class="cb-nx">href</span><span class="cb-p">,</span> <span class="cb-nx">children</span><span class="cb-p">,</span> <span class="cb-nx">abstand</span> <span class="cb-o">=</span> <span class="cb-mf">3200</span> <span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span> <span class="cb-nx">children</span><span class="cb-o">:</span> <span class="cb-kt">React.ReactNode</span><span class="cb-p">;</span> <span class="cb-nx">abstand?</span><span class="cb-o">:</span> <span class="cb-kt">number</span> <span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-kd">const</span> <span class="cb-nx">licht</span> <span class="cb-o">=</span> <span class="cb-nx">useRef</span><span class="cb-p">&lt;</span><span class="cb-nt">HTMLSpanElement</span><span class="cb-p">&gt;(</span><span class="cb-kc">null</span><span class="cb-p">);</span>
+  <span class="cb-kd">const</span> <span class="cb-nx">streiche</span> <span class="cb-o">=</span> <span class="cb-nx">useRef</span><span class="cb-o">&lt;</span><span class="cb-p">()</span> <span class="cb-p">=&gt;</span> <span class="cb-ow">void</span><span class="cb-o">&gt;</span><span class="cb-p">(()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{});</span>
+
+  <span class="cb-nx">useEffect</span><span class="cb-p">(()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+    <span class="cb-kd">const</span> <span class="cb-nx">l</span> <span class="cb-o">=</span> <span class="cb-nx">licht</span><span class="cb-p">.</span><span class="cb-nx">current</span><span class="cb-p">;</span>
+    <span class="cb-k">if</span> <span class="cb-p">(</span><span class="cb-o">!</span><span class="cb-nx">l</span> <span class="cb-o">||</span> <span class="cb-nb">window</span><span class="cb-p">.</span><span class="cb-nx">matchMedia</span><span class="cb-p">(</span><span class="cb-s2">&quot;(prefers-reduced-motion: reduce)&quot;</span><span class="cb-p">).</span><span class="cb-nx">matches</span><span class="cb-p">)</span> <span class="cb-k">return</span><span class="cb-p">;</span>
+    <span class="cb-kd">const</span> <span class="cb-nx">lauf</span> <span class="cb-o">=</span> <span class="cb-p">()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+      <span class="cb-nx">l</span><span class="cb-p">.</span><span class="cb-nx">animate</span><span class="cb-p">([{</span> <span class="cb-nx">transform</span><span class="cb-o">:</span> <span class="cb-s2">&quot;translateX(-140%) skewX(-20deg)&quot;</span> <span class="cb-p">},</span> <span class="cb-p">{</span> <span class="cb-nx">transform</span><span class="cb-o">:</span> <span class="cb-s2">&quot;translateX(330%) skewX(-20deg)&quot;</span> <span class="cb-p">}],</span> <span class="cb-p">{</span> <span class="cb-nx">duration</span><span class="cb-o">:</span> <span class="cb-kt">950</span><span class="cb-p">,</span> <span class="cb-nx">easing</span><span class="cb-o">:</span> <span class="cb-s2">&quot;cubic-bezier(0.45,0,0.2,1)&quot;</span> <span class="cb-p">});</span>
+    <span class="cb-p">};</span>
+    <span class="cb-nx">streiche</span><span class="cb-p">.</span><span class="cb-nx">current</span> <span class="cb-o">=</span> <span class="cb-nx">lauf</span><span class="cb-p">;</span>
+    <span class="cb-kd">const</span> <span class="cb-nx">erst</span> <span class="cb-o">=</span> <span class="cb-nx">setTimeout</span><span class="cb-p">(</span><span class="cb-nx">lauf</span><span class="cb-p">,</span> <span class="cb-mf">400</span><span class="cb-p">);</span>
+    <span class="cb-kd">const</span> <span class="cb-nx">takt</span> <span class="cb-o">=</span> <span class="cb-nx">setInterval</span><span class="cb-p">(</span><span class="cb-nx">lauf</span><span class="cb-p">,</span> <span class="cb-nx">abstand</span><span class="cb-p">);</span>
+    <span class="cb-k">return</span> <span class="cb-p">()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+      <span class="cb-nx">clearTimeout</span><span class="cb-p">(</span><span class="cb-nx">erst</span><span class="cb-p">);</span>
+      <span class="cb-nx">clearInterval</span><span class="cb-p">(</span><span class="cb-nx">takt</span><span class="cb-p">);</span>
+    <span class="cb-p">};</span>
+  <span class="cb-p">},</span> <span class="cb-p">[</span><span class="cb-nx">abstand</span><span class="cb-p">]);</span>
+
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">a</span>
+      <span class="cb-na">href</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">href</span><span class="cb-p">}</span>
+      <span class="cb-na">onPointerEnter</span><span class="cb-o">=</span><span class="cb-p">{()</span> <span class="cb-p">=&gt;</span> <span class="cb-nx">streiche</span><span class="cb-p">.</span><span class="cb-nx">current</span><span class="cb-p">()}</span>
+      <span class="cb-na">onFocus</span><span class="cb-o">=</span><span class="cb-p">{()</span> <span class="cb-p">=&gt;</span> <span class="cb-nx">streiche</span><span class="cb-p">.</span><span class="cb-nx">current</span><span class="cb-p">()}</span>
+      <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;group relative inline-flex min-h-[56px] items-center gap-3 overflow-hidden bg-s-akzent px-8 py-3 font-s-text text-[1rem] font-semibold tracking-[0.04em] text-s-auf-akzent transition-[filter] duration-300 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-g-akzent&quot;</span>
+    <span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">span</span>
+        <span class="cb-na">ref</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">licht</span><span class="cb-p">}</span>
+        <span class="cb-na">aria</span><span class="cb-err">-</span><span class="cb-na">hidden</span>
+        <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent)]&quot;</span>
+        <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">transform</span><span class="cb-o">:</span> <span class="cb-s2">&quot;translateX(-140%) skewX(-20deg)&quot;</span> <span class="cb-p">}}</span>
+      <span class="cb-p">/&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;relative&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">children</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">Symbol</span> <span class="cb-na">art</span><span class="cb-o">=</span><span class="cb-s">&quot;pfeil&quot;</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;relative transition-transform duration-300 group-hover:translate-x-1&quot;</span> <span class="cb-p">/&gt;</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">a</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

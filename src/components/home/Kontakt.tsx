@@ -71,11 +71,11 @@ export function KontaktFormular() {
 
   return fertig ? (
     <div role="status" className="rounded-2xl p-8 text-center" style={{ border: "1px solid rgba(184,150,62,0.35)", background: "rgba(255,255,255,0.03)" }}>
-      <p className="font-serif text-[1.6rem] text-cream">Danke, ich hab deine Anfrage.</p>
+      <p className="font-serif text-[1.6rem] text-cream">{status === "mailto" ? "Danke, ich hab deine Anfrage." : "Danke. Deine Anfrage ist angekommen."}</p>
       <p className="mt-3 text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
         {status === "mailto"
           ? "Dein Mailprogramm hat sich geöffnet, schick die Mail einfach ab. Ich melde mich mit einem Terminvorschlag."
-          : "Ich melde mich zeitnah mit einem Terminvorschlag bei dir."}
+          : "Ich melde mich bei dir."}
       </p>
       {status === "done" && bestaetigungsHinweis(bestaetigung) && (
         <p className="mt-3 text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>{bestaetigungsHinweis(bestaetigung)}</p>
@@ -142,7 +142,7 @@ export default function Kontakt() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-9 min-[56.25rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[56.25rem]:gap-14">
         <div>
-          <SektionsKopf links zeile="Kontakt" titel="Was ist dein Wunsch?" text="Erzähl mir, woran du gerade arbeitest oder wo du feststeckst, und ich melde mich mit einem Terminvorschlag." />
+          <SektionsKopf links zeile="Kontakt" titel="Was möchtest du angehen?" text="Erzähl mir von deiner Idee oder der Stelle, an der du gerade festhängst. Ein paar Sätze reichen für den Anfang." />
           <p className="mt-4">
             <Weiter href="https://wa.me/995591443665">Oder schreib mir auf WhatsApp</Weiter>
           </p>

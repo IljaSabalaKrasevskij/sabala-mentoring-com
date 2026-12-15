@@ -37,6 +37,7 @@
 
 ## Freie Werkzeuge
 
+- [Code-Bibliothek](https://sabala-mentoring.com/code-bibliothek): offene Sammlung von Bausteinen für Webseiten (Kopf-Sektionen, Knöpfe, Animationen, ganze Abschnitte) in React 19 und Tailwind 4. Jeder Baustein läuft live in drei Stilen, der Code ist frei unter MIT-Lizenz, als Paket mit Anleitung.
 - [Ressourcen](https://sabala-mentoring.com/ressourcen): alles Kostenlose an einem Ort, das Claude-Code-Startpaket, die sechs Skill-Pakete und Werkzeuge aus der täglichen Arbeit.
 - [Mooni Voice](https://sabala-mentoring.com/mooni-voice): Sprache zu Text, lokal auf dem Mac.
 
