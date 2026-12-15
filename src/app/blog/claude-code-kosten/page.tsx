@@ -71,10 +71,10 @@ const gruppen = [
 ];
 
 const zahlen = [
-  { wert: 17.85, dez: 2, einheit: " €", label: "im Monat für Pro", sub: "bei Jahreszahlung, sonst 21,42 €" },
-  { wert: 5, dez: 0, einheit: "×", label: "so viel Nutzung wie Pro", sub: "mit Max für 107,10 € im Monat" },
-  { wert: 10, dez: 0, einheit: "×", label: "so viel pro Woche wie Pro", sub: "mit Ultra für 214,20 € im Monat" },
-  { wert: 100, dez: 0, einheit: " $", label: "API-Guthaben im Monat bei Max", sub: "bei Ultra 200 $" },
+  { wert: 17.85, dez: 2, einheit: "\u00a0€", label: "im Monat für Pro", sub: "bei Jahreszahlung, sonst 21,42\u00a0€" },
+  { wert: 5, dez: 0, einheit: "×", label: "so viel Nutzung wie Pro", sub: "mit Max für 107,10\u00a0€ im Monat" },
+  { wert: 10, dez: 0, einheit: "×", label: "so viel pro Woche wie Pro", sub: "mit Ultra für 214,20\u00a0€ im Monat" },
+  { wert: 100, dez: 0, einheit: "\u00a0$", label: "API-Guthaben im Monat bei Max", sub: "bei Ultra 200\u00a0$" },
 ];
 
 // Mit Steuer: so zeigt Anthropic die Preise in Deutschland an (15.12.2026). Ohne Steuer: zurückgerechnet, geteilt durch 1,19.
