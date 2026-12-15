@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import AkademieUebersicht from "@/components/akademie/AkademieUebersicht";
 import { aktuellerLauf } from "@/components/akademie/cohorts";
+import UmfrageFenster from "@/app/umfrage/Fenster";
+import { umfrageLaeuft } from "@/components/umfrage/fragen";
 
 const title = "KI-Akademie: KI verstehen und eigene Ideen umsetzen";
 const description = "KI-Kompetenz für Selbständige und Teams: Claude Code Kickstarter, Webseiten-Kurs, KI-Sparringsraum und persönliche Beratung. Live lernen am eigenen Projekt.";
@@ -24,5 +26,5 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default function AkademieHubPage() {
-  return <AkademieUebersicht lauf={aktuellerLauf()} />;
+  return <><AkademieUebersicht lauf={aktuellerLauf()} />{umfrageLaeuft() && <UmfrageFenster />}</>;
 }

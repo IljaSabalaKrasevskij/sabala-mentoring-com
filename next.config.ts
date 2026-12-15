@@ -60,6 +60,13 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Workshop „Dein Weihnachtsgruß als Video“ am 15.12.2026 abgesagt (keine Anmeldung, Iljas Wunsch). Alte Links aus
+      // Beiträgen und Mails führen zur Akademie mit der Umfrage. Die Seite kommt so nicht wieder, daher dauerhaft (308).
+      {
+        source: "/weihnachtsvideo",
+        destination: "/akademie-hub",
+        permanent: true,
+      },
       // "Fuehrung von Innen" am 22.9.2026 abgeschaltet: altes Angebot aus der
       // Zeit vor der Positionierung auf High-End Web Development. 52 Impressionen
       // in 90 Tagen, kein einziger Klick. 301 auf die Startseite.

@@ -5,10 +5,10 @@ import AkademieBewegung from "./AkademieBewegung";
 import FliegendeBibliothek from "./FliegendeBibliothek";
 import AcademyNewsletter from "./AcademyNewsletter";
 import TrainingFakten from "./TrainingFakten";
-import { beratungFakten, secondBrainFakten, sparringsraumFakten, webkursFakten, weihnachtsFakten, type TrainingInfo } from "./training-fakten";
+import { beratungFakten, secondBrainFakten, sparringsraumFakten, webkursFakten, type TrainingInfo } from "./training-fakten";
 import { offeneLaeufe, formatShortDate, type Cohort } from "./cohorts";
 import { naechsterSparringTermin } from "@/app/sparringsraum/daten";
-import { preisJetzt, workshopVorbei } from "@/app/weihnachtsvideo/daten";
+import { UMFRAGE } from "@/components/umfrage/fragen";
 import { ANGEBOT_ENDE, PREIS_SB, PREIS_WEB } from "@/app/special-offer-2026/angebot";
 import "./akademie-uebersicht.css";
 import "./akademie-raeume.css";
@@ -147,20 +147,23 @@ function Persoenlich() {
 
 function Termine({ sparringTermin }: { sparringTermin: string }) {
   const laeufe = offeneLaeufe();
-  const workshop = !workshopVorbei();
-  const { preis } = preisJetzt();
-  const { aktion } = fristen();
+  const { aktion, umfrage } = fristen();
   const sparringDatum = /^\d{2}\.\d{2}\.\d{4}$/.test(sparringTermin) ? sparringTermin.split(".").reverse().join("-") : null;
   const termine = [
     ...laeufe.map(lauf => ({ datum: lauf.start, titel: "Claude Code Kickstarter", text: `Neuer Kurs · ${lauf.status === "ausgebucht" ? "Ausgebucht" : `maximal ${lauf.capacity} Teilnehmer`}`, href: "/akademie#termine" })),
     ...(sparringDatum ? [{ datum: sparringDatum, titel: "KI-Sparringsraum", text: "Nächster Termin · zweimal monatlich", href: "/sparringsraum" }] : []),
-    ...(workshop ? [{ datum: "2026-12-17", titel: "Weihnachtsgruß als Video", text: "Live-Workshop · 16–18 Uhr", href: "/weihnachtsvideo" }] : []),
   ].sort((a, b) => a.datum.localeCompare(b.datum));
   return <><section id="termine" className="ak-termine" aria-labelledby="ak-termine-titel"><div className="ak-innen"><div className="ak-sektionskopf"><p className="ak-kicker">Dein Kalender</p><h2 id="ak-termine-titel">Wann geht’s<br /><em>für dich los?</em></h2><p>Alle Live-Termine finden online statt. Die Uhrzeiten gelten für Deutschland.</p></div>
     <div className="ak-terminliste">{termine.map(t => <Link key={`${t.datum}-${t.href}`} href={t.href}><time dateTime={t.datum}>{formatShortDate(t.datum)}</time><span><strong>{t.titel}</strong><span>{t.text}</span></span><ArrowUpRight aria-hidden /></Link>)}<Link href="/akademie/webseiten-mit-claude-code"><span className="ak-termin-datum">Termin folgt</span><span><strong>Webseiten-Kurs</strong><span>6 Wochen · Warteliste geöffnet</span></span><ArrowUpRight aria-hidden /></Link>{!sparringDatum && <Link href="/sparringsraum"><span className="ak-termin-datum">Termine folgen</span><span><strong>KI-Sparringsraum</strong><span>Zweimal monatlich · weitere Termine auf der Angebotsseite</span></span><ArrowUpRight aria-hidden /></Link>}</div>
     {aktion && <aside className="ak-aktion"><div><p className="ak-kicker">Gutscheinaktion bis 31.12.2026</p><h3>Jetzt für 2027 planen.</h3><p>Claude Code Kickstarter: {PREIS_SB} €. Webseiten-Kurs: {PREIS_WEB} €. Jeweils netto zzgl. MwSt. Bedingungen und verfügbare Gutscheine findest du im Angebot.</p></div><Knopf href="/special-offer-2026">Gutscheine ansehen</Knopf></aside>}
     </div></section>
-    {workshop && <section className="ak-saison-abschnitt" aria-labelledby="ak-saison-titel"><div className="ak-innen ak-saison"><div className="ak-saison-bild"><Image src="/weihnachtsvideo/gruss-quer.jpg" alt="Ein goldenes Danke über einem verschneiten Dorf: Iljas Weihnachtsvideo" fill sizes="(max-width: 900px) 100vw, 50vw" /><span>Live am 17. Dezember</span></div><div className="ak-saison-text"><p className="ak-kicker">Ein aktueller Anlass. Dein nächstes Projekt.</p><h2 id="ak-saison-titel">Ein Gruß,<br /><em>der von dir kommt.</em></h2><p>Dein eigenes Weihnachtsvideo: Text, Stimme, Bilder und Schnitt mit Claude Code. Den Ablauf verwendest du danach für weitere Videos.</p><Knopf href="/weihnachtsvideo">Zum Video-Workshop</Knopf></div><div className="ak-saison-fakten"><TrainingFakten angebot={weihnachtsFakten(preis, false)} /></div></div></section>}
+    {/* Umfrage an der Stelle des abgesagten Workshops (Ilja, 15.12.2026). Verschwindet mit dem Ende der Umfrage. */}
+    {umfrage && <section id="umfrage" className="ak-saison-abschnitt" aria-labelledby="ak-umfrage-titel"><div className="ak-innen ak-saison">
+      <div className="ak-saison-bild" style={{ aspectRatio: "4 / 5", maxWidth: 440 }}><Image src={UMFRAGE.bilder.start} alt="Ilja Krasevskij" fill sizes="(max-width: 900px) 100vw, 440px" style={{ objectPosition: "50% 22%" }} /><span>Gewinnspiel bis 17.1.2027</span></div>
+      <div className="ak-saison-text"><p className="ak-kicker">Umfrage · rund 5 Minuten</p><h2 id="ak-umfrage-titel">Gewinne einen Gutschein<br /><em>für die KI-Akademie.</em></h2><p>Erzähl mir, wie du KI im Business nutzt und was du 2027 lernen willst. Unter allen, die mitmachen, verlose ich drei Gutscheine, einlösbar in allen meinen KI-Trainings.</p>
+        <ol className="mt-7 flex items-end gap-8">{UMFRAGE.gewinnspiel.preise.map((wert, i) => <li key={wert} className="grid gap-1"><b className="font-serif font-normal leading-none" style={{ fontSize: i ? 34 : 46, color: "var(--ak-gold)" }}>{wert} €</b><span className="text-[16px]" style={{ color: "var(--ak-muted)" }}>{i + 1}. Preis</span></li>)}</ol>
+        <Knopf href="/umfrage?von=akademie">Zur Umfrage</Knopf></div>
+    </div></section>}
   </>;
 }
 
