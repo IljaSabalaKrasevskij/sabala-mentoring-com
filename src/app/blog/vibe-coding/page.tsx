@@ -788,7 +788,7 @@ export default function VibeCodingPage() {
         </div>
       </section>
 
-      <BlogSpokes slugs={["claude-code-installieren", "claude-code-skills", "webseiten-bau-mit-claude-anfaenger"]} />
+      <BlogSpokes slugs={["claude-code-plugins-mcp-hooks", "claude-code-skills", "webseiten-bau-mit-claude-anfaenger"]} />
     </main>
   );
 }

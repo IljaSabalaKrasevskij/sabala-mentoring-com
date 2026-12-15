@@ -16,6 +16,21 @@ export const featuredArticle = {
 
 export const articles = [
   {
+    id: 21,
+    title: "Plugins, MCP und Hooks: So erweiterst du Claude Code sicher",
+    excerpt: "Was MCP-Server, Plugins und Hooks in Claude Code sind, wie du einen MCP-Server in vier Schritten verbindest und mit welchen fünf Regeln du dabei sicher bleibst.",
+    category: "KI & Tools",
+    date: "Dezember 2026",
+    readTime: "11 Min",
+    image: "/blog/claude-code-plugins-mcp-hooks/cover.jpg",
+    slug: "/blog/claude-code-plugins-mcp-hooks",
+    keywords: ["mcp", "mcp server", "was ist mcp", "model context protocol", "claude code plugins", "claude plugins", "claude code hooks", "hooks", "konnektoren", "connectors", "erweiterungen", "marketplace", "sicherheit", "prompt injection", "claude code"],
+    layout: "col-span-1 md:col-span-1 row-span-1",
+    aspect: "aspect-square",
+    gradient: "from-[#2E2B26] via-[#1a1612] to-[#08070a]",
+    accent: "text-refined-gold"
+  },
+  {
     id: 20,
     title: "Vibe Coding: Was es ist und wie es Schritt für Schritt gelingt",
     excerpt: "Du beschreibst, die KI schreibt den Code. Was Vibe Coding ist, was Studien zu Tempo und Sicherheit sagen und wie du mit Planmodus, Skills und Prüfung sicher ans Ziel kommst.",

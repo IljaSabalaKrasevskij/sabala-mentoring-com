@@ -9,6 +9,7 @@ const BLOG_INDEX: Record<string, { tag: string; title: string }> = {
   "claude-code-kosten": { tag: "Kosten", title: "Was kostet Claude Code? Alle Pläne" },
   "claude-code-skills": { tag: "KI Academy", title: "Claude Code Skills: zehn für den Anfang" },
   "vibe-coding": { tag: "KI Academy", title: "Vibe Coding: Schritt für Schritt mit Plan" },
+  "claude-code-plugins-mcp-hooks": { tag: "KI Academy", title: "Plugins, MCP und Hooks einfach erklärt" },
   "second-brain-obsidian-claude": { tag: "Second Brain", title: "Second Brain mit Obsidian und Claude" },
   "webseiten-bau-mit-claude-anfaenger": { tag: "KI Academy", title: "Webseiten-Bau mit Claude Code: der Anfänger-Guide" },
   "webseite-mit-ki-bauen-2026": { tag: "KI & Webseiten", title: "Webseite mit KI bauen: der Premium-Stack" },

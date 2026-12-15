@@ -503,7 +503,7 @@ export default function ClaudeCodeSkillsPage() {
         </div>
       </section>
 
-      <BlogSpokes slugs={["vibe-coding", "claude-code-installieren", "claude-code-weniger-code-ponytail"]} />
+      <BlogSpokes slugs={["vibe-coding", "claude-code-plugins-mcp-hooks", "claude-code-installieren"]} />
     </main>
   );
 }
