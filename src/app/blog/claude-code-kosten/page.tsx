@@ -11,8 +11,8 @@ const slug = "claude-code-kosten";
 const site = "https://sabala-mentoring.com";
 const url = `${site}/blog/${slug}`;
 const datePublished = "2026-11-11";
-const dateModified = "2026-11-24";
-const preisStand = "24. November 2026";
+const dateModified = "2026-12-15";
+const preisStand = "15. Dezember 2026";
 
 const cover = {
   src: `/blog/${slug}/cover.jpg`,
@@ -24,9 +24,10 @@ const zweitesBild = {
   alt: "Skizze: ein aufgeschlagenes Rechnungsbuch mit Münzen und Füller auf einem dunklen Schreibtisch",
 };
 
-const title = "Claude Code Kosten: Preise in Euro für Pro, Max, Ultra";
+// ponytail: Monat im Titel bei jeder Preisprüfung mitziehen, sonst wirkt der Artikel ab Januar veraltet
+const title = "Claude Code Kosten (Dezember 2026): Pro, Max, Ultra in Euro";
 const description =
-  "Was Claude Code in Deutschland kostet: Pro ab 15 € im Monat, Max 90 €, Ultra 180 €. Dazu Team, API, Zahlungsmethoden, Testabo und wie du sparst.";
+  "Claude Code in Deutschland, Stand Dezember 2026: Pro ab 17,85 € im Monat, Max 107,10 €, Ultra 214,20 €, mit Mehrwertsteuer. Dazu Team, API und Spartipps.";
 
 export const metadata = {
   title: { absolute: title },
@@ -34,7 +35,7 @@ export const metadata = {
   alternates: { canonical: url },
   openGraph: {
     title,
-    description: "Von 15 Euro im Monat bis zur Abrechnung nach Verbrauch: welcher Plan zu welcher Arbeit passt.",
+    description: "Von 17,85 Euro im Monat bis zur Abrechnung nach Verbrauch: welcher Plan zu welcher Arbeit passt.",
     type: "article",
     publishedTime: datePublished,
     modifiedTime: dateModified,
@@ -52,16 +53,16 @@ const autor = {
   knowsAbout: ["Claude Code", "KI im Unternehmen", "Webseiten mit KI", "Second Brain"],
 };
 
-// Quelle: claude.com/de/pricing, aus Deutschland abgerufen am 24.11.2026. Preise in Euro pro Monat, ohne Steuer.
-// In den USA (claude.com/pricing, am selben Tag): Pro 20 $ (17 $ bei Jahreszahlung), Max 100 $, Ultra 200 $, Team 25 $ und 125 $ (20 $ und 100 $ bei Jahreszahlung).
+// Quelle: claude.com/de/pricing, aus Deutschland abgerufen am 15.12.2026. Anthropic zeigt dort Euro mit 19 % MwSt.,
+// ohne Steuer sind es dieselben Beträge wie beim Abruf am 24.11.2026. Enterprise in USD ohne Steuer.
 const plaene = [
   { name: "Free", gruppe: "allein", preis: "0 €", jahr: "", code: false, fuer: "Chatten und ausprobieren", detail: "Claude Code ist nicht enthalten." },
-  { name: "Pro", gruppe: "allein", preis: "18 €", jahr: "15 € im Monat bei Jahreszahlung, 180 € im Voraus", code: true, fuer: "Lernen und kleinere Projekte", detail: "Das Grundkontingent, an dem sich die anderen Pläne messen." },
-  { name: "Max", gruppe: "allein", preis: "90 €", jahr: "nur mit monatlicher Zahlung", code: true, fuer: "Täglich mehrere Stunden bauen", detail: "Fünfmal so viel Nutzung wie Pro, pro fünf Stunden und pro Woche." },
-  { name: "Ultra", gruppe: "allein", preis: "180 €", jahr: "nur mit monatlicher Zahlung", code: true, fuer: "Den ganzen Tag mit mehreren Sitzungen", detail: "Zehnmal so viel Nutzung wie Pro pro Woche." },
-  { name: "Team Standard", gruppe: "team", preis: "21,04 € pro Platz", jahr: "18 € pro Platz bei Jahreszahlung", code: true, fuer: "Teams von 2 bis 150 Personen", detail: "Mehr Nutzung als Pro, Claude Code und Cowork sind dabei." },
-  { name: "Team Premium", gruppe: "team", preis: "105,23 € pro Platz", jahr: "90 € pro Platz bei Jahreszahlung", code: true, fuer: "Für alle im Team, die viel bauen", detail: "Fünfmal so viel Nutzung wie ein Standard-Platz." },
-  { name: "Enterprise", gruppe: "team", preis: "20 $ pro Platz", jahr: "bei Jahreszahlung, dazu die Nutzung nach API-Preisen", code: true, fuer: "Firmen ab 20 Plätzen", detail: "Der Verbrauch wird zusätzlich abgerechnet." },
+  { name: "Pro", gruppe: "allein", preis: "21,42 €", jahr: "17,85 € im Monat bei Jahreszahlung, 214,20 € im Voraus", code: true, fuer: "Lernen und kleinere Projekte", detail: "Das Grundkontingent, an dem sich die anderen Pläne messen. Das stärkste Modell, Fable, gibt es hier nur gegen Nutzungsguthaben." },
+  { name: "Max", gruppe: "allein", preis: "107,10 €", jahr: "nur mit monatlicher Zahlung", code: true, fuer: "Täglich mehrere Stunden bauen", detail: "Fünfmal so viel Nutzung wie Pro, pro fünf Stunden und pro Woche. Fable ist dabei, bis zur Hälfte deines Wochenlimits." },
+  { name: "Ultra", gruppe: "allein", preis: "214,20 €", jahr: "nur mit monatlicher Zahlung", code: true, fuer: "Den ganzen Tag mit mehreren Sitzungen", detail: "Zehnmal so viel Nutzung wie Pro pro Woche, für verifizierte Konten ohne Fenster von fünf Stunden. Fable wie bei Max." },
+  { name: "Team Standard", gruppe: "team", preis: "25,04 € pro Platz", jahr: "21,42 € pro Platz bei Jahreszahlung", code: true, fuer: "Teams von 2 bis 150 Personen", detail: "Mehr Nutzung als Pro, Claude Code und Cowork sind dabei." },
+  { name: "Team Premium", gruppe: "team", preis: "125,22 € pro Platz", jahr: "107,10 € pro Platz bei Jahreszahlung", code: true, fuer: "Für alle im Team, die viel bauen", detail: "Fünfmal so viel Nutzung wie ein Standard-Platz." },
+  { name: "Enterprise", gruppe: "team", preis: "20 $ pro Platz", jahr: "bei Jahreszahlung, plus Steuer, dazu die Nutzung nach API-Preisen", code: true, fuer: "Firmen ab 20 Plätzen", detail: "Der Verbrauch wird zusätzlich abgerechnet." },
 ];
 
 const gruppen = [
@@ -70,13 +71,14 @@ const gruppen = [
 ];
 
 const zahlen = [
-  { wert: 15, einheit: " €", label: "im Monat für Pro", sub: "bei Jahreszahlung, sonst 18 €" },
-  { wert: 90, einheit: " €", label: "im Monat für Max", sub: "fünfmal so viel Nutzung wie Pro" },
-  { wert: 180, einheit: " €", label: "im Monat für Ultra", sub: "zehnmal so viel wie Pro pro Woche" },
-  { wert: 13, einheit: " $", label: "pro Arbeitstag über die API", sub: "Schnitt in Firmen laut Anthropic" },
+  { wert: 17.85, dez: 2, einheit: "\u00a0€", label: "im Monat für Pro", sub: "bei Jahreszahlung, sonst 21,42\u00a0€" },
+  { wert: 5, dez: 0, einheit: "×", label: "so viel Nutzung wie Pro", sub: "mit Max für 107,10\u00a0€ im Monat" },
+  { wert: 10, dez: 0, einheit: "×", label: "so viel pro Woche wie Pro", sub: "mit Ultra für 214,20\u00a0€ im Monat" },
+  { wert: 100, dez: 0, einheit: "\u00a0$", label: "API-Guthaben im Monat bei Max", sub: "bei Ultra 200\u00a0$" },
 ];
 
-// Eigene Rechnung: Preis von Anthropic mal 1,19. Bei neuen Preisen beide Spalten anpassen.
+// Mit Steuer: so zeigt Anthropic die Preise in Deutschland an (15.12.2026). Ohne Steuer: zurückgerechnet, geteilt durch 1,19.
+// Bei neuen Preisen beide Spalten anpassen.
 const mitSteuer = [
   { plan: "Pro, monatlich", netto: "18,00 €", brutto: "21,42 €" },
   { plan: "Pro, jährlich", netto: "15,00 € im Monat, 180 € im Jahr", brutto: "17,85 € im Monat, 214,20 € im Jahr" },
@@ -84,7 +86,7 @@ const mitSteuer = [
   { plan: "Ultra", netto: "180,00 €", brutto: "214,20 €" },
 ];
 
-// Quelle: claude.com/de/pricing und platform.claude.com/docs/de/about-claude/pricing, abgerufen am 24.11.2026, USD pro Million Tokens.
+// Quelle: claude.com/de/pricing, abgerufen am 15.12.2026, USD pro Million Tokens (unverändert seit 24.11.2026).
 const api = [
   { m: "Sonnet 5.5", ein: "2 $", aus: "10 $", wann: "die meisten Aufgaben" },
   { m: "Opus 5.5", ein: "4 $", aus: "20 $", wann: "schwierige und lange Aufgaben" },
@@ -110,12 +112,12 @@ const tipps = [
 
 const faq = [
   {
-    q: "Ist Claude Code kostenlos?",
-    a: "Nein. Der kostenlose Claude-Plan enthält Claude Code nicht. Der günstigste Weg ist Pro für 18 Euro im Monat, bei Jahreszahlung 15 Euro im Monat. Alternativ zahlst du über ein API-Konto nach Verbrauch. Anthropic nennt alle Preise ohne Steuer, den Endbetrag siehst du an der Kasse.",
+    q: "Was ist der Unterschied zwischen Claude und Claude Code?",
+    a: "Claude ist der KI-Assistent, mit dem du im Browser, in der App oder auf dem Handy chattest. Claude Code arbeitet direkt in deinen Dateien: Es liest deinen Projektordner, schreibt und ändert Dateien und führt Befehle aus, immer mit deiner Erlaubnis. Beides gehört zum selben Abo und teilt sich dasselbe Kontingent.",
   },
   {
     q: "Was kostet Claude Code im Monat?",
-    a: "Für eine Person in Deutschland zwischen 15 und 180 Euro im Monat, je nach Plan: Pro, Max oder Ultra. Im Team kostet ein Platz zwischen 18 und 105,23 Euro. Über die API zahlst du nach Verbrauch, Anthropic nennt aus Firmen im Schnitt 150 bis 250 US-Dollar pro Entwickler und Monat. Alle Preise verstehen sich ohne Mehrwertsteuer.",
+    a: "Für eine Person in Deutschland zwischen 17,85 und 214,20 Euro im Monat, je nach Plan: Pro, Max oder Ultra. Im Team kostet ein Platz zwischen 21,42 und 125,22 Euro. Alle Preise sind mit 19 Prozent Mehrwertsteuer, ohne Steuer sind es für eine Person 15 bis 180 Euro. Über ein API-Konto zahlst du stattdessen nach Verbrauch.",
   },
   {
     q: "Reicht Pro für Claude Code?",
@@ -123,19 +125,19 @@ const faq = [
   },
   {
     q: "Was passiert, wenn mein Limit erreicht ist?",
-    a: "Du hast vier Möglichkeiten: warten, bis sich das Fenster wieder öffnet, auf einen größeren Plan wechseln, Nutzungskredite dazukaufen oder Guthaben aus einem API-Konto nutzen. Wie viel du schon verbraucht hast, zeigt dir in Claude Code jederzeit der Befehl /usage.",
+    a: "Du hast vier Möglichkeiten: warten, bis sich das Fenster wieder öffnet, auf einen größeren Plan wechseln, Nutzungsguthaben aktivieren und zu den normalen API-Preisen weiterarbeiten oder ein API-Konto nutzen. Wie viel du schon verbraucht hast, zeigt dir in Claude Code jederzeit der Befehl /usage.",
   },
   {
     q: "Lohnt sich Max oder Ultra?",
-    a: "Wenn du Claude Code jeden Tag mehrere Stunden nutzt, ja. Max gibt dir fünfmal so viel Nutzung wie Pro, Ultra zehnmal so viel pro Woche. Zähl einfach mit, wie oft du bei Pro an die Grenze kommst. Passiert das mehrmals pro Woche, kostet dich die Wartezeit mehr als der Aufpreis.",
+    a: "Wenn du Claude Code jeden Tag mehrere Stunden nutzt, ja. Max gibt dir fünfmal so viel Nutzung wie Pro, Ultra zehnmal so viel pro Woche. Beide enthalten das stärkste Modell, Fable, für bis zur Hälfte deines Wochenlimits. Zähl einfach mit, wie oft du bei Pro an die Grenze kommst. Passiert das mehrmals pro Woche, kostet dich die Wartezeit mehr als der Aufpreis.",
+  },
+  {
+    q: "Warum ist Claude so teuer?",
+    a: "Ob es teuer ist, hängt davon ab, was du damit erledigst. Hinter jeder Antwort arbeiten große Modelle auf den Servern von Anthropic, und die Pläne staffeln sich nach Nutzung: Wer mehr arbeitet, zahlt mehr. Zum Lernen reicht Pro für 17,85 Euro im Monat bei Jahreszahlung. Rechne dagegen, wie viele Stunden dir Claude Code im Monat abnimmt.",
   },
   {
     q: "Kann ich Claude Code mit einem API-Schlüssel nutzen?",
     a: "Ja. Mit einem Konto in der Claude Console zahlst du pro Token, also für jedes Stück Text, das Claude liest oder schreibt. Sonnet 5.5 kostet 2 Dollar pro Million Eingabe-Tokens und 10 Dollar pro Million Ausgabe-Tokens. Das lohnt sich vor allem für Agenten, die ohne dich laufen, und wenn du nur selten arbeitest.",
-  },
-  {
-    q: "Gibt es Preise in Euro?",
-    a: "Ja. In Deutschland zeigt Anthropic die Preise in Euro: Pro 18 Euro im Monat oder 15 Euro bei Jahreszahlung, Max 90 Euro, Ultra 180 Euro, jeweils ohne Steuer. Mit 19 Prozent Mehrwertsteuer sind das 21,42 Euro für Pro, 107,10 Euro für Max und 214,20 Euro für Ultra. Enterprise und die API nennt Anthropic in US-Dollar. Den genauen Endbetrag zeigt dir die Kasse vor dem Kauf.",
   },
   {
     q: "Welche Zahlungsmethoden gibt es für Claude?",
@@ -151,7 +153,7 @@ const faq = [
   },
   {
     q: "Was kostet Claude Enterprise?",
-    a: "20 US-Dollar pro Platz und Monat bei jährlicher Abrechnung, mindestens 20 Plätze. Dazu kommt die Nutzung, abgerechnet nach den API-Preisen. Die Kosten hängen also davon ab, wie viel dein Team mit welchem Modell arbeitet. Mengenrabatte gibt es über den Vertrieb, veröffentlicht werden sie nicht.",
+    a: "20 US-Dollar pro Platz und Monat plus Steuer, bei jährlicher Abrechnung und mindestens 20 Plätzen. Dazu kommt die Nutzung, abgerechnet nach den API-Preisen. Die Kosten hängen also davon ab, wie viel dein Team mit welchem Modell arbeitet. Mengenrabatte gibt es über den Vertrieb, veröffentlicht werden sie nicht.",
   },
 ];
 
@@ -221,7 +223,7 @@ export default function ClaudeCodeKostenPage() {
             Was kostet Claude Code? <span className="italic text-gold-light">Alle Pläne mit echten Zahlen.</span>
           </h1>
           <p className="max-w-[760px] font-satoshi text-lg leading-relaxed text-[#E9E4DA] md:text-xl">
-            Von 15 Euro im Monat bis zur Abrechnung nach Verbrauch: welcher Plan zu welcher Arbeit passt, was die Grenzen bedeuten und wo du sparst.
+            Von 17,85 Euro im Monat bis zur Abrechnung nach Verbrauch: welcher Plan zu welcher Arbeit passt, was die Grenzen bedeuten und wo du sparst.
           </p>
         </div>
       </section>
@@ -231,7 +233,7 @@ export default function ClaudeCodeKostenPage() {
         <div className="rounded-r-lg border-l-2 border-refined-gold bg-cream p-8 md:p-10">
           <p className="mb-5 font-mono text-[13px] uppercase tracking-widest text-[#7A5C18]">Die kurze Antwort vorab</p>
           <p className="font-satoshi text-lg leading-relaxed text-deep-charcoal">
-            Claude Code steckt in jedem bezahlten Claude-Plan. <strong>Pro</strong> kostet in Deutschland 18 Euro im Monat, bei Jahreszahlung 15, und reicht zum Lernen und für kleinere Projekte. Wer täglich viele Stunden baut, nimmt <strong>Max</strong> für 90 oder <strong>Ultra</strong> für 180 Euro. Dazu kommt jeweils die Mehrwertsteuer. Über die API zahlst du nach Verbrauch, in Firmen laut Anthropic im Schnitt rund 13 Dollar pro Arbeitstag.
+            Claude Code steckt in jedem bezahlten Claude-Plan, der kostenlose Plan enthält es nicht. <strong>Pro</strong> kostet in Deutschland 21,42 Euro im Monat, bei Jahreszahlung 17,85 Euro, und reicht zum Lernen und für kleinere Projekte. Wer täglich viele Stunden baut, nimmt <strong>Max</strong> für 107,10 oder <strong>Ultra</strong> für 214,20 Euro im Monat. Alle Preise sind mit Mehrwertsteuer. Über die API zahlst du stattdessen nach Verbrauch.
           </p>
         </div>
       </section>
@@ -240,9 +242,9 @@ export default function ClaudeCodeKostenPage() {
       <section className="mx-auto w-full max-w-[1100px] px-6 pt-20 sm:px-12 md:px-24">
         <ScrollReveal>
           <div className={`${proseBlock} mx-auto max-w-[820px]`}>
-            <h2>Welche Pläne enthalten Claude Code?</h2>
+            <h2>Ist Claude Code kostenlos?</h2>
             <p className={dropCapClass}>
-              Vor einem Jahr haben in Deutschland 40 Menschen im Monat nach dem Preis von Claude Code gesucht. Heute sind es 2.900, dazu kommen 8.100 Suchen auf Englisch. Die gute Nachricht: Die Antwort passt auf eine Seite. Hier sind alle Pläne mit den Zahlen von Anthropic, Stand {preisStand}.
+              Nein. Im kostenlosen Plan fehlt Claude Code, du brauchst mindestens Pro. Vor einem Jahr haben in Deutschland 70 Menschen im Monat nach dem Preis von Claude Code gesucht, zuletzt waren es 5.400. Die gute Nachricht: Die Antwort passt auf eine Seite. Hier sind alle Pläne mit den Zahlen von Anthropic, Stand {preisStand}.
             </p>
           </div>
         </ScrollReveal>
@@ -271,7 +273,7 @@ export default function ClaudeCodeKostenPage() {
           </div>
         ))}
         <p className="mx-auto mt-5 max-w-[820px] font-satoshi text-[15px] leading-relaxed text-[#57514A]">
-          Preise in Euro pro Monat und ohne Steuer, so wie Anthropic sie in Deutschland anzeigt, Stand {preisStand}. Enterprise nennt Anthropic in US-Dollar. Quelle:{" "}
+          Preise in Euro pro Monat mit 19 Prozent Mehrwertsteuer, so wie Anthropic sie in Deutschland anzeigt, Stand {preisStand}. Enterprise nennt Anthropic in US-Dollar ohne Steuer. Quelle:{" "}
           <a href="https://claude.com/de/pricing" target="_blank" rel="noopener noreferrer" className="text-[#7A5C18] underline decoration-refined-gold underline-offset-4">
             claude.com/de/pricing
           </a>
@@ -285,7 +287,7 @@ export default function ClaudeCodeKostenPage() {
           <div className={proseBlock}>
             <h2>Was kostet Claude Code in Deutschland in Euro?</h2>
             <p>
-              Anthropic zeigt die Preise in Deutschland in Euro an, aber ohne Mehrwertsteuer. Auf deiner Rechnung kommt sie dazu. Mit 19 Prozent sieht das für die drei Pläne für eine Person so aus:
+              Anthropic zeigt die Preise in Deutschland in Euro an, inklusive 19 Prozent Mehrwertsteuer. Für die drei Pläne für eine Person sieht das so aus, daneben der Preis ohne Steuer:
             </p>
           </div>
         </ScrollReveal>
@@ -296,23 +298,23 @@ export default function ClaudeCodeKostenPage() {
               <thead className="bg-[#2E2B26] text-white">
                 <tr>
                   <th className="px-3 py-4 font-semibold sm:px-5">Plan</th>
-                  <th className="px-3 py-4 font-semibold sm:px-5">Preis ohne Steuer</th>
                   <th className="px-3 py-4 font-semibold sm:px-5">Mit 19 % Mehrwertsteuer</th>
+                  <th className="px-3 py-4 font-semibold sm:px-5">Ohne Steuer</th>
                 </tr>
               </thead>
               <tbody>
                 {mitSteuer.map((r) => (
                   <tr key={r.plan} className="border-t border-refined-gold/30 bg-cream align-top">
                     <td className="px-3 py-4 font-semibold text-deep-charcoal sm:px-5">{r.plan}</td>
-                    <td className="px-3 py-4 text-deep-charcoal sm:px-5">{r.netto}</td>
                     <td className="px-3 py-4 text-deep-charcoal sm:px-5">{r.brutto}</td>
+                    <td className="px-3 py-4 text-deep-charcoal sm:px-5">{r.netto}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="mt-4 font-satoshi text-[15px] leading-relaxed text-[#57514A]">
-            Die rechte Spalte ist meine eigene Rechnung aus den Preisen von Anthropic, Stand {preisStand}. Den genauen Endbetrag mit der Steuer, die für dich gilt, zeigt dir die Kasse vor dem Kauf. Zum Vergleich: In den USA kosten die Pläne 20, 100 und 200 Dollar, Pro bei Jahreszahlung 17 Dollar im Monat.
+            Die Preise mit Steuer zeigt Anthropic so an, Stand {preisStand}. Die rechte Spalte habe ich zurückgerechnet. Den genauen Endbetrag mit der Steuer, die für dich gilt, zeigt dir die Kasse vor dem Kauf.
           </p>
         </ScrollReveal>
       </section>
@@ -338,12 +340,12 @@ export default function ClaudeCodeKostenPage() {
 
       {/* ZAHLEN */}
       <section className="mx-auto w-full max-w-[1100px] px-6 pt-16 sm:px-12 md:px-24">
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {zahlen.map((z, i) => (
             <ScrollReveal key={z.label} delay={i * 0.06}>
               <div className="flex h-full flex-col rounded-2xl border border-refined-gold/40 bg-[#2E2B26] p-6 md:p-7">
-                <span className="mb-2 font-instrument text-4xl leading-none text-gold-light md:text-5xl">
-                  <CountUp to={z.wert} suffix={z.einheit} />
+                <span className="mb-2 font-instrument text-3xl leading-none text-gold-light md:text-4xl">
+                  <CountUp to={z.wert} decimals={z.dez} suffix={z.einheit} />
                 </span>
                 <span className="mb-1 font-satoshi text-[15px] font-semibold text-white">{z.label}</span>
                 <span className="font-satoshi text-[15px] leading-snug text-[#E9E4DA]">{z.sub}</span>
@@ -365,7 +367,7 @@ export default function ClaudeCodeKostenPage() {
             <ul>
               <li>warten, bis sich das Fenster wieder öffnet,</li>
               <li>auf einen größeren Plan wechseln,</li>
-              <li>Nutzungskredite dazukaufen, in Claude Code mit dem Befehl <code>/usage-credits</code>,</li>
+              <li>Nutzungsguthaben aktivieren und zu den normalen API-Preisen weiterarbeiten, in Claude Code mit dem Befehl <code>/usage-credits</code>,</li>
               <li>Guthaben aus einem API-Konto in der Claude Console nutzen.</li>
             </ul>
             <p>
@@ -425,17 +427,17 @@ export default function ClaudeCodeKostenPage() {
               Was Claude schon gelesen hat, speichert es zwischen. Beim nächsten Lesen kostet das nur einen Bruchteil, bei Sonnet 5.5 zum Beispiel 0,10 $ statt 2 $ pro Million Tokens.
             </p>
             <p>
-              Neu ist ein API-Guthaben in den großen Plänen: Bei Max sind 100 Dollar im Monat dabei, bei Ultra 200 Dollar. Das Guthaben liegt in der Claude Console und ist für eigene Entwicklungen über die API gedacht.
+              Dazu kommt ein API-Guthaben in den großen Plänen: Bei Max sind 100 Dollar im Monat dabei, bei Ultra 200 Dollar, im Team bis zu 500 Dollar für alle zusammen. Das Guthaben ist für eigene Entwicklungen über die API gedacht.
             </p>
             <p>
-              Und was heißt das im Alltag? Anthropic nennt aus Firmen im Schnitt rund 13 Dollar pro Entwickler und aktivem Arbeitstag, im Monat 150 bis 250 Dollar. 90 Prozent bleiben unter 30 Dollar am Tag. Bei diesen Werten ist ein Pro-Abo schon nach zwei Arbeitstagen im Monat bezahlt. Die Zahlen stehen in der{" "}
-              <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Kostenseite der Claude-Code-Doku</a>.
+              Und was heißt das im Alltag? Eine feste Zahl nennt Anthropic dafür nicht. Die Kosten hängen stark davon ab, welches Modell du nimmst, wie groß dein Projekt ist und wie viele Sitzungen gleichzeitig laufen. Was deine Sitzung nach Listenpreis gekostet hätte, zeigt dir in Claude Code der Befehl <code>/usage</code>. Mehr dazu steht auf der{" "}
+              <a href="https://code.claude.com/docs/de/costs" target="_blank" rel="noopener noreferrer">Kostenseite der Claude-Code-Doku</a>.
             </p>
           </div>
         </ScrollReveal>
       </section>
 
-      <PullQuote>Für die tägliche Arbeit ist das Abo fast immer günstiger. Die API lohnt sich, wenn Claude ohne dich arbeitet.</PullQuote>
+      <PullQuote>Für die tägliche Arbeit rechnet sich meist das Abo. Die API lohnt sich, wenn Claude ohne dich arbeitet.</PullQuote>
 
       <section className="mx-auto w-full max-w-[1100px] px-6 sm:px-12 md:px-24">
         <ScrollReveal>
