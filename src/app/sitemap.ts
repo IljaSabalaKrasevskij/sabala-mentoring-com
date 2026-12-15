@@ -49,7 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/case-studies", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
     { path: "/akademie-hub", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
     { path: "/special-offer-2026", priority: 0.7, changeFrequency: "weekly", geaendert: "2026-12-14" },
-    { path: "/weihnachtsvideo", priority: 0.8, changeFrequency: "weekly", geaendert: "2026-12-14" },
     { path: "/sparringsraum", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
     { path: "/akademie/webseiten-mit-claude-code", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
     { path: "/termin-buchen", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-11-12" },
