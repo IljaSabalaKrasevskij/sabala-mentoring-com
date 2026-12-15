@@ -70,7 +70,7 @@ export default function Sammlung({ karten, rubriken }: { karten: KartenDaten[]; 
         <label className="cb-suche">
           <Search aria-hidden size={19} strokeWidth={2} />
           <span className="cb-unsichtbar">Bausteine durchsuchen</span>
-          <input type="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen, etwa Knopf oder 3D" autoComplete="off" />
+          <input type="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Suchen, etwa Knopf" autoComplete="off" />
         </label>
         <div className="cb-rubriken" role="group" aria-label="Nach Rubrik filtern">
           {knopf("alle", "Alle", karten.length)}

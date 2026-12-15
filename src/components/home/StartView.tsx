@@ -83,7 +83,7 @@ function Kopf() {
               className="cs-rise group grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 rounded-2xl border border-[rgba(212,174,90,0.35)] bg-white/[0.03] p-5 transition-[border-color,background-color,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-gold hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light maus:hover:-translate-y-1 min-[56.25rem]:p-6"
               style={EIN(0.22 + i * 0.07)}
             >
-              <span className="pt-2 font-mono text-[12.5px] tracking-[0.2em] text-gold">{nr(i)}</span>
+              <span className="pt-2 font-mono text-[13.5px] tracking-[0.2em] text-gold">{nr(i)}</span>
               <span>
                 <span className="block font-serif text-[1.5rem] leading-tight text-cream min-[56.25rem]:text-[1.65rem]">{w.titel}</span>
                 <span className="mt-1.5 block text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
@@ -126,7 +126,7 @@ function Aktuell() {
               Im KI-Sparringsraum schauen wir gemeinsam drauf. Du bringst deine Fragen mit, lernst an den Fällen der anderen und bekommst neue Werkzeuge gezeigt. Claude Code oder Codex sind willkommen.
             </p>
             <p className="mt-4 max-w-2xl text-[1.06rem] font-semibold leading-relaxed text-deep">Zweimal im Monat, jeweils 75 Minuten live per Zoom. Mit Aufzeichnung. Start am {ERSTER}.</p>
-            <div className="mt-7">
+            <div className="mt-6">
               <Knopf href="/sparringsraum">Sparringsraum kennenlernen</Knopf>
             </div>
           </Reveal>
@@ -158,8 +158,8 @@ function Aktuell() {
       </div>
 
       {umfrageLaeuft() && (
-        <Reveal className="relative mx-auto mt-14 max-w-6xl">
-          <div id="umfrage" className={`grid scroll-mt-4 items-center gap-x-10 gap-y-6 p-7 min-[56.25rem]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] min-[56.25rem]:p-9 ${KARTE_HELL}`}>
+        <Reveal className="relative mx-auto mt-[5vh] max-w-6xl">
+          <div id="umfrage" className={`grid scroll-mt-4 items-center gap-x-10 gap-y-6 p-7 min-[56.25rem]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] ${KARTE_HELL}`}>
             <div>
               <p className="font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
                 Umfrage · Teilnahme bis 17. Januar 2027
@@ -253,7 +253,7 @@ function Naechstes() {
               <Reveal delay={i * 0.06} className="h-full">
                 <TiltCard hervor={1.02} max={4} radius={16}>
                   <div className={`relative flex h-full flex-col p-7 ${KARTE_HELL}`}>
-                    <span className="font-mono text-[12.5px] tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
+                    <span className="font-mono text-[13.5px] tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
                       {nr(i)}
                     </span>
                     <h3 className="mt-3 font-serif text-[1.55rem] leading-tight text-deep">{n.titel}</h3>
@@ -338,20 +338,34 @@ function Mitnehmen() {
     <section id="mitnehmen" className="relative scroll-mt-4 overflow-hidden px-6 py-[7vh]" style={{ background: "var(--cream)" }}>
       <div aria-hidden className="pointer-events-none absolute -right-[8%] bottom-[-10%] h-[70vh] w-[60vw]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.16), transparent 70%)" }} />
       <div className="relative mx-auto max-w-6xl">
-        <SektionsKopf
-          hell
-          zeile="Kostenlos"
-          titel={
-            <>
-              Nimm dir etwas <span style={{ color: GOLD_AUF_HELL }}>zum Ausprobieren mit.</span>
-            </>
-          }
-        />
-        <div className="mt-10 grid gap-5 min-[56.25rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        {/* Kopf links, Newsletter rechts daneben: So passt der Abschnitt auch in ein flaches Laptop-Fenster (1147 × 650). */}
+        <div className="flex flex-col gap-5 min-[56.25rem]:flex-row min-[56.25rem]:items-end min-[56.25rem]:justify-between min-[56.25rem]:gap-10">
+          <SektionsKopf
+            hell
+            links
+            zeile="Kostenlos"
+            titel={
+              <>
+                Nimm dir etwas <span style={{ color: GOLD_AUF_HELL }}>zum Ausprobieren mit.</span>
+              </>
+            }
+          />
+          <Reveal className="min-[56.25rem]:max-w-[19rem] min-[56.25rem]:pb-1 min-[56.25rem]:text-right">
+            <p className="text-[1.02rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+              Neue Kurse und KI-Tipps kannst du auch per Mail bekommen.
+            </p>
+            <p className="mt-1.5">
+              <Weiter hell href="/akademie-hub#newsletter">
+                KI-Updates erhalten
+              </Weiter>
+            </p>
+          </Reveal>
+        </div>
+        <div className="mt-[5vh] grid gap-5 min-[56.25rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <ul className="grid gap-5">
             {MITNEHMEN.map((m, i) => (
               <li key={m.href}>
-                <Reveal delay={i * 0.06} className={`h-full p-7 ${KARTE_HELL}`}>
+                <Reveal delay={i * 0.06} className={`h-full p-6 ${KARTE_HELL}`}>
                   <h3 className="font-serif text-[1.5rem] leading-tight text-deep">{m.titel}</h3>
                   <p className="mt-2 text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
                     {m.text}
@@ -399,16 +413,6 @@ function Mitnehmen() {
             </a>
           </Reveal>
         </div>
-        <Reveal className="mt-10 text-center">
-          <p className="text-[1.06rem]" style={{ color: TEXT_AUF_HELL }}>
-            Neue Kurse und KI-Tipps kannst du auch per Mail bekommen.
-          </p>
-          <p className="mt-2">
-            <Weiter hell href="/akademie-hub#newsletter">
-              KI-Updates erhalten
-            </Weiter>
-          </p>
-        </Reveal>
       </div>
     </section>
   );
