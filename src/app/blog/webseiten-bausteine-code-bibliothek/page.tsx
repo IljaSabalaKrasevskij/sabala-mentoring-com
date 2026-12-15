@@ -160,7 +160,8 @@ const kontrast = [
   { label: "Papier", wert: 6.3 },
   { label: "Kühl", wert: 5.2 },
   { label: "Sand", wert: 5.2 },
-  { label: "Mindestwert", zusatz: "der WCAG 2.2 für normalen Text", lang: "Mindestwert der WCAG 2.2 für normalen Text", wert: 4.5 },
+  // Kurzer Langtext: Der Hinweis beim Antippen bricht nicht um und muss bei 375 px ins Bild passen.
+  { label: "Mindestwert", zusatz: "der WCAG 2.2 für normalen Text", lang: "Mindestwert der WCAG 2.2", wert: 4.5 },
 ];
 
 const quellen = [
@@ -506,12 +507,13 @@ export default function WebseitenBausteineCodeBibliothekPage() {
             <h3>Drei Hero Sections aus der Code-Bibliothek</h3>
           </div>
         </ScrollReveal>
-        <ul className="mx-auto mt-2 grid max-w-[1000px] gap-4 md:grid-cols-3">
+        {/* Drei Spalten erst ab 1024 px: Bei 768 px blieben nur 180 px je Karte. */}
+        <ul className="mx-auto mt-2 grid max-w-[1000px] gap-4 lg:grid-cols-3">
           {heroes.map((h, i) => (
             <li key={h.name}>
               <ScrollReveal delay={i * 0.06} className="h-full">
                 <Link href={baustein(h.name)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-refined-gold/40 bg-cream transition-colors hover:border-refined-gold">
-                  <Image src={vorschau(h.name)} alt={h.alt} width={1147} height={650} sizes="(min-width: 768px) 320px, 100vw" className="h-auto w-full border-b border-refined-gold/30" />
+                  <Image src={vorschau(h.name)} alt={h.alt} width={1147} height={650} sizes="(min-width: 1024px) 320px, (min-width: 768px) 576px, 100vw" className="h-auto w-full border-b border-refined-gold/30" />
                   <span className="flex flex-1 flex-col p-5">
                     <span className="font-instrument text-xl leading-snug text-deep-charcoal">{h.t}</span>
                     <span className="mt-2 font-satoshi text-[16px] leading-relaxed text-[#57514A]">{h.d}</span>
@@ -536,20 +538,26 @@ export default function WebseitenBausteineCodeBibliothekPage() {
         </ScrollReveal>
         <ScrollReveal>
           <div className="mx-auto max-w-[820px] overflow-hidden rounded-2xl border border-refined-gold/40">
-            <table className="w-full border-collapse text-left font-satoshi text-[16px] leading-snug">
+            {/* Am Handy steht die Anzahl unter der Rubrik, sonst passen drei Spalten nicht in 327 px. */}
+            <table className="w-full border-collapse text-left font-satoshi text-[16px] leading-snug hyphens-auto">
               <thead className="bg-[#2E2B26] text-white">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">Rubrik</th>
-                  <th scope="col" className="px-2 py-3 text-right font-semibold">Anzahl</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Ein Beispiel</th>
+                  <th scope="col" className="px-3 py-3 font-semibold sm:px-4">Rubrik</th>
+                  <th scope="col" className="hidden px-2 py-3 text-right font-semibold sm:table-cell">Anzahl</th>
+                  <th scope="col" className="px-3 py-3 font-semibold sm:px-4">Ein Beispiel</th>
                 </tr>
               </thead>
               <tbody className="bg-cream text-[#57514A]">
                 {rubriken.map((r) => (
                   <tr key={r.r} className="border-t border-refined-gold/25">
-                    <th scope="row" className="px-4 py-3 font-normal text-deep-charcoal">{r.r}</th>
-                    <td className="px-2 py-3 text-right tabular-nums">{r.n}</td>
-                    <td className="px-4 py-3">
+                    <th scope="row" className="px-3 py-3 font-normal text-deep-charcoal sm:px-4">
+                      {r.r}
+                      <span className="mt-0.5 block text-[15px] text-[#57514A] sm:hidden">
+                        {r.n} {r.n === 1 ? "Baustein" : "Bausteine"}
+                      </span>
+                    </th>
+                    <td className="hidden px-2 py-3 text-right tabular-nums sm:table-cell">{r.n}</td>
+                    <td className="px-3 py-3 sm:px-4">
                       <Link href={baustein(r.name)} className={`${goldLink} inline-block py-1`}>
                         {r.t}
                       </Link>
@@ -641,7 +649,7 @@ export default function WebseitenBausteineCodeBibliothekPage() {
             <h2>Was brauchst du dafür?</h2>
           </div>
         </ScrollReveal>
-        <ul className="mx-auto grid max-w-[820px] gap-3 md:grid-cols-3">
+        <ul className="mx-auto grid max-w-[820px] gap-3 lg:grid-cols-3">
           {brauchst.map((b, i) => (
             <li key={b.t}>
               <ScrollReveal delay={i * 0.05} className="h-full">
