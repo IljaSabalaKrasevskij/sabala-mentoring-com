@@ -475,7 +475,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
           </div>
         </ScrollReveal>
         <div className="mt-10">
-          <FuerDich>Ein MCP-Server ist in wenigen Minuten verbunden. Nimm dir die Zeit für Schritt 1, nicht für die Technik.</FuerDich>
+          <FuerDich>Ein MCP-Server ist in wenigen Minuten verbunden. Die meiste Zeit gehört Schritt 1, der Wahl des Servers.</FuerDich>
         </div>
       </section>
 
@@ -542,7 +542,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
             </p>
           </div>
         </ScrollReveal>
-        <FuerDich>Alles, was du Claude zum dritten Mal sagst, ist ein Kandidat für einen Hook.</FuerDich>
+        <FuerDich>Wenn eine Regel wirklich jedes Mal gelten muss, lass Claude einen Hook dafür schreiben.</FuerDich>
       </section>
 
       <PullQuote>Eine Regel in der CLAUDE.md ist eine Bitte. Ein Hook ist eine Sperre.</PullQuote>
@@ -621,7 +621,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
             </p>
           </div>
         </ScrollReveal>
-        <FuerDich>Du brauchst kein Technik-Wissen für Sicherheit. Du brauchst die Gewohnheit, vor dem Installieren hinzuschauen.</FuerDich>
+        <FuerDich>Für deine Sicherheit reicht eine Gewohnheit: Schau vor dem Installieren kurz hin, was du dir holst.</FuerDich>
       </section>
 
       {/* TREPPE */}
