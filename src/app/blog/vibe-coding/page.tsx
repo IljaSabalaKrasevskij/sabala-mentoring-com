@@ -448,7 +448,7 @@ export default function VibeCodingPage() {
               </li>
               <li>Oder starte Claude Code gleich im Planmodus:</li>
             </ul>
-            <div className="overflow-x-auto whitespace-pre rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
+            <div className="overflow-x-auto overflow-y-hidden whitespace-pre rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
               <p>claude --permission-mode plan</p>
             </div>
             <p>
@@ -628,7 +628,7 @@ export default function VibeCodingPage() {
         <ScrollReveal>
           <div className="mx-auto mt-8 max-w-[820px] rounded-[28px] border border-refined-gold/40 bg-deep-charcoal p-8 md:p-10">
             <p className="font-satoshi text-[17px] leading-relaxed text-[#E9E4DA]">So installierst du ein Plugin, am Beispiel ponytail. Die Befehle tippst du in Claude Code ein:</p>
-            <div className="mt-4 overflow-x-auto whitespace-pre rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
+            <div className="mt-4 overflow-x-auto overflow-y-hidden whitespace-pre rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
               <p>/plugin marketplace add DietrichGebert/ponytail</p>
               <p>/plugin install ponytail@ponytail</p>
             </div>
