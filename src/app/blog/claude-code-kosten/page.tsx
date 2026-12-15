@@ -569,6 +569,9 @@ export default function ClaudeCodeKostenPage() {
             <Link href="/beratung" className="inline-flex items-center justify-center rounded-full bg-gold-light px-8 py-4 font-satoshi text-[16px] font-semibold text-deep-charcoal transition-colors hover:bg-white">
               Zur Beratungsstunde
             </Link>
+            <p className="mt-6 font-satoshi text-[16px] text-[#E9E4DA]">
+              Lieber in einem Live-Kurs lernen? <Link href="/akademie-hub" className="text-gold-light underline underline-offset-4 transition-colors hover:text-white">Zu den KI-Kursen</Link>
+            </p>
           </div>
         </ScrollReveal>
       </section>
