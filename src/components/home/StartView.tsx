@@ -122,11 +122,11 @@ function Aktuell() {
             text="Deine KI macht etwas anderes als erwartet? Dein Projekt steht seit Tagen an derselben Stelle?"
           />
           <Reveal>
-            <p className="mt-4 max-w-2xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+            <p className="mt-3 max-w-2xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
               Im KI-Sparringsraum schauen wir gemeinsam drauf. Du bringst deine Fragen mit, lernst an den Fällen der anderen und bekommst neue Werkzeuge gezeigt. Claude Code oder Codex sind willkommen.
             </p>
-            <p className="mt-4 max-w-2xl text-[1.06rem] font-semibold leading-relaxed text-deep">Zweimal im Monat, jeweils 75 Minuten live per Zoom. Mit Aufzeichnung. Start am {ERSTER}.</p>
-            <div className="mt-6">
+            <p className="mt-3 max-w-2xl text-[1.06rem] font-semibold leading-relaxed text-deep">Zweimal im Monat, jeweils 75 Minuten live per Zoom. Mit Aufzeichnung. Start am {ERSTER}.</p>
+            <div className="mt-5">
               <Knopf href="/sparringsraum">Sparringsraum kennenlernen</Knopf>
             </div>
           </Reveal>
@@ -158,7 +158,7 @@ function Aktuell() {
       </div>
 
       {umfrageLaeuft() && (
-        <Reveal className="relative mx-auto mt-[5vh] max-w-6xl">
+        <Reveal className="relative mx-auto mt-[4vh] max-w-6xl">
           <div id="umfrage" className={`grid scroll-mt-4 items-center gap-x-10 gap-y-6 p-7 min-[56.25rem]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] ${KARTE_HELL}`}>
             <div>
               <p className="font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
