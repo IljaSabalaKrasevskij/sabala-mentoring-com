@@ -92,7 +92,7 @@ export default function Navbar() {
         </span>
       </button>
 
-      {/* Vollbild-Overlay */}
+      {/* Vollbild-Overlay. In flachen Fenstern (bis 740 px hoch, etwa 1147 × 650) etwas dichter, damit alles ohne Scrollen sichtbar ist. */}
       <div
         className={`fixed inset-0 z-[60] transition-opacity duration-400 ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
         style={{ background: "var(--tech-bg)" }}
@@ -114,14 +114,14 @@ export default function Navbar() {
             Sabala Studios
           </Link>
 
-          <p className="mt-6 font-mono text-[12.5px] uppercase tracking-[0.28em] text-cream/78">Angebot</p>
+          <p className="mt-6 font-mono text-[12.5px] uppercase tracking-[0.28em] text-cream/78 [@media(max-height:740px)]:mt-4">Angebot</p>
           <nav className="mt-3 flex flex-col">
             {ANGEBOT.map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={klick(l.href)}
-                className="group border-b py-3 transition-colors"
+                className="group border-b py-3 transition-colors [@media(max-height:740px)]:py-2"
                 style={{
                   borderColor: "rgba(255,255,255,0.07)",
                   transitionDelay: open ? `${0.08 + i * 0.05}s` : "0s",
@@ -139,7 +139,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <p className="mt-8 font-mono text-[12.5px] uppercase tracking-[0.28em] text-cream/78">Mehr</p>
+          <p className="mt-8 font-mono text-[12.5px] uppercase tracking-[0.28em] text-cream/78 [@media(max-height:740px)]:mt-6">Mehr</p>
           <nav className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
             {MEHR.map((l) => (
               <Link key={l.href} href={l.href} onClick={klick(l.href)} className="font-serif text-[1.5rem] text-warm-light transition-colors hover:text-gold-light">
@@ -148,7 +148,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="mt-auto flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-auto flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between [@media(max-height:740px)]:pt-5">
             <Link href={kontaktHref} onClick={klick(kontaktHref)} className="inline-flex items-center justify-center rounded-full bg-gold-light px-8 py-4 font-mono text-sm uppercase tracking-[0.12em] text-tech-bg transition-colors hover:bg-gold">
               Lass uns reden
             </Link>
