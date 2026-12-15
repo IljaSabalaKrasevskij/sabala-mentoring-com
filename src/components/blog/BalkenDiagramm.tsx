@@ -95,7 +95,7 @@ export function BalkenDiagramm({
                     className="h-full origin-left rounded-r-[4px] transition-colors duration-200"
                     style={{ backgroundColor: aktiv === i ? BALKEN_AKTIV : BALKEN }}
                   />
-                  {aktiv === i && hinweis(d, "bottom-[calc(100%+8px)] right-0")}
+                  {aktiv === i && hinweis(d, "bottom-[calc(100%+8px)] left-0")}
                 </div>
                 <span className="ml-3 whitespace-nowrap font-satoshi text-[16px] font-semibold text-deep-charcoal">{text(d)}</span>
               </div>
@@ -138,10 +138,12 @@ export function BalkenDiagramm({
                 ))}
               </ul>
             </div>
-            <ul className="mt-2 flex" aria-hidden>
+            {/* Jede Beschriftung hängt mittig über ihrer Spalte. Als normaler Text würde die Zeile auf dem Handy
+                breiter als die Säulen und die Monate verrutschen. */}
+            <ul className="mt-2 flex h-6" aria-hidden>
               {daten.map((d, i) => (
-                <li key={d.label} className={`flex-1 whitespace-nowrap text-center font-satoshi text-[15px] text-[#57514A] ${i % 2 ? "max-sm:invisible" : ""}`}>
-                  {d.label}
+                <li key={d.label} className={`relative flex-1 ${i % 2 ? "max-sm:invisible" : ""}`}>
+                  <span className="absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap font-satoshi text-[15px] text-[#57514A]">{d.label}</span>
                 </li>
               ))}
             </ul>

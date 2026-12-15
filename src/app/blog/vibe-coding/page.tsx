@@ -215,8 +215,8 @@ const proseBlock =
   "prose prose-lg max-w-none font-satoshi leading-[1.8] text-[#57514A] prose-headings:font-instrument prose-headings:font-normal prose-headings:text-deep-charcoal prose-strong:text-deep-charcoal prose-a:text-[#7A5C18] prose-a:underline prose-a:decoration-refined-gold prose-a:underline-offset-4 prose-a:py-3 hover:prose-a:text-deep-charcoal prose-h2:text-3xl md:prose-h2:text-[2.6rem] prose-h2:mt-4 prose-h2:mb-6 prose-h2:leading-[1.15] prose-h3:text-2xl prose-p:mb-6 prose-li:mb-2 prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-warm-light prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-deep-charcoal";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const codeHell = "rounded bg-warm-light px-1.5 py-0.5 font-mono text-[15px] text-deep-charcoal";
-const codeDunkel = "rounded bg-[#15120d] px-1.5 py-0.5 font-mono text-[15px] text-gold-light";
+const codeHell = "whitespace-nowrap rounded bg-warm-light px-1.5 py-0.5 font-mono text-[15px] text-deep-charcoal";
+const codeDunkel = "whitespace-nowrap rounded bg-[#15120d] px-1.5 py-0.5 font-mono text-[15px] text-gold-light";
 
 function FuerDich({ children }: { children: React.ReactNode }) {
   return (
@@ -448,7 +448,7 @@ export default function VibeCodingPage() {
               </li>
               <li>Oder starte Claude Code gleich im Planmodus:</li>
             </ul>
-            <div className="overflow-x-auto rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
+            <div className="overflow-x-auto whitespace-pre rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
               <p>claude --permission-mode plan</p>
             </div>
             <p>
@@ -611,9 +611,9 @@ export default function VibeCodingPage() {
                     <a
                       href={`https://github.com/${p.repo}`}
                       {...ext}
-                      className="-my-2 inline-block py-2 font-mono text-[15px] text-[#7A5C18] underline decoration-refined-gold underline-offset-4 [overflow-wrap:anywhere]"
+                      className="-my-2 inline-block py-2 font-mono text-[15px] text-[#7A5C18] underline decoration-refined-gold underline-offset-4 [overflow-wrap:break-word]"
                     >
-                      github.com/{p.repo}
+                      github.com/<wbr />{p.repo.split("/")[0]}/<wbr />{p.repo.split("/")[1]}
                     </a>
                     <p className="mt-2 font-satoshi text-[16px] leading-relaxed text-[#57514A]">{p.d}</p>
                     <p className="mt-2 font-satoshi text-[15px] text-[#57514A]">
@@ -628,7 +628,7 @@ export default function VibeCodingPage() {
         <ScrollReveal>
           <div className="mx-auto mt-8 max-w-[820px] rounded-[28px] border border-refined-gold/40 bg-deep-charcoal p-8 md:p-10">
             <p className="font-satoshi text-[17px] leading-relaxed text-[#E9E4DA]">So installierst du ein Plugin, am Beispiel ponytail. Die Befehle tippst du in Claude Code ein:</p>
-            <div className="mt-4 overflow-x-auto rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
+            <div className="mt-4 overflow-x-auto whitespace-pre rounded-xl border border-[#4A453D] bg-[#15120d] px-5 py-4 font-mono text-[15px] leading-relaxed text-gold-light">
               <p>/plugin marketplace add DietrichGebert/ponytail</p>
               <p>/plugin install ponytail@ponytail</p>
             </div>
@@ -687,7 +687,7 @@ export default function VibeCodingPage() {
           <div className="mx-auto max-w-[920px] rounded-[28px] border border-refined-gold/40 bg-deep-charcoal p-8 shadow-[0_30px_70px_rgba(184,150,62,0.12)] md:p-14">
             <p className="mb-4 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-gold-light">Aus meinen Projekten</p>
             <h2 className="mb-8 font-instrument text-3xl leading-tight text-white md:text-5xl">
-              Was ich beim Vibe Coding <span className="italic text-gold-light">gelernt habe.</span>
+              Was habe ich beim Vibe Coding <span className="italic text-gold-light">gelernt?</span>
             </h2>
             <ol className="flex flex-col gap-6">
               {learnings.map((l, i) => (
@@ -783,7 +783,7 @@ export default function VibeCodingPage() {
             </Link>
           </div>
           <p className="mx-auto mt-10 max-w-[760px] text-center font-satoshi text-[16px] leading-relaxed text-[#E9E4DA] [&_a]:text-gold-light [&_a]:underline [&_a]:decoration-gold-light [&_a]:underline-offset-4">
-            Lieber erst allein loslegen? Hol dir das <Link href="/claude-code/startpaket">kostenlose Startpaket</Link> oder nimm dir freie Bausteine aus der <Link href="/code-bibliothek">Code-Bibliothek</Link>.
+            Lieber erst allein loslegen? Hol dir das <Link href="/claude-code/startpaket">kostenlose Startpaket</Link> oder nimm dir freie Bausteine aus der <Link href="/code-bibliothek" className="whitespace-nowrap">Code-Bibliothek</Link>.
           </p>
         </div>
       </section>
