@@ -62,7 +62,7 @@ export function BalkenDiagramm({
   const wachsen = (i: number, achseName: "scaleX" | "scaleY") => ({
     initial: ruhig ? false : { [achseName]: 0 },
     whileInView: { [achseName]: 1 },
-    viewport: { once: true, margin: "-60px" },
+    viewport: { once: true, margin: "0px 0px -60px 0px" }, // nur unten, sonst bleibt die Säule am Handyrand flach
     transition: { duration: 0.9, delay: 0.1 + i * 0.06, ease: EASE },
   });
   const hinweis = (d: Datenpunkt, lage: string) => (
