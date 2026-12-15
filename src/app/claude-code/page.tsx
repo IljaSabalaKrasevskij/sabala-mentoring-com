@@ -42,9 +42,10 @@ const autor = {
 };
 
 const start = [
-  { href: "/blog/claude-code-installieren", icon: Download, t: "Wie installiere ich Claude Code?", d: "Schritt für Schritt für Mac und Windows, dazu der Weg ohne Terminal." },
+  { href: "/blog/claude-code-installieren", icon: Download, t: "Wie installiere ich Claude Code?", d: "Schritt für Schritt für Mac, Windows und Linux, dazu der Weg ohne Terminal." },
   { href: "/blog/claude-code-kosten", icon: Wallet, t: "Was kostet Claude Code?", d: "Alle Pläne von Pro bis Enterprise und wann sich die API lohnt." },
   { href: "/blog/webseiten-bau-mit-claude-anfaenger", icon: Laptop, t: "Wie baue ich meine erste Webseite?", d: "Die drei Dateien, die jedes Projekt braucht, und die typischen Fehler am Anfang." },
+  { href: "/blog/vibe-coding", icon: Sparkles, t: "Wie geht Vibe Coding?", d: "Schritt für Schritt mit Planmodus, Skills und Prüfung, dazu was Studien sagen." },
   { href: "/blog/claude-code-weniger-code-ponytail", icon: Gauge, t: "Wie komme ich weiter, bevor das Limit kommt?", d: "Ein kostenloses Plugin, das Claude weniger Code schreiben lässt." },
   { href: "/blog/claude-code-skills", icon: Puzzle, t: "Welche Skills lohnen sich?", d: "Was Skills sind, wie du sie installierst und zehn kostenlose für den Anfang." },
 ];

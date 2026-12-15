@@ -16,6 +16,21 @@ export const featuredArticle = {
 
 export const articles = [
   {
+    id: 20,
+    title: "Vibe Coding: Was es ist und wie es Schritt für Schritt gelingt",
+    excerpt: "Du beschreibst, die KI schreibt den Code. Was Vibe Coding ist, was Studien zu Tempo und Sicherheit sagen und wie du mit Planmodus, Skills und Prüfung sicher ans Ziel kommst.",
+    category: "KI & Tools",
+    date: "Dezember 2026",
+    readTime: "12 Min",
+    image: "/blog/vibe-coding/cover.jpg",
+    slug: "/blog/vibe-coding",
+    keywords: ["vibe coding", "was ist vibe coding", "vibe coding bedeutung", "vibe coding lernen", "planmodus", "plan mode", "claude code", "skills", "tokens sparen", "github", "plugins", "sicherheit", "chatgpt", "codex"],
+    layout: "col-span-1 md:col-span-1 row-span-1",
+    aspect: "aspect-square",
+    gradient: "from-[#2E2B26] via-[#1a1612] to-[#08070a]",
+    accent: "text-refined-gold"
+  },
+  {
     id: 19,
     title: "Claude Code Skills: was sie sind und welche zehn sich für den Anfang lohnen",
     excerpt: "Ein Skill ist eine kurze Anleitung, die Claude liest, sobald sie zur Aufgabe passt. Was Skills sind, wie du sie installierst und welche zehn ich jedem für die erste Woche empfehle.",
