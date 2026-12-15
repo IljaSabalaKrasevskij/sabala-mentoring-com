@@ -16,6 +16,21 @@ export const featuredArticle = {
 
 export const articles = [
   {
+    id: 22,
+    title: "Code-Bibliothek: freie Webseiten-Bausteine zum Einbauen",
+    excerpt: "Was Webseiten-Bausteine sind, wie eine gute Hero Section aufgebaut ist und wie du 30 freie Bausteine aus der Code-Bibliothek mit KI in deine Seite einbaust.",
+    category: "KI & Tools",
+    date: "Dezember 2026",
+    readTime: "11 Min",
+    image: "/blog/webseiten-bausteine-code-bibliothek/cover.jpg",
+    slug: "/blog/webseiten-bausteine-code-bibliothek",
+    keywords: ["hero section", "hero bereich", "kopfbereich", "website inspiration", "webseiten inspiration", "website vorlagen", "landingpage vorlage", "webseiten bausteine", "code-bibliothek", "sektionen", "website animation", "scroll animation", "react", "tailwind", "next.js", "mit-lizenz", "kontrast", "barrierefreiheit", "vibe coding"],
+    layout: "col-span-1 md:col-span-1 row-span-1",
+    aspect: "aspect-square",
+    gradient: "from-[#2E2B26] via-[#1a1612] to-[#08070a]",
+    accent: "text-refined-gold"
+  },
+  {
     id: 21,
     title: "Plugins, MCP und Hooks: So erweiterst du Claude Code sicher",
     excerpt: "Was MCP-Server, Plugins und Hooks in Claude Code sind, wie du einen MCP-Server in vier Schritten verbindest und mit welchen fünf Regeln du dabei sicher bleibst.",

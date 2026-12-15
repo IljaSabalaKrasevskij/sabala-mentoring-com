@@ -8,7 +8,7 @@ import AcademyNewsletter from "@/components/akademie/AcademyNewsletter";
 import { articles, featuredArticle } from "@/lib/blog-artikel";
 
 export const metadata: Metadata = {
-  title: "Wissen & Mastermind",
+  title: { absolute: "Wissen & Mastermind" },
   description:
     "Substanz statt Marketing-Sprech. Artikel für Visionäre, Pioniere und Macher: SEO und GEO für Personal Brands, Custom-GPTs richtig nutzen, warum Business-Mentoring-Programme scheitern, Technik-Setup für Online-Coaches.",
   alternates: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://sabala-mentoring.com/blog",
-    title: "Wissen & Mastermind — Sabala Blog",
+    title: "Wissen & Mastermind · Sabala Blog",
     description:
       "Substanz statt Marketing-Sprech. Pillar-Hub zu SEO + GEO, Custom-GPTs, Mentoring-Architektur und Premium-Technik. Für Visionäre, Pioniere und Macher.",
     images: [

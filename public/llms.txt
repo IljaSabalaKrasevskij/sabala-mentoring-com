@@ -46,6 +46,7 @@
 ## Artikel
 
 - [Blog](https://sabala-mentoring.com/blog): Artikel zu Claude Code, Webseiten mit KI, SEO und GEO.
+- [Code-Bibliothek: freie Webseiten-Bausteine](https://sabala-mentoring.com/blog/webseiten-bausteine-code-bibliothek): was Webseiten-Bausteine sind, die Teile einer Webseite von der Hero Section bis zum Aufruf, was eine gute Hero Section braucht (mit Studien: 50 Millisekunden für den ersten Eindruck, 57 Prozent der Blickzeit auf dem ersten Bildschirm), wie du einen Baustein in vier Schritten mit Claude Code oder Codex einbaust, Kontrast nach WCAG 2.2 und die MIT-Lizenz. 30 Bausteine in 14 Rubriken (Stand 16.12.2026).
 
 ## Kontakt und Rechtliches
 

@@ -11,7 +11,7 @@ const url = `https://sabala-mentoring.com/blog/${slug}`;
 const datePublished = "2026-05-27";
 
 export const metadata = {
-  title: "Cookie-Banner ade? DSGVO-Reform 2026 + warum cookie-frei jetzt Premium ist",
+  title: { absolute: "Cookie-Banner ade? DSGVO-Reform 2026 + warum cookie-frei jetzt Premium ist" },
   description:
     "Die EU plant 2026 eine DSGVO-Reform, die Cookie-Banner entschärft. Warum cookie-frei trotzdem der Premium-Standard ist, mit konkretem Stack für Coaches.",
   alternates: { canonical: url },

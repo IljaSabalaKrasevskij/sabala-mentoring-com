@@ -10,7 +10,7 @@ const url = `https://sabala-mentoring.com/blog/${slug}`;
 const datePublished = "2026-05-27";
 
 export const metadata = {
-  title: "Webseite mit KI bauen 2026: Der Premium-Stack jenseits Baukasten",
+  title: { absolute: "Webseite mit KI bauen 2026: Der Premium-Stack jenseits Baukasten" },
   description:
     "Antigravity, Spline, Claude Code, Vercel. Der echte Pro-Tool-Stack für Coaches, die Premium mit KI bauen wollen, statt im Jimdo-Look zu landen. Mit echten Beispielen.",
   alternates: { canonical: url },

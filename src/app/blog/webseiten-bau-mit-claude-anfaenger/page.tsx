@@ -197,6 +197,7 @@ export default function BlogWebseitenBauMitClaudePage() {
               <li><strong>20 Minuten</strong> für deinen ersten Skill, der die häufigste Aufgabe in deinem Projekt automatisiert.</li>
             </ol>
             <p>Erst danach beginnst du mit der ersten echten Komponente. Diese 45 Minuten ersparen dir später Stunden. Wer ohne Setup losbaut, baut langsamer und kommt nicht weit. Wie sabala-mentoring.com selbst mit diesem Setup gebaut wurde, beschreibe ich im Artikel <Link href="/blog/webseite-mit-ki-bauen-2026">der Premium-Stack 2026</Link>.</p>
+            <p>Fertige Abschnitte für deine Seite findest du in der freien Code-Bibliothek. Wie du sie mit KI einbaust, zeigt der Artikel über <Link href="/blog/webseiten-bausteine-code-bibliothek">freie Webseiten-Bausteine</Link>.</p>
           </div>
         </ScrollReveal>
       </section>

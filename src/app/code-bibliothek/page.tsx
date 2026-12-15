@@ -116,6 +116,9 @@ export default function CodeBibliothek() {
             <a className="cb-knopf" href="/akademie/webseiten-mit-claude-code">
               Zum Webseiten-Kurs <ArrowUpRight aria-hidden size={20} />
             </a>
+            <a className="cb-link" href="/blog/webseiten-bausteine-code-bibliothek">
+              Anleitung: Bausteine mit KI einbauen <ArrowUpRight aria-hidden size={20} />
+            </a>
             <a className="cb-link" href="/akademie-hub">
               Alle Angebote der KI-Akademie <ArrowUpRight aria-hidden size={20} />
             </a>
