@@ -1,0 +1,166 @@
+<span class="cb-c">/* Sektionen-Bibliothek: Farben, Schrift und die wenige Mechanik, die CSS braucht.</span>
+<span class="cb-c">   Einmal im Projekt einbinden, direkt nach `@import &quot;tailwindcss&quot;;`.</span>
+<span class="cb-c">   Die Werte unter :root sind neutrale Platzhalter. Im Projekt trägst du dort die Marke des Kunden ein. */</span>
+
+<span class="cb-p">:</span><span class="cb-nd">root</span> <span class="cb-p">{</span>
+  <span class="cb-c">/* Grund und Flächen */</span>
+  <span class="cb-nv">--s-dunkel</span><span class="cb-p">:</span> <span class="cb-mh">#111418</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-flaeche-auf-dunkel</span><span class="cb-p">:</span> <span class="cb-mh">#1b2027</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-hell</span><span class="cb-p">:</span> <span class="cb-mh">#f5f4f0</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-flaeche-auf-hell</span><span class="cb-p">:</span> <span class="cb-mh">#ffffff</span><span class="cb-p">;</span>
+  <span class="cb-c">/* Text. Der leise Text ist eine eigene Farbe, nie eine Deckkraft: Kontrast mindestens 4,5 zu 1. */</span>
+  <span class="cb-nv">--s-text-auf-dunkel</span><span class="cb-p">:</span> <span class="cb-mh">#f3f2ee</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-leise-auf-dunkel</span><span class="cb-p">:</span> <span class="cb-mh">#c3c8ce</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-text-auf-hell</span><span class="cb-p">:</span> <span class="cb-mh">#1d2126</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-leise-auf-hell</span><span class="cb-p">:</span> <span class="cb-mh">#4b5259</span><span class="cb-p">;</span>
+  <span class="cb-c">/* Akzent: Füllfarbe für Knöpfe, dazu je eine lesbare Schriftfarbe für dunklen und hellen Grund */</span>
+  <span class="cb-nv">--s-akzent</span><span class="cb-p">:</span> <span class="cb-mh">#3b5bdb</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-auf-akzent</span><span class="cb-p">:</span> <span class="cb-mh">#ffffff</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-akzent-auf-dunkel</span><span class="cb-p">:</span> <span class="cb-mh">#a5b4fc</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-akzent-auf-hell</span><span class="cb-p">:</span> <span class="cb-mh">#2f44ad</span><span class="cb-p">;</span>
+  <span class="cb-c">/* Linien */</span>
+  <span class="cb-nv">--s-linie-auf-dunkel</span><span class="cb-p">:</span> <span class="cb-mh">#343b44</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-linie-auf-hell</span><span class="cb-p">:</span> <span class="cb-mh">#d8d5cc</span><span class="cb-p">;</span>
+  <span class="cb-c">/* Schrift: nur Namen, keine Dateien. Die Schrift bringt das Projekt mit. */</span>
+  <span class="cb-nv">--s-schrift-titel</span><span class="cb-p">:</span> <span class="cb-s2">&quot;Iowan Old Style&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Palatino Linotype&quot;</span><span class="cb-p">,</span> <span class="cb-n">Palatino</span><span class="cb-p">,</span> <span class="cb-n">Georgia</span><span class="cb-p">,</span> <span class="cb-kc">serif</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-schrift-text</span><span class="cb-p">:</span> <span class="cb-n">system-ui</span><span class="cb-p">,</span> <span class="cb-o">-</span><span class="cb-n">apple-system</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Segoe UI&quot;</span><span class="cb-p">,</span> <span class="cb-n">Roboto</span><span class="cb-p">,</span> <span class="cb-kc">sans-serif</span><span class="cb-p">;</span>
+  <span class="cb-nv">--s-schrift-zeile</span><span class="cb-p">:</span> <span class="cb-n">ui-monospace</span><span class="cb-p">,</span> <span class="cb-s2">&quot;SF Mono&quot;</span><span class="cb-p">,</span> <span class="cb-n">Menlo</span><span class="cb-p">,</span> <span class="cb-n">Consolas</span><span class="cb-p">,</span> <span class="cb-kc">monospace</span><span class="cb-p">;</span>
+<span class="cb-p">}</span>
+
+<span class="cb-c">/* Der Grund eines Abschnitts oder einer Karte. Alles darin (Text, leiser Text, Akzent, Linien) richtet sich</span>
+<span class="cb-c">   danach. Eine helle Karte in einem dunklen Abschnitt bekommt einfach `s-hell`. */</span>
+<span class="cb-p">.</span><span class="cb-nc">s-dunkel</span> <span class="cb-p">{</span>
+  <span class="cb-nv">--g-grund</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-dunkel</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-flaeche</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-flaeche-auf-dunkel</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-text</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-text-auf-dunkel</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-leise</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-leise-auf-dunkel</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-akzent</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-akzent-auf-dunkel</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-linie</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-linie-auf-dunkel</span><span class="cb-p">);</span>
+<span class="cb-p">}</span>
+<span class="cb-p">.</span><span class="cb-nc">s-hell</span> <span class="cb-p">{</span>
+  <span class="cb-nv">--g-grund</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-hell</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-flaeche</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-flaeche-auf-hell</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-text</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-text-auf-hell</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-leise</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-leise-auf-hell</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-akzent</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-akzent-auf-hell</span><span class="cb-p">);</span>
+  <span class="cb-nv">--g-linie</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-linie-auf-hell</span><span class="cb-p">);</span>
+<span class="cb-p">}</span>
+
+<span class="cb-c">/* Derselbe Wechsel, aber nur mit echter Maus: für die Rückseite einer Dreh-Karte. Am Handy steht sie</span>
+<span class="cb-c">   in derselben Karte wie die Vorderseite und behält deren Grund. */</span>
+<span class="cb-p">@</span><span class="cb-k">media</span> <span class="cb-o">(</span><span class="cb-nt">hover</span><span class="cb-o">:</span> <span class="cb-nt">hover</span><span class="cb-o">)</span> <span class="cb-nt">and</span> <span class="cb-o">(</span><span class="cb-nt">pointer</span><span class="cb-o">:</span> <span class="cb-nt">fine</span><span class="cb-o">)</span> <span class="cb-p">{</span>
+  <span class="cb-p">.</span><span class="cb-nc">s-dunkel-maus</span> <span class="cb-p">{</span>
+    <span class="cb-nv">--g-grund</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-dunkel</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-flaeche</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-flaeche-auf-dunkel</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-text</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-text-auf-dunkel</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-leise</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-leise-auf-dunkel</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-akzent</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-akzent-auf-dunkel</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-linie</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-linie-auf-dunkel</span><span class="cb-p">);</span>
+  <span class="cb-p">}</span>
+  <span class="cb-p">.</span><span class="cb-nc">s-hell-maus</span> <span class="cb-p">{</span>
+    <span class="cb-nv">--g-grund</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-hell</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-flaeche</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-flaeche-auf-hell</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-text</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-text-auf-hell</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-leise</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-leise-auf-hell</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-akzent</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-akzent-auf-hell</span><span class="cb-p">);</span>
+    <span class="cb-nv">--g-linie</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-linie-auf-hell</span><span class="cb-p">);</span>
+  <span class="cb-p">}</span>
+<span class="cb-p">}</span>
+
+<span class="cb-c">/* `inline` ist hier Pflicht: Nur so löst der Browser `--g-…` an der Stelle auf, an der die Klasse steht. */</span>
+<span class="cb-p">@</span><span class="cb-k">theme</span> <span class="cb-nt">inline</span> <span class="cb-p">{</span>
+  <span class="cb-nt">--color-g-grund</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--g-grund</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-g-flaeche</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--g-flaeche</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-g-text</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--g-text</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-g-leise</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--g-leise</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-g-akzent</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--g-akzent</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-g-linie</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--g-linie</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-s-akzent</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--s-akzent</span><span class="cb-o">);</span>
+  <span class="cb-nt">--color-s-auf-akzent</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--s-auf-akzent</span><span class="cb-o">);</span>
+  <span class="cb-nt">--font-s-titel</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--s-schrift-titel</span><span class="cb-o">);</span>
+  <span class="cb-nt">--font-s-text</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--s-schrift-text</span><span class="cb-o">);</span>
+  <span class="cb-nt">--font-s-zeile</span><span class="cb-o">:</span> <span class="cb-nt">var</span><span class="cb-o">(</span><span class="cb-nt">--s-schrift-zeile</span><span class="cb-o">);</span>
+<span class="cb-p">}</span>
+
+<span class="cb-c">/* Laptop-Aufteilung schon ab 900 px, in rem. So behält ein vergrößertes Fenster (Chrome-Zoom) zwei Spalten.</span>
+<span class="cb-c">   Mit px sortiert Tailwind die Stufe falsch ein, und `sm:` oder `md:` am selben Element gewinnen dann. */</span>
+<span class="cb-p">@</span><span class="cb-k">theme</span> <span class="cb-p">{</span>
+  <span class="cb-nt">--breakpoint-lap</span><span class="cb-o">:</span> <span class="cb-nt">56</span><span class="cb-p">.</span><span class="cb-nc">25rem</span><span class="cb-o">;</span>
+<span class="cb-p">}</span>
+
+<span class="cb-c">/* `maus:` greift nur mit echter Maus. Am Handy und am Tablet steht alles offen untereinander. */</span>
+<span class="cb-p">@</span><span class="cb-k">custom-variant</span> <span class="cb-nt">maus</span> <span class="cb-p">{</span>
+  <span class="cb-p">@</span><span class="cb-k">media</span> <span class="cb-o">(</span><span class="cb-nt">hover</span><span class="cb-o">:</span> <span class="cb-nt">hover</span><span class="cb-o">)</span> <span class="cb-nt">and</span> <span class="cb-o">(</span><span class="cb-nt">pointer</span><span class="cb-o">:</span> <span class="cb-nt">fine</span><span class="cb-o">)</span> <span class="cb-p">{</span>
+    <span class="cb-p">@</span><span class="cb-k">slot</span><span class="cb-p">;</span>
+  <span class="cb-p">}</span>
+<span class="cb-p">}</span>
+
+<span class="cb-c">/* Ein Stil darf der Titelschrift Gewicht und Laufweite mitgeben: Eine Grotesk braucht fett und eng, eine feine</span>
+<span class="cb-c">   Serifenschrift nicht. Die Regel steht in der untersten Schicht, jede Klasse wie `font-semibold` gewinnt dagegen. */</span>
+<span class="cb-p">@</span><span class="cb-k">layer</span> <span class="cb-nt">base</span> <span class="cb-p">{</span>
+  <span class="cb-p">.</span><span class="cb-nc">font-s-titel</span> <span class="cb-p">{</span>
+    <span class="cb-k">font-weight</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-titel-gewicht</span><span class="cb-p">,</span> <span class="cb-mi">400</span><span class="cb-p">);</span>
+    <span class="cb-k">letter-spacing</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-titel-laufweite</span><span class="cb-p">,</span> <span class="cb-kc">normal</span><span class="cb-p">);</span>
+  <span class="cb-p">}</span>
+<span class="cb-p">}</span>
+
+<span class="cb-p">@</span><span class="cb-k">layer</span> <span class="cb-nt">components</span> <span class="cb-p">{</span>
+  <span class="cb-c">/* Einblenden im ersten Fenster, nur mit CSS: Der Text steht fertig im HTML, auch ohne JavaScript.</span>
+<span class="cb-c">     Start bei 0.01 statt 0, sonst zählt Chrome das Element erst später als gemalt.</span>
+<span class="cb-c">     Die größte Überschrift bekommt diese Klasse nie. */</span>
+  <span class="cb-p">@</span><span class="cb-k">keyframes</span> <span class="cb-nt">s-steig-ein</span> <span class="cb-p">{</span>
+    <span class="cb-nt">from</span> <span class="cb-p">{</span> <span class="cb-k">opacity</span><span class="cb-p">:</span> <span class="cb-mf">0.01</span><span class="cb-p">;</span> <span class="cb-k">transform</span><span class="cb-p">:</span> <span class="cb-nb">translateY</span><span class="cb-p">(</span><span class="cb-mi">28</span><span class="cb-kt">px</span><span class="cb-p">);</span> <span class="cb-p">}</span>
+    <span class="cb-nt">to</span> <span class="cb-p">{</span> <span class="cb-k">opacity</span><span class="cb-p">:</span> <span class="cb-mi">1</span><span class="cb-p">;</span> <span class="cb-k">transform</span><span class="cb-p">:</span> <span class="cb-kc">none</span><span class="cb-p">;</span> <span class="cb-p">}</span>
+  <span class="cb-p">}</span>
+  <span class="cb-p">@</span><span class="cb-k">media</span> <span class="cb-o">(</span><span class="cb-nt">prefers-reduced-motion</span><span class="cb-o">:</span> <span class="cb-nt">no-preference</span><span class="cb-o">)</span> <span class="cb-p">{</span>
+    <span class="cb-p">.</span><span class="cb-nc">s-steig</span> <span class="cb-p">{</span>
+      <span class="cb-k">animation</span><span class="cb-p">:</span> <span class="cb-n">s-steig-ein</span> <span class="cb-mf">0.9</span><span class="cb-kt">s</span> <span class="cb-nb">cubic-bezier</span><span class="cb-p">(</span><span class="cb-mf">0.16</span><span class="cb-p">,</span> <span class="cb-mi">1</span><span class="cb-p">,</span> <span class="cb-mf">0.3</span><span class="cb-p">,</span> <span class="cb-mi">1</span><span class="cb-p">)</span> <span class="cb-kc">both</span><span class="cb-p">;</span>
+      <span class="cb-k">animation-delay</span><span class="cb-p">:</span> <span class="cb-nf">var</span><span class="cb-p">(</span><span class="cb-nv">--s-d</span><span class="cb-p">,</span> <span class="cb-mi">0</span><span class="cb-kt">s</span><span class="cb-p">);</span>
+    <span class="cb-p">}</span>
+  <span class="cb-p">}</span>
+
+  <span class="cb-c">/* Karten zum Umdrehen. Gedreht wird nur mit der Maus, am Handy stehen beide Seiten untereinander.</span>
+<span class="cb-c">     Aufbau: .dreh (Fläche zum Darüberfahren) &gt; .dreh-innen (wird größer) &gt; .dreh-vorn + .dreh-hinten.</span>
+<span class="cb-c">     Mit der Tastatur dreht sich die Karte, sobald sie oder ein Link auf ihr den Fokus hat. */</span>
+  <span class="cb-p">@</span><span class="cb-k">media</span> <span class="cb-o">(</span><span class="cb-nt">hover</span><span class="cb-o">:</span> <span class="cb-nt">hover</span><span class="cb-o">)</span> <span class="cb-nt">and</span> <span class="cb-o">(</span><span class="cb-nt">pointer</span><span class="cb-o">:</span> <span class="cb-nt">fine</span><span class="cb-o">)</span> <span class="cb-p">{</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh</span><span class="cb-p">:</span><span class="cb-nd">is</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">hover</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">has</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">))</span> <span class="cb-p">{</span> <span class="cb-k">z-index</span><span class="cb-p">:</span> <span class="cb-mi">5</span><span class="cb-p">;</span> <span class="cb-p">}</span>
+    <span class="cb-c">/* Nach vorn über `scale`, nie über translateZ: Nur so zeichnet der Browser die Schrift neu und sie bleibt scharf. */</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-innen</span> <span class="cb-p">{</span>
+      <span class="cb-k">display</span><span class="cb-p">:</span> <span class="cb-k">grid</span><span class="cb-p">;</span>
+      <span class="cb-k">height</span><span class="cb-p">:</span> <span class="cb-mi">100</span><span class="cb-kt">%</span><span class="cb-p">;</span>
+      <span class="cb-k">perspective</span><span class="cb-p">:</span> <span class="cb-mi">1100</span><span class="cb-kt">px</span><span class="cb-p">;</span>
+      <span class="cb-k">scale</span><span class="cb-p">:</span> <span class="cb-mi">1</span><span class="cb-p">;</span>
+      <span class="cb-k">transition</span><span class="cb-p">:</span> <span class="cb-k">scale</span> <span class="cb-mf">0.75</span><span class="cb-kt">s</span> <span class="cb-nb">cubic-bezier</span><span class="cb-p">(</span><span class="cb-mf">0.16</span><span class="cb-p">,</span> <span class="cb-mi">1</span><span class="cb-p">,</span> <span class="cb-mf">0.3</span><span class="cb-p">,</span> <span class="cb-mi">1</span><span class="cb-p">);</span>
+    <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh</span><span class="cb-p">:</span><span class="cb-nd">is</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">hover</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">has</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">))</span> <span class="cb-p">.</span><span class="cb-nc">dreh-innen</span> <span class="cb-p">{</span> <span class="cb-k">scale</span><span class="cb-p">:</span> <span class="cb-mf">1.045</span><span class="cb-p">;</span> <span class="cb-p">}</span>
+    <span class="cb-c">/* Jede Seite dreht sich selbst, beide in dieselbe Richtung. Am Ende steht die Rückseite bei 0 Grad,</span>
+<span class="cb-c">       also ganz ohne 3D-Rechnung. Dreht man stattdessen den Rahmen um 180 Grad, bleibt die Schrift weich. */</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-vorn</span><span class="cb-o">,</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-hinten</span> <span class="cb-p">{</span>
+      <span class="cb-k">grid-area</span><span class="cb-p">:</span> <span class="cb-mi">1</span> <span class="cb-o">/</span> <span class="cb-mi">1</span><span class="cb-p">;</span>
+      <span class="cb-kp">-webkit-</span><span class="cb-k">backface-visibility</span><span class="cb-p">:</span> <span class="cb-kc">hidden</span><span class="cb-p">;</span>
+      <span class="cb-k">backface-visibility</span><span class="cb-p">:</span> <span class="cb-kc">hidden</span><span class="cb-p">;</span>
+      <span class="cb-k">transition</span><span class="cb-p">:</span> <span class="cb-k">transform</span> <span class="cb-mf">0.75</span><span class="cb-kt">s</span> <span class="cb-nb">cubic-bezier</span><span class="cb-p">(</span><span class="cb-mf">0.16</span><span class="cb-p">,</span> <span class="cb-mi">1</span><span class="cb-p">,</span> <span class="cb-mf">0.3</span><span class="cb-p">,</span> <span class="cb-mi">1</span><span class="cb-p">);</span>
+    <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-vorn</span> <span class="cb-p">{</span> <span class="cb-k">transform</span><span class="cb-p">:</span> <span class="cb-nb">rotateY</span><span class="cb-p">(</span><span class="cb-mi">0</span><span class="cb-kt">deg</span><span class="cb-p">);</span> <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-hinten</span> <span class="cb-p">{</span> <span class="cb-k">transform</span><span class="cb-p">:</span> <span class="cb-nb">rotateY</span><span class="cb-p">(</span><span class="cb-mi">-180</span><span class="cb-kt">deg</span><span class="cb-p">);</span> <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh</span><span class="cb-p">:</span><span class="cb-nd">is</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">hover</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">has</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">))</span> <span class="cb-p">.</span><span class="cb-nc">dreh-vorn</span> <span class="cb-p">{</span> <span class="cb-k">transform</span><span class="cb-p">:</span> <span class="cb-nb">rotateY</span><span class="cb-p">(</span><span class="cb-mi">180</span><span class="cb-kt">deg</span><span class="cb-p">);</span> <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh</span><span class="cb-p">:</span><span class="cb-nd">is</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">hover</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">,</span> <span class="cb-p">:</span><span class="cb-nd">has</span><span class="cb-o">(</span><span class="cb-p">:</span><span class="cb-nd">focus-visible</span><span class="cb-o">))</span> <span class="cb-p">.</span><span class="cb-nc">dreh-hinten</span> <span class="cb-p">{</span> <span class="cb-k">transform</span><span class="cb-p">:</span> <span class="cb-nb">rotateY</span><span class="cb-p">(</span><span class="cb-mi">0</span><span class="cb-kt">deg</span><span class="cb-p">);</span> <span class="cb-p">}</span>
+  <span class="cb-p">}</span>
+  <span class="cb-p">@</span><span class="cb-k">media</span> <span class="cb-o">(</span><span class="cb-nt">prefers-reduced-motion</span><span class="cb-o">:</span> <span class="cb-nt">reduce</span><span class="cb-o">)</span> <span class="cb-p">{</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-innen</span><span class="cb-o">,</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-vorn</span><span class="cb-o">,</span>
+    <span class="cb-p">.</span><span class="cb-nc">dreh-hinten</span> <span class="cb-p">{</span> <span class="cb-k">transition</span><span class="cb-p">:</span> <span class="cb-kc">none</span><span class="cb-p">;</span> <span class="cb-p">}</span>
+  <span class="cb-p">}</span>
+
+  <span class="cb-c">/* Antworten in &lt;details&gt; weich öffnen, wo der Browser es kann. Sonst öffnen sie sofort. */</span>
+  <span class="cb-p">@</span><span class="cb-k">supports</span> <span class="cb-o">(</span><span class="cb-nt">interpolate-size</span><span class="cb-o">:</span> <span class="cb-nt">allow-keywords</span><span class="cb-o">)</span> <span class="cb-p">{</span>
+    <span class="cb-p">.</span><span class="cb-nc">s-klappe</span> <span class="cb-p">{</span> <span class="cb-n">interpolate-size</span><span class="cb-p">:</span> <span class="cb-n">allow-keywords</span><span class="cb-p">;</span> <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">s-klappe</span><span class="cb-p">::</span><span class="cb-nd">details-content</span> <span class="cb-p">{</span>
+      <span class="cb-k">block-size</span><span class="cb-p">:</span> <span class="cb-mi">0</span><span class="cb-p">;</span>
+      <span class="cb-k">overflow</span><span class="cb-p">:</span> <span class="cb-kc">clip</span><span class="cb-p">;</span>
+      <span class="cb-k">transition</span><span class="cb-p">:</span> <span class="cb-kc">block</span><span class="cb-o">-</span><span class="cb-n">size</span> <span class="cb-mf">0.3</span><span class="cb-kt">s</span> <span class="cb-kc">ease</span><span class="cb-p">,</span> <span class="cb-k">content-visibility</span> <span class="cb-mf">0.3</span><span class="cb-kt">s</span> <span class="cb-n">allow-discrete</span><span class="cb-p">;</span>
+    <span class="cb-p">}</span>
+    <span class="cb-p">.</span><span class="cb-nc">s-klappe</span><span class="cb-o">[</span><span class="cb-nt">open</span><span class="cb-o">]</span><span class="cb-p">::</span><span class="cb-nd">details-content</span> <span class="cb-p">{</span> <span class="cb-k">block-size</span><span class="cb-p">:</span> <span class="cb-kc">auto</span><span class="cb-p">;</span> <span class="cb-p">}</span>
+  <span class="cb-p">}</span>
+<span class="cb-p">}</span>

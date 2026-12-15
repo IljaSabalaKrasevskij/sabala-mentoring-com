@@ -1,0 +1,90 @@
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">Abschnitt</span><span class="cb-p">,</span> <span class="cb-nx">Einblenden</span><span class="cb-p">,</span> <span class="cb-nx">gegen</span><span class="cb-p">,</span> <span class="cb-nx">HakenPunkt</span><span class="cb-p">,</span> <span class="cb-nx">HEBT</span><span class="cb-p">,</span> <span class="cb-nx">Knopf</span><span class="cb-p">,</span> <span class="cb-nx">NeigeKarte</span><span class="cb-p">,</span> <span class="cb-nx">SektionsKopf</span><span class="cb-p">,</span> <span class="cb-nx">Zeile</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Titel</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Weg</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Zwei oder drei Angebote nebeneinander, je mit kurzer Zeile, Namen, Nutzen, Eckdaten, Preis und Knopf.</span>
+<span class="cb-cm">   Der Knopf sitzt in der Karte: Das spart eine Zeile, und der Abschnitt passt in ein Laptop-Fenster.</span>
+<span class="cb-cm">   Ein Angebot mit `hervor` bekommt den Grund gegenüber und fällt als Einladung auf.</span>
+<span class="cb-cm">   Die Listenpunkte so kurz halten, dass sie am Laptop einzeilig bleiben. */</span>
+
+<span class="cb-k">export</span> <span class="cb-kr">type</span> <span class="cb-nx">Angebot</span> <span class="cb-o">=</span> <span class="cb-p">{</span>
+  <span class="cb-cm">/* Kurze Einordnung über dem Namen, z. B. Stufe, Art und Dauer. */</span>
+  <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">[];</span>
+  <span class="cb-nx">preis</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">preisZusatz?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">knopf</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span><span class="cb-p">;</span>
+  <span class="cb-nx">hervor?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Stand der Plätze oder ein anderes kurzes Zeichen rechts oben. */</span>
+  <span class="cb-nx">stand?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+<span class="cb-p">};</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">AngebotsKarten</span><span class="cb-p">({</span>
+  <span class="cb-nx">id</span><span class="cb-p">,</span>
+  <span class="cb-nx">hell</span> <span class="cb-o">=</span> <span class="cb-kc">false</span><span class="cb-p">,</span>
+  <span class="cb-nx">zeile</span><span class="cb-p">,</span>
+  <span class="cb-nx">titel</span><span class="cb-p">,</span>
+  <span class="cb-nx">angebote</span><span class="cb-p">,</span>
+  <span class="cb-nx">schluss</span><span class="cb-p">,</span>
+<span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span>
+  <span class="cb-nx">id?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">hell?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+  <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-kt">Titel</span><span class="cb-p">;</span>
+  <span class="cb-nx">angebote</span><span class="cb-o">:</span> <span class="cb-kt">Angebot</span><span class="cb-p">[];</span>
+  <span class="cb-cm">/* Dritter Weg unter den Karten, z. B. für Teams. */</span>
+  <span class="cb-nx">schluss</span><span class="cb-o">?:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span> <span class="cb-nx">link</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span> <span class="cb-p">};</span>
+<span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">Abschnitt</span> <span class="cb-na">id</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">id</span><span class="cb-p">}</span> <span class="cb-na">hell</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">hell</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;py-[5vh]&quot;</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">SektionsKopf</span> <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">zeile</span><span class="cb-p">}</span> <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">titel</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`mt-6 grid items-stretch gap-5 </span><span class="cb-si">${</span><span class="cb-nx">angebote</span><span class="cb-p">.</span><span class="cb-nx">length</span> <span class="cb-o">===</span> <span class="cb-mf">3</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;lap:grid-cols-3&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;lap:grid-cols-2&quot;</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+        <span class="cb-p">{</span><span class="cb-nx">angebote</span><span class="cb-p">.</span><span class="cb-nx">map</span><span class="cb-p">((</span><span class="cb-nx">a</span><span class="cb-p">,</span> <span class="cb-nx">i</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">(</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">Einblenden</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">name</span><span class="cb-p">}</span> <span class="cb-na">delay</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">i</span> <span class="cb-o">*</span> <span class="cb-mf">0.08</span><span class="cb-p">}&gt;</span>
+            <span class="cb-p">&lt;</span><span class="cb-nt">NeigeKarte</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`group/karte h-full border p-6 md:p-7 </span><span class="cb-si">${</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">hervor</span> <span class="cb-o">?</span> <span class="cb-sb">`</span><span class="cb-si">${</span><span class="cb-nx">gegen</span><span class="cb-p">(</span><span class="cb-nx">hell</span><span class="cb-p">)</span><span class="cb-si">}</span><span class="cb-sb"> border-transparent bg-g-flaeche text-g-text shadow-[0_30px_80px_rgba(0,0,0,0.35)]`</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;border-g-linie bg-g-flaeche&quot;</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+              <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex h-full flex-col [transform-style:preserve-3d]&quot;</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex flex-wrap items-center justify-between gap-x-4 gap-y-1&quot;</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">Zeile</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;tracking-[0.18em]&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">zeile</span><span class="cb-p">}&lt;/</span><span class="cb-nt">Zeile</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">stand</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">(</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex items-center gap-2 text-[0.94rem] font-semibold&quot;</span><span class="cb-p">&gt;</span>
+                      <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">aria</span><span class="cb-err">-</span><span class="cb-na">hidden</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;h-2 w-2 rounded-full bg-s-akzent&quot;</span> <span class="cb-p">/&gt;</span>
+                      <span class="cb-p">{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">stand</span><span class="cb-p">}</span>
+                    <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">)}</span>
+                <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">h3</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-2 font-s-titel text-[1.9rem] leading-tight&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">name</span><span class="cb-p">}&lt;/</span><span class="cb-nt">h3</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-2.5 text-[1.04rem] leading-relaxed&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">ul</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-4 space-y-2 [transform-style:preserve-3d]&quot;</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">punkte</span><span class="cb-p">.</span><span class="cb-nx">map</span><span class="cb-p">((</span><span class="cb-nx">p</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">(</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">li</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">p</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex items-start gap-3 text-[0.97rem] leading-snug text-g-leise [transform-style:preserve-3d]&quot;</span><span class="cb-p">&gt;</span>
+                      <span class="cb-p">&lt;</span><span class="cb-nt">HakenPunkt</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">HEBT</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+                      <span class="cb-p">{</span><span class="cb-nx">p</span><span class="cb-p">}</span>
+                    <span class="cb-p">&lt;/</span><span class="cb-nt">li</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">))}</span>
+                <span class="cb-p">&lt;/</span><span class="cb-nt">ul</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-5&quot;</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;leading-none&quot;</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;font-s-titel text-[2.5rem]&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">preis</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">preisZusatz</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;ml-3 text-[0.95rem] text-g-leise&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">preisZusatz</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;}</span>
+                  <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">Knopf</span> <span class="cb-na">href</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">knopf</span><span class="cb-p">.</span><span class="cb-nx">href</span><span class="cb-p">}&gt;{</span><span class="cb-nx">a</span><span class="cb-p">.</span><span class="cb-nx">knopf</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}&lt;/</span><span class="cb-nt">Knopf</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+              <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+            <span class="cb-p">&lt;/</span><span class="cb-nt">NeigeKarte</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">&lt;/</span><span class="cb-nt">Einblenden</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">))}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+
+      <span class="cb-p">{</span><span class="cb-nx">schluss</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">(</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-4 text-center text-[1rem] leading-relaxed text-g-leise&quot;</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">{</span><span class="cb-cm">/* Am Handy steht der Link in einer eigenen Zeile: Er ist 44 px hoch und würde sonst den Zeilenabstand aufreißen. */</span><span class="cb-p">}</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;block sm:inline&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">schluss</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;{</span><span class="cb-s2">&quot; &quot;</span><span class="cb-p">}</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">a</span> <span class="cb-na">href</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">schluss</span><span class="cb-p">.</span><span class="cb-nx">link</span><span class="cb-p">.</span><span class="cb-nx">href</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;inline-flex min-h-[44px] items-center font-semibold text-g-akzent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-g-akzent&quot;</span><span class="cb-p">&gt;</span>
+            <span class="cb-p">{</span><span class="cb-nx">schluss</span><span class="cb-p">.</span><span class="cb-nx">link</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}</span>
+          <span class="cb-p">&lt;/</span><span class="cb-nt">a</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">)}</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">Abschnitt</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

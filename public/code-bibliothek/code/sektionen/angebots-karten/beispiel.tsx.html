@@ -1,0 +1,33 @@
+<span class="cb-k">import</span> <span class="cb-nx">AngebotsKarten</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./angebots-karten&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">AngebotsKarten</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Jetzt buchbar&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Zwei Wege, mit mir zu arbeiten.&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Such dir deinen aus.&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">angebote</span><span class="cb-o">=</span><span class="cb-p">{[</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Stufe 1 · Einzelgespräch · 60 Minuten&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Dein Einstieg&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Ein Satz dazu, was in diesem Angebot passiert und was der Kunde danach in der Hand hat.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Kein Vorwissen nötig&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Den Termin wählst du nach der Buchung&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Dazu ein Gutschein für das Hauptangebot&quot;</span><span class="cb-p">],</span>
+          <span class="cb-nx">preis</span><span class="cb-o">:</span> <span class="cb-s2">&quot;90 €&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">preisZusatz</span><span class="cb-o">:</span> <span class="cb-s2">&quot;statt 150 €, netto&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">knopf</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Zum Einstieg&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#einstieg&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-p">},</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Stufe 2 · Kurs · ab 12. März&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">stand</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Noch Plätze frei&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Dein Hauptangebot&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Ein Satz zum Kern: welches Problem es löst und woran der Kunde das Ergebnis erkennt.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Zwei Termine und eine Fragestunde&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Kleine Runde, höchstens 8 Plätze&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Alle Unterlagen zum Nachlesen&quot;</span><span class="cb-p">],</span>
+          <span class="cb-nx">preis</span><span class="cb-o">:</span> <span class="cb-s2">&quot;490 €&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">preisZusatz</span><span class="cb-o">:</span> <span class="cb-s2">&quot;oder 2 × 250 €, netto&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">knopf</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Zum Kurs&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#kurs&quot;</span> <span class="cb-p">},</span>
+          <span class="cb-nx">hervor</span><span class="cb-o">:</span> <span class="cb-kt">true</span><span class="cb-p">,</span>
+        <span class="cb-p">},</span>
+      <span class="cb-p">]}</span>
+      <span class="cb-na">schluss</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Für Teams: Du brauchst mehrere Plätze oder einen eigenen Termin?&quot;</span><span class="cb-p">,</span> <span class="cb-nx">link</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Lass uns sprechen&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#kontakt&quot;</span> <span class="cb-p">}</span> <span class="cb-p">}}</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

@@ -1,0 +1,63 @@
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">Abschnitt</span><span class="cb-p">,</span> <span class="cb-nx">Angaben</span><span class="cb-p">,</span> <span class="cb-nx">SektionsKopf</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Titel</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Fragen und Antworten. Am Laptop stehen sie in zwei Spalten, alle zugeklappt: So passt der Abschnitt in ein Fenster.</span>
+<span class="cb-cm">   Gebaut mit &lt;details&gt;, also ohne JavaScript. Jede Antwort steht im HTML und ist für Suchmaschinen und KI-Systeme lesbar.</span>
+<span class="cb-cm">   Mit demselben `gruppe`-Namen ist immer nur eine Antwort offen.</span>
+<span class="cb-cm">   Dazu gibt der Abschnitt dieselben Texte als maschinenlesbare Angaben (FAQPage) aus.</span>
+<span class="cb-cm">   Steht FAQPage schon in den Angaben der Seite, `angaben={false}` setzen: Zweimal darf es nicht vorkommen. */</span>
+
+<span class="cb-k">export</span> <span class="cb-kr">type</span> <span class="cb-nx">Frage</span> <span class="cb-o">=</span> <span class="cb-p">[</span><span class="cb-nx">frage</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">,</span> <span class="cb-nx">antwort</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">];</span>
+
+<span class="cb-k">export</span> <span class="cb-kd">function</span> <span class="cb-nx">fragenAngaben</span><span class="cb-p">(</span><span class="cb-nx">fragen</span><span class="cb-o">:</span> <span class="cb-kt">Frage</span><span class="cb-p">[],</span> <span class="cb-nx">kennung?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">)</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">{</span>
+    <span class="cb-s2">&quot;@context&quot;</span><span class="cb-o">:</span> <span class="cb-s2">&quot;https://schema.org&quot;</span><span class="cb-p">,</span>
+    <span class="cb-s2">&quot;@type&quot;</span><span class="cb-o">:</span> <span class="cb-s2">&quot;FAQPage&quot;</span><span class="cb-p">,</span>
+    <span class="cb-p">...(</span><span class="cb-nx">kennung</span> <span class="cb-o">?</span> <span class="cb-p">{</span> <span class="cb-s2">&quot;@id&quot;</span><span class="cb-o">:</span> <span class="cb-nx">kennung</span> <span class="cb-p">}</span> <span class="cb-o">:</span> <span class="cb-p">{}),</span>
+    <span class="cb-nx">mainEntity</span><span class="cb-o">:</span> <span class="cb-kt">fragen.map</span><span class="cb-p">(([</span><span class="cb-nx">name</span><span class="cb-p">,</span> <span class="cb-nx">text</span><span class="cb-p">])</span> <span class="cb-p">=&gt;</span> <span class="cb-p">({</span> <span class="cb-s2">&quot;@type&quot;</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Question&quot;</span><span class="cb-p">,</span> <span class="cb-nx">name</span><span class="cb-p">,</span> <span class="cb-nx">acceptedAnswer</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-s2">&quot;@type&quot;</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Answer&quot;</span><span class="cb-p">,</span> <span class="cb-nx">text</span> <span class="cb-p">}</span> <span class="cb-p">})),</span>
+  <span class="cb-p">};</span>
+<span class="cb-p">}</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">FragenZweiSpalten</span><span class="cb-p">({</span>
+  <span class="cb-nx">id</span><span class="cb-p">,</span>
+  <span class="cb-nx">hell</span> <span class="cb-o">=</span> <span class="cb-kc">true</span><span class="cb-p">,</span>
+  <span class="cb-nx">zeile</span><span class="cb-p">,</span>
+  <span class="cb-nx">titel</span><span class="cb-p">,</span>
+  <span class="cb-nx">fragen</span><span class="cb-p">,</span>
+  <span class="cb-nx">gruppe</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;fragen&quot;</span><span class="cb-p">,</span>
+  <span class="cb-nx">angaben</span> <span class="cb-o">=</span> <span class="cb-kc">true</span><span class="cb-p">,</span>
+<span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span>
+  <span class="cb-nx">id?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">hell?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+  <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-kt">Titel</span><span class="cb-p">;</span>
+  <span class="cb-nx">fragen</span><span class="cb-o">:</span> <span class="cb-kt">Frage</span><span class="cb-p">[];</span>
+  <span class="cb-nx">gruppe?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">angaben?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+<span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-kd">const</span> <span class="cb-nx">haelfte</span> <span class="cb-o">=</span> <span class="cb-nb">Math</span><span class="cb-p">.</span><span class="cb-nx">ceil</span><span class="cb-p">(</span><span class="cb-nx">fragen</span><span class="cb-p">.</span><span class="cb-nx">length</span> <span class="cb-o">/</span> <span class="cb-mf">2</span><span class="cb-p">);</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">Abschnitt</span> <span class="cb-na">id</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">id</span><span class="cb-p">}</span> <span class="cb-na">hell</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">hell</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;py-[7vh]&quot;</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">{</span><span class="cb-nx">angaben</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">&lt;</span><span class="cb-nt">Angaben</span> <span class="cb-na">daten</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">fragenAngaben</span><span class="cb-p">(</span><span class="cb-nx">fragen</span><span class="cb-p">)}</span> <span class="cb-p">/&gt;}</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">SektionsKopf</span> <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">zeile</span><span class="cb-p">}</span> <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">titel</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-8 grid items-start gap-x-14 lap:grid-cols-2&quot;</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">{[</span><span class="cb-nx">fragen</span><span class="cb-p">.</span><span class="cb-nx">slice</span><span class="cb-p">(</span><span class="cb-mf">0</span><span class="cb-p">,</span> <span class="cb-nx">haelfte</span><span class="cb-p">),</span> <span class="cb-nx">fragen</span><span class="cb-p">.</span><span class="cb-nx">slice</span><span class="cb-p">(</span><span class="cb-nx">haelfte</span><span class="cb-p">)].</span><span class="cb-nx">map</span><span class="cb-p">((</span><span class="cb-nx">spalte</span><span class="cb-p">,</span> <span class="cb-nx">s</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">(</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">s</span><span class="cb-p">}&gt;</span>
+            <span class="cb-p">{</span><span class="cb-nx">spalte</span><span class="cb-p">.</span><span class="cb-nx">map</span><span class="cb-p">(([</span><span class="cb-nx">frage</span><span class="cb-p">,</span> <span class="cb-nx">antwort</span><span class="cb-p">])</span> <span class="cb-p">=&gt;</span> <span class="cb-p">(</span>
+              <span class="cb-p">&lt;</span><span class="cb-nt">details</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">frage</span><span class="cb-p">}</span> <span class="cb-na">name</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">gruppe</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;s-klappe group border-b border-g-linie&quot;</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">summary</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-akzent [&amp;::-webkit-details-marker]:hidden&quot;</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;font-s-titel text-[1.2rem] leading-snug&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">frage</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">aria</span><span class="cb-err">-</span><span class="cb-na">hidden</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;relative flex h-6 w-6 shrink-0 items-center justify-center text-g-akzent&quot;</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;absolute h-[1.5px] w-3.5 bg-current&quot;</span> <span class="cb-p">/&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;absolute h-3.5 w-[1.5px] bg-current transition-transform duration-300 group-open:scale-y-0&quot;</span> <span class="cb-p">/&gt;</span>
+                  <span class="cb-p">&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;/</span><span class="cb-nt">summary</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;whitespace-pre-line pb-6 pr-8 text-[1.02rem] leading-relaxed text-g-leise&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">antwort</span><span class="cb-p">}&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+              <span class="cb-p">&lt;/</span><span class="cb-nt">details</span><span class="cb-p">&gt;</span>
+            <span class="cb-p">))}</span>
+          <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">))}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">Abschnitt</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

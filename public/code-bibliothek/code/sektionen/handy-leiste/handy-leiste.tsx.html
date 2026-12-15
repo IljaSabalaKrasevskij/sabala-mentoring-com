@@ -1,0 +1,68 @@
+<span class="cb-s2">&quot;use client&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">useEffect</span><span class="cb-p">,</span> <span class="cb-nx">useState</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;react&quot;</span><span class="cb-p">;</span>
+<span class="cb-k">import</span> <span class="cb-kr">type</span> <span class="cb-p">{</span> <span class="cb-nx">Weg</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Leiste am unteren Rand, nur am Handy. Sie zeigt sich, sobald der Knopf im Kopf (`abId`) aus dem Bild ist.</span>
+<span class="cb-cm">   Sie verschwindet, solange ein Bereich aus `ausIds` zu sehen ist (meist das Ziel des Knopfs), und ganz,</span>
+<span class="cb-cm">   sobald `endeId` erreicht ist (meist der Schluss der Seite).</span>
+<span class="cb-cm">   So liegt sie nie über dem Knopf, zu dem sie führt, und nie über dem Fuß der Seite. */</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">HandyLeiste</span><span class="cb-p">({</span>
+  <span class="cb-nx">titel</span><span class="cb-p">,</span>
+  <span class="cb-nx">zusatz</span><span class="cb-p">,</span>
+  <span class="cb-nx">knopf</span><span class="cb-p">,</span>
+  <span class="cb-nx">abId</span><span class="cb-p">,</span>
+  <span class="cb-nx">ausIds</span> <span class="cb-o">=</span> <span class="cb-p">[],</span>
+  <span class="cb-nx">endeId</span><span class="cb-p">,</span>
+<span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span>
+  <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">zusatz?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">knopf</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span><span class="cb-p">;</span>
+  <span class="cb-nx">abId</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">ausIds?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">[];</span>
+  <span class="cb-nx">endeId?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+<span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-kd">const</span> <span class="cb-p">[</span><span class="cb-nx">zeigen</span><span class="cb-p">,</span> <span class="cb-nx">setZeigen</span><span class="cb-p">]</span> <span class="cb-o">=</span> <span class="cb-nx">useState</span><span class="cb-p">(</span><span class="cb-kc">false</span><span class="cb-p">);</span>
+  <span class="cb-kd">const</span> <span class="cb-nx">aus</span> <span class="cb-o">=</span> <span class="cb-nx">ausIds</span><span class="cb-p">.</span><span class="cb-nx">join</span><span class="cb-p">(</span><span class="cb-s2">&quot;|&quot;</span><span class="cb-p">);</span>
+
+  <span class="cb-nx">useEffect</span><span class="cb-p">(()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+    <span class="cb-kd">const</span> <span class="cb-nx">pruefen</span> <span class="cb-o">=</span> <span class="cb-p">()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+      <span class="cb-kd">const</span> <span class="cb-nx">h</span> <span class="cb-o">=</span> <span class="cb-nb">window</span><span class="cb-p">.</span><span class="cb-nx">innerHeight</span><span class="cb-p">;</span>
+      <span class="cb-kd">const</span> <span class="cb-nx">ab</span> <span class="cb-o">=</span> <span class="cb-nb">document</span><span class="cb-p">.</span><span class="cb-nx">getElementById</span><span class="cb-p">(</span><span class="cb-nx">abId</span><span class="cb-p">);</span>
+      <span class="cb-kd">const</span> <span class="cb-nx">vorbei</span> <span class="cb-o">=</span> <span class="cb-o">!</span><span class="cb-nx">ab</span> <span class="cb-o">||</span> <span class="cb-nx">ab</span><span class="cb-p">.</span><span class="cb-nx">getBoundingClientRect</span><span class="cb-p">().</span><span class="cb-nx">bottom</span> <span class="cb-o">&lt;</span> <span class="cb-mf">0</span><span class="cb-p">;</span>
+      <span class="cb-kd">const</span> <span class="cb-nx">imBild</span> <span class="cb-o">=</span> <span class="cb-nx">aus</span><span class="cb-p">.</span><span class="cb-nx">split</span><span class="cb-p">(</span><span class="cb-s2">&quot;|&quot;</span><span class="cb-p">).</span><span class="cb-nx">some</span><span class="cb-p">((</span><span class="cb-nx">kennung</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+        <span class="cb-kd">const</span> <span class="cb-nx">r</span> <span class="cb-o">=</span> <span class="cb-nx">kennung</span> <span class="cb-o">?</span> <span class="cb-nb">document</span><span class="cb-p">.</span><span class="cb-nx">getElementById</span><span class="cb-p">(</span><span class="cb-nx">kennung</span><span class="cb-p">)</span><span class="cb-o">?</span><span class="cb-p">.</span><span class="cb-nx">getBoundingClientRect</span><span class="cb-p">()</span> <span class="cb-o">:</span> <span class="cb-kc">undefined</span><span class="cb-p">;</span>
+        <span class="cb-k">return</span> <span class="cb-o">!!</span><span class="cb-nx">r</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-nx">r</span><span class="cb-p">.</span><span class="cb-nx">top</span> <span class="cb-o">&lt;</span> <span class="cb-nx">h</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-nx">r</span><span class="cb-p">.</span><span class="cb-nx">bottom</span> <span class="cb-o">&gt;</span> <span class="cb-mf">0</span><span class="cb-p">;</span>
+      <span class="cb-p">});</span>
+      <span class="cb-kd">const</span> <span class="cb-nx">ende</span> <span class="cb-o">=</span> <span class="cb-nx">endeId</span> <span class="cb-o">?</span> <span class="cb-nb">document</span><span class="cb-p">.</span><span class="cb-nx">getElementById</span><span class="cb-p">(</span><span class="cb-nx">endeId</span><span class="cb-p">)</span> <span class="cb-o">:</span> <span class="cb-kc">null</span><span class="cb-p">;</span>
+      <span class="cb-kd">const</span> <span class="cb-nx">amEnde</span> <span class="cb-o">=</span> <span class="cb-o">!!</span><span class="cb-nx">ende</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-nx">ende</span><span class="cb-p">.</span><span class="cb-nx">getBoundingClientRect</span><span class="cb-p">().</span><span class="cb-nx">top</span> <span class="cb-o">&lt;</span> <span class="cb-nx">h</span><span class="cb-p">;</span>
+      <span class="cb-nx">setZeigen</span><span class="cb-p">(</span><span class="cb-nx">vorbei</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-o">!</span><span class="cb-nx">imBild</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-o">!</span><span class="cb-nx">amEnde</span><span class="cb-p">);</span>
+    <span class="cb-p">};</span>
+    <span class="cb-nx">pruefen</span><span class="cb-p">();</span>
+    <span class="cb-nb">window</span><span class="cb-p">.</span><span class="cb-nx">addEventListener</span><span class="cb-p">(</span><span class="cb-s2">&quot;scroll&quot;</span><span class="cb-p">,</span> <span class="cb-nx">pruefen</span><span class="cb-p">,</span> <span class="cb-p">{</span> <span class="cb-nx">passive</span><span class="cb-o">:</span> <span class="cb-kt">true</span> <span class="cb-p">});</span>
+    <span class="cb-nb">window</span><span class="cb-p">.</span><span class="cb-nx">addEventListener</span><span class="cb-p">(</span><span class="cb-s2">&quot;resize&quot;</span><span class="cb-p">,</span> <span class="cb-nx">pruefen</span><span class="cb-p">);</span>
+    <span class="cb-k">return</span> <span class="cb-p">()</span> <span class="cb-p">=&gt;</span> <span class="cb-p">{</span>
+      <span class="cb-nb">window</span><span class="cb-p">.</span><span class="cb-nx">removeEventListener</span><span class="cb-p">(</span><span class="cb-s2">&quot;scroll&quot;</span><span class="cb-p">,</span> <span class="cb-nx">pruefen</span><span class="cb-p">);</span>
+      <span class="cb-nb">window</span><span class="cb-p">.</span><span class="cb-nx">removeEventListener</span><span class="cb-p">(</span><span class="cb-s2">&quot;resize&quot;</span><span class="cb-p">,</span> <span class="cb-nx">pruefen</span><span class="cb-p">);</span>
+    <span class="cb-p">};</span>
+  <span class="cb-p">},</span> <span class="cb-p">[</span><span class="cb-nx">abId</span><span class="cb-p">,</span> <span class="cb-nx">aus</span><span class="cb-p">,</span> <span class="cb-nx">endeId</span><span class="cb-p">]);</span>
+
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">div</span>
+      <span class="cb-na">inert</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-o">!</span><span class="cb-nx">zeigen</span><span class="cb-p">}</span>
+      <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`s-dunkel fixed inset-x-0 bottom-0 z-50 border-t border-g-linie bg-g-grund font-s-text text-g-text transition-[translate,visibility] duration-300 md:hidden </span><span class="cb-si">${</span><span class="cb-nx">zeigen</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;visible translate-y-0&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;invisible translate-y-full&quot;</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}</span>
+      <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">paddingBottom</span><span class="cb-o">:</span> <span class="cb-s2">&quot;env(safe-area-inset-bottom)&quot;</span> <span class="cb-p">}}</span>
+    <span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex items-center justify-between gap-3 px-4 py-2.5&quot;</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;text-[0.97rem] leading-tight&quot;</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;block font-semibold&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">titel</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">{</span><span class="cb-nx">zusatz</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-1 block text-[0.94rem] text-g-leise&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">zusatz</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;}</span>
+        <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">a</span> <span class="cb-na">href</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">knopf</span><span class="cb-p">.</span><span class="cb-nx">href</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;inline-flex min-h-[48px] shrink-0 items-center bg-s-akzent px-5 text-[1rem] font-semibold tracking-[0.04em] text-s-auf-akzent&quot;</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">{</span><span class="cb-nx">knopf</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}</span>
+        <span class="cb-p">&lt;/</span><span class="cb-nt">a</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

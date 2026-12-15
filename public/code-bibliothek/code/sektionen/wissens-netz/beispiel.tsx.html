@@ -1,0 +1,29 @@
+<span class="cb-k">import</span> <span class="cb-nx">WissensNetz</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./wissens-netz&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">WissensNetz</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Dein zweites Gedächtnis&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Dein Wissen an einem Ort.&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Und es antwortet dir.&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-s">&quot;Jeder Punkt ist eine Datei von dir: eine Notiz, ein Angebot, ein Protokoll. Liegen sie zusammen, liest dein Assistent selbst nach, statt dich zu fragen.&quot;</span>
+      <span class="cb-na">karte</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">fragt</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Du fragst&quot;</span><span class="cb-p">,</span> <span class="cb-nx">liest</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Dein Assistent liest&quot;</span><span class="cb-p">,</span> <span class="cb-nx">wahl</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Frage wählen&quot;</span> <span class="cb-p">}}</span>
+      <span class="cb-na">fragen</span><span class="cb-o">=</span><span class="cb-p">{[</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">thema</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Kunden&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">frage</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Was haben wir mit Firma A im ersten Gespräch vereinbart?&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">fundstellen</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Gesprächsnotiz Juni&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Angebot Stufe 2&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Ablauf zum Start&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Budget und Rahmen&quot;</span><span class="cb-p">],</span>
+        <span class="cb-p">},</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">thema</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Angebote&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">frage</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Wie habe ich das letzte Angebot kalkuliert?&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">fundstellen</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Preisliste 2026&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Kalkulation Neubau&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Pflegevertrag&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Rechnungen Frühjahr&quot;</span><span class="cb-p">],</span>
+        <span class="cb-p">},</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">thema</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Inhalte&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">frage</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Worüber habe ich schon geschrieben?&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">fundstellen</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Newsletter-Archiv&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Podcast-Skripte&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Meine Schreibregeln&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Leitsätze der Marke&quot;</span><span class="cb-p">],</span>
+        <span class="cb-p">},</span>
+      <span class="cb-p">]}</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

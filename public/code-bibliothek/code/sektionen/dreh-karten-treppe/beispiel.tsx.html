@@ -1,0 +1,39 @@
+<span class="cb-k">import</span> <span class="cb-nx">DrehKartenTreppe</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./dreh-karten-treppe&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">DrehKartenTreppe</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Dein Einstieg&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-s">&quot;Wo stehst du gerade?&quot;</span>
+      <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-s">&quot;Vier Stufen, vom ersten Versuch bis zum eigenen System.&quot;</span>
+      <span class="cb-na">textMaus</span><span class="cb-o">=</span><span class="cb-s">&quot;Fahr mit der Maus über deine Stufe und sieh deinen nächsten Schritt.&quot;</span>
+      <span class="cb-na">karten</span><span class="cb-o">=</span><span class="cb-p">{[</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Neugierig&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">vorn</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Du hast davon gehört und es einmal ausprobiert, nutzt es aber noch nicht im Alltag.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">hinten</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Hol dir in einer Stunde Klarheit. Du fragst, ich zeige es dir an deinem Fall.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">ziel</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Zum Einzelgespräch&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#einstieg&quot;</span> <span class="cb-p">},</span>
+          <span class="cb-nx">auch</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Lieber allein starten: zu den Vorlagen&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#vorlagen&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-p">},</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Anwender&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">vorn</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Du nutzt es schon, aber ohne Plan. Du spürst, dass mehr geht, kommst aber nicht ins System.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">hinten</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Bau dein Fundament gemeinsam mit mir, Schritt für Schritt in einer kleinen Runde.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">ziel</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Zum Kurs&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#kurs&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-p">},</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Könner&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">vorn</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Dein Fundament steht. Du baust erste eigene Abläufe und nimmst dir Routine ab.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">hinten</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Der Aufbaukurs ist in Vorbereitung. Ich sage dir Bescheid, sobald der Termin steht.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">ziel</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Bescheid bekommen&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#liste&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-p">},</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Profi&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">vorn</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Du baust eigene Systeme und suchst jemanden, der auf Augenhöhe mitdenkt.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">hinten</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Dann passt eine direkte Zusammenarbeit besser zu dir als ein Kurs.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">ziel</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Gemeinsam bauen&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#kontakt&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-p">},</span>
+      <span class="cb-p">]}</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

@@ -1,0 +1,24 @@
+<span class="cb-k">import</span> <span class="cb-nx">WerkzeugKarte</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./werkzeug-karte&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">WerkzeugKarte</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Die Werkzeuge&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Den Anfang macht&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Werkzeug A.&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-s">&quot;Hier stellst du nach und nach mehr ein. Jeder Eintrag in der Liste wird eine Karte.&quot;</span>
+      <span class="cb-na">werkzeuge</span><span class="cb-o">=</span><span class="cb-p">{[</span>
+        <span class="cb-p">{</span>
+          <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Werkzeug A&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">art</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Art des Werkzeugs · Plattform&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">satz</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Ein Satz dazu, was das Werkzeug tut und wem es Arbeit abnimmt.&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Erster Nutzen, kurz und greifbar&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Zweiter Nutzen, am besten mit einer Zahl&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Eine Sorge, die das Werkzeug nimmt&quot;</span><span class="cb-p">],</span>
+          <span class="cb-nx">braucht</span><span class="cb-o">:</span> <span class="cb-s2">&quot;das Gerät oder Konto, das der Nutzer mitbringt&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">lizenz</span><span class="cb-o">:</span> <span class="cb-s2">&quot;MIT&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">schild</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Gratis&quot;</span><span class="cb-p">,</span>
+          <span class="cb-nx">seite</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Werkzeug A ansehen&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#werkzeug-a&quot;</span> <span class="cb-p">},</span>
+          <span class="cb-nx">code</span><span class="cb-o">:</span> <span class="cb-p">{</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Zum Quellcode&quot;</span><span class="cb-p">,</span> <span class="cb-nx">href</span><span class="cb-o">:</span> <span class="cb-s2">&quot;#code&quot;</span> <span class="cb-p">},</span>
+        <span class="cb-p">},</span>
+      <span class="cb-p">]}</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

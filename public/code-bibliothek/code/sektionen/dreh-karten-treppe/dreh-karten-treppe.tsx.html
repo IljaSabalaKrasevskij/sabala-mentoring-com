@@ -1,0 +1,110 @@
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">Abschnitt</span><span class="cb-p">,</span> <span class="cb-nx">Einblenden</span><span class="cb-p">,</span> <span class="cb-nx">SektionsKopf</span><span class="cb-p">,</span> <span class="cb-nb">Symbol</span><span class="cb-p">,</span> <span class="cb-nx">Weiter</span><span class="cb-p">,</span> <span class="cb-nx">Zeile</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Titel</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Weg</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Zwei bis vier Stufen oder Leistungen als Karten zum Umdrehen (Mechanik und `maus:` in sektionen.css).</span>
+<span class="cb-cm">   Vorn steht, woran man seine Stufe erkennt, hinten der nächste Schritt mit dem Weg dorthin.</span>
+<span class="cb-cm">   Gedreht wird nur mit der Maus. Am Handy steht beides untereinander in einer Karte, dort ist nichts versteckt.</span>
+<span class="cb-cm">   Am Laptop steigen die Karten nach rechts an: Es ist eine Treppe. */</span>
+
+<span class="cb-k">export</span> <span class="cb-kr">type</span> <span class="cb-nx">DrehKarte</span> <span class="cb-o">=</span> <span class="cb-p">{</span>
+  <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">vorn</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">hinten</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">ziel</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Leiser zweiter Weg unter dem ersten. */</span>
+  <span class="cb-nx">auch?</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span><span class="cb-p">;</span>
+<span class="cb-p">};</span>
+
+<span class="cb-cm">/* Jede Stufe beginnt etwas höher als die davor. Der Abstand oben macht aus den Karten eine Treppe. */</span>
+<span class="cb-kd">const</span> <span class="cb-nx">TREPPE</span> <span class="cb-o">=</span> <span class="cb-p">[</span><span class="cb-s2">&quot;lap:mt-9&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;lap:mt-6&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;lap:mt-3&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;&quot;</span><span class="cb-p">];</span>
+<span class="cb-kd">const</span> <span class="cb-nx">SPALTEN</span><span class="cb-o">:</span> <span class="cb-kt">Record</span><span class="cb-p">&lt;</span><span class="cb-nt">number</span><span class="cb-err">,</span> <span class="cb-na">string</span><span class="cb-p">&gt;</span> <span class="cb-o">=</span> <span class="cb-p">{</span> <span class="cb-mf">2</span><span class="cb-o">:</span> <span class="cb-s2">&quot;lap:grid-cols-2&quot;</span><span class="cb-p">,</span> <span class="cb-mf">3</span><span class="cb-o">:</span> <span class="cb-s2">&quot;lap:grid-cols-3&quot;</span><span class="cb-p">,</span> <span class="cb-mf">4</span><span class="cb-o">:</span> <span class="cb-s2">&quot;sm:grid-cols-2 lap:grid-cols-4&quot;</span> <span class="cb-p">};</span>
+
+<span class="cb-cm">/* Mit der Maus ist jede Seite eine eigene Karte. Am Handy trägt die Karte außen Rand und Grund. */</span>
+<span class="cb-kd">const</span> <span class="cb-nx">SEITE</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;maus:rounded-2xl maus:border maus:p-6&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">DrehKartenTreppe</span><span class="cb-p">({</span>
+  <span class="cb-nx">id</span><span class="cb-p">,</span>
+  <span class="cb-nx">hell</span> <span class="cb-o">=</span> <span class="cb-kc">true</span><span class="cb-p">,</span>
+  <span class="cb-nx">zeile</span><span class="cb-p">,</span>
+  <span class="cb-nx">titel</span><span class="cb-p">,</span>
+  <span class="cb-nx">text</span><span class="cb-p">,</span>
+  <span class="cb-nx">textMaus</span><span class="cb-p">,</span>
+  <span class="cb-nx">kennung</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;Stufe&quot;</span><span class="cb-p">,</span>
+  <span class="cb-nx">drehHinweis</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;Nächster Schritt&quot;</span><span class="cb-p">,</span>
+  <span class="cb-nx">hintenZeile</span> <span class="cb-o">=</span> <span class="cb-s2">&quot;Dein nächster Schritt&quot;</span><span class="cb-p">,</span>
+  <span class="cb-nx">karten</span><span class="cb-p">,</span>
+<span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span>
+  <span class="cb-nx">id?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">hell?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+  <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-kt">Titel</span><span class="cb-p">;</span>
+  <span class="cb-nx">text?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Zusatz zum Text, den nur Besucher mit Maus sehen, z. B. der Hinweis aufs Darüberfahren. */</span>
+  <span class="cb-nx">textMaus?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Wort vor der Zahl, z. B. „Stufe“ oder „Schritt“. */</span>
+  <span class="cb-nx">kennung?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Kurzer Hinweis unten auf der Vorderseite, nur mit Maus zu sehen. Kurz halten, er soll in eine Zeile passen. */</span>
+  <span class="cb-nx">drehHinweis?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Zeile über dem Text der Rückseite. */</span>
+  <span class="cb-nx">hintenZeile?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">karten</span><span class="cb-o">:</span> <span class="cb-kt">DrehKarte</span><span class="cb-p">[];</span>
+<span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-kd">const</span> <span class="cb-nx">n</span> <span class="cb-o">=</span> <span class="cb-nx">karten</span><span class="cb-p">.</span><span class="cb-nx">length</span><span class="cb-p">;</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">Abschnitt</span> <span class="cb-na">id</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">id</span><span class="cb-p">}</span> <span class="cb-na">hell</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">hell</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;py-[7vh]&quot;</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">SektionsKopf</span>
+        <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">zeile</span><span class="cb-p">}</span>
+        <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">titel</span><span class="cb-p">}</span>
+        <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-p">{</span>
+          <span class="cb-nx">text</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">(</span>
+            <span class="cb-p">&lt;&gt;</span>
+              <span class="cb-p">{</span><span class="cb-nx">text</span><span class="cb-p">}</span> <span class="cb-p">{</span><span class="cb-nx">textMaus</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;hidden maus:inline&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">textMaus</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;}</span>
+            <span class="cb-p">&lt;/&gt;</span>
+          <span class="cb-p">)</span>
+        <span class="cb-p">}</span>
+      <span class="cb-p">/&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`mt-7 grid gap-4 </span><span class="cb-si">${</span><span class="cb-nx">SPALTEN</span><span class="cb-p">[</span><span class="cb-nx">n</span><span class="cb-p">]</span> <span class="cb-o">??</span> <span class="cb-nx">SPALTEN</span><span class="cb-p">[</span><span class="cb-mf">4</span><span class="cb-p">]</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+        <span class="cb-p">{</span><span class="cb-nx">karten</span><span class="cb-p">.</span><span class="cb-nx">map</span><span class="cb-p">((</span><span class="cb-nx">k</span><span class="cb-p">,</span> <span class="cb-nx">i</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">(</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">Einblenden</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">name</span><span class="cb-p">}</span> <span class="cb-na">delay</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">i</span> <span class="cb-o">*</span> <span class="cb-mf">0.07</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">TREPPE</span><span class="cb-p">[</span><span class="cb-nx">TREPPE</span><span class="cb-p">.</span><span class="cb-nx">length</span> <span class="cb-o">-</span> <span class="cb-nx">n</span> <span class="cb-o">+</span> <span class="cb-nx">i</span><span class="cb-p">]</span> <span class="cb-o">??</span> <span class="cb-s2">&quot;&quot;</span><span class="cb-p">}&gt;</span>
+            <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;dreh relative h-full rounded-2xl border border-g-linie bg-g-flaeche p-5 shadow-[0_18px_44px_rgba(0,0,0,0.08)] maus:border-0 maus:bg-transparent maus:p-0 maus:shadow-none&quot;</span><span class="cb-p">&gt;</span>
+              <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;dreh-innen&quot;</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">{</span><span class="cb-cm">/* Vorderseite. Am Handy steht die Zahl links neben dem Text, das spart Höhe. Mit der Maus steht sie groß darüber. */</span><span class="cb-p">}</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`dreh-vorn flex gap-4 maus:flex-col maus:gap-0 maus:border-g-linie maus:bg-g-flaeche maus:shadow-[0_18px_44px_rgba(0,0,0,0.1)] </span><span class="cb-si">${</span><span class="cb-nx">SEITE</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex shrink-0 flex-col items-center gap-2 maus:flex-row maus:items-end maus:justify-between&quot;</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;font-s-titel text-[2.6rem] leading-[0.9] maus:text-[3.2rem]&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">i</span> <span class="cb-o">+</span> <span class="cb-mf">1</span><span class="cb-p">}&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">{</span><span class="cb-cm">/* Sprossen, gefüllt bis zu dieser Stufe */</span><span class="cb-p">}</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">aria</span><span class="cb-err">-</span><span class="cb-na">hidden</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;flex items-end gap-1 maus:pb-1&quot;</span><span class="cb-p">&gt;</span>
+                      <span class="cb-p">{</span><span class="cb-nx">karten</span><span class="cb-p">.</span><span class="cb-nx">map</span><span class="cb-p">((</span><span class="cb-nx">_</span><span class="cb-p">,</span> <span class="cb-nx">s</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">(</span>
+                        <span class="cb-p">&lt;</span><span class="cb-nt">span</span> <span class="cb-na">key</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">s</span><span class="cb-p">}</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`w-1.5 rounded-sm </span><span class="cb-si">${</span><span class="cb-nx">s</span> <span class="cb-o">&lt;=</span> <span class="cb-nx">i</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;bg-s-akzent&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;bg-g-linie&quot;</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}</span> <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">height</span><span class="cb-o">:</span> <span class="cb-kt">10</span> <span class="cb-o">+</span> <span class="cb-nx">s</span> <span class="cb-o">*</span> <span class="cb-mf">5</span> <span class="cb-p">}}</span> <span class="cb-p">/&gt;</span>
+                      <span class="cb-p">))}</span>
+                    <span class="cb-p">&lt;/</span><span class="cb-nt">span</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;min-w-0 maus:mt-3&quot;</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">Zeile</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;tracking-[0.16em]&quot;</span><span class="cb-p">&gt;</span>
+                      <span class="cb-p">{</span><span class="cb-nx">kennung</span><span class="cb-p">}</span> <span class="cb-p">{</span><span class="cb-nx">i</span> <span class="cb-o">+</span> <span class="cb-mf">1</span><span class="cb-p">}</span> <span class="cb-err">·</span> <span class="cb-p">{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">name</span><span class="cb-p">}</span>
+                    <span class="cb-p">&lt;/</span><span class="cb-nt">Zeile</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-1.5 text-[1rem] leading-snug maus:mt-2&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">vorn</span><span class="cb-p">}&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-auto hidden items-center gap-2 pt-5 font-s-zeile text-[12.5px] uppercase tracking-[0.14em] text-g-akzent maus:flex&quot;</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">Symbol</span> <span class="cb-na">art</span><span class="cb-o">=</span><span class="cb-s">&quot;drehen&quot;</span> <span class="cb-na">size</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-mf">15</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+                    <span class="cb-p">{</span><span class="cb-nx">drehHinweis</span><span class="cb-p">}</span>
+                  <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+
+                <span class="cb-p">{</span><span class="cb-cm">/* Rückseite: der nächste Schritt. Am Handy steht sie unter einer Linie in derselben Karte. */</span><span class="cb-p">}</span>
+                <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`dreh-hinten mt-3.5 border-t border-g-linie pt-3 maus:mt-0 maus:flex maus:flex-col maus:border-s-akzent maus:bg-g-grund maus:text-g-text maus:shadow-[0_24px_60px_rgba(0,0,0,0.3)] </span><span class="cb-si">${</span><span class="cb-nx">hell</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;s-dunkel-maus&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;s-hell-maus&quot;</span><span class="cb-si">}</span><span class="cb-sb"> </span><span class="cb-si">${</span><span class="cb-nx">SEITE</span><span class="cb-si">}</span><span class="cb-sb">`</span><span class="cb-p">}&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">Zeile</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;tracking-[0.16em]&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">hintenZeile</span><span class="cb-p">}&lt;/</span><span class="cb-nt">Zeile</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-1.5 text-[1rem] leading-snug maus:mt-2&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">hinten</span><span class="cb-p">}&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+                  <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-auto flex flex-col pt-1 maus:pt-4&quot;</span><span class="cb-p">&gt;</span>
+                    <span class="cb-p">&lt;</span><span class="cb-nt">Weiter</span> <span class="cb-na">weg</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">ziel</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+                    <span class="cb-p">{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">auch</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">&lt;</span><span class="cb-nt">Weiter</span> <span class="cb-na">weg</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">k</span><span class="cb-p">.</span><span class="cb-nx">auch</span><span class="cb-p">}</span> <span class="cb-na">klein</span> <span class="cb-p">/&gt;}</span>
+                  <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+                <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+              <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+            <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+          <span class="cb-p">&lt;/</span><span class="cb-nt">Einblenden</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">))}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">Abschnitt</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

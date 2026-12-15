@@ -1,0 +1,1656 @@
+{
+ "einbau": "@import \"tailwindcss\";\n@import \"./sektionen/_teile/sektionen.css\";\n@import \"./stile/papier.css\";",
+ "teile": [
+  {
+   "pfad": "sektionen/_teile/teile.tsx",
+   "zeilen": 215,
+   "url": "/code-bibliothek/code/sektionen/_teile/teile.tsx.html"
+  },
+  {
+   "pfad": "sektionen/_teile/sektionen.css",
+   "zeilen": 167,
+   "url": "/code-bibliothek/code/sektionen/_teile/sektionen.css.html"
+  }
+ ],
+ "stile": [
+  {
+   "pfad": "stile/papier.css",
+   "zeilen": 28,
+   "url": "/code-bibliothek/code/stile/papier.css.html"
+  },
+  {
+   "pfad": "stile/kuehl.css",
+   "zeilen": 26,
+   "url": "/code-bibliothek/code/stile/kuehl.css.html"
+  },
+  {
+   "pfad": "stile/sand.css",
+   "zeilen": 28,
+   "url": "/code-bibliothek/code/stile/sand.css.html"
+  }
+ ],
+ "sektionen": [
+  {
+   "name": "aufruf-licht",
+   "titel": "Aufruf mit Licht",
+   "kurz": "Ein Aufruf am Seitenende, in dem ein weiches Licht der Maus folgt und dabei ein feines Raster freilegt",
+   "rubrik": "aufruf",
+   "rubrikName": "Aufruf und Leisten",
+   "schlagworte": [
+    "aufruf",
+    "cta",
+    "abschluss",
+    "licht",
+    "maus",
+    "raster",
+    "kontakt",
+    "termin",
+    "bewegung"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Der letzte Abschnitt einer Seite: der Aufruf zum Gespräch, zur Buchung, zur Anmeldung. Das Licht gibt der ruhigen Fläche Leben und lenkt den Blick in die Mitte.",
+   "nichtFuer": [
+    "Mehr als zwei Wege. Ein Aufruf hat einen Hauptweg und höchstens einen zweiten.",
+    "Lange Texte. Ein Satz unter der Überschrift reicht."
+   ],
+   "einbau": [
+    "`zeile`, `titel` (ein Text oder zwei Takte), `text`, `knopf` und wahlweise `zweit` mit je `text` und `href`.",
+    "`hell` setzt den Abschnitt auf den Gegengrund."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/aufruf-licht/aufruf-licht.tsx",
+     "zeilen": 70,
+     "url": "/code-bibliothek/code/sektionen/aufruf-licht/aufruf-licht.tsx.html"
+    },
+    {
+     "pfad": "sektionen/aufruf-licht/beispiel.tsx",
+     "zeilen": 14,
+     "url": "/code-bibliothek/code/sektionen/aufruf-licht/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/aufruf-licht-papier-0cfe0961.webp",
+    "kuehl": "/code-bibliothek/bilder/aufruf-licht-kuehl-7b534677.webp",
+    "sand": "/code-bibliothek/bilder/aufruf-licht-sand-d3cbedbe.webp"
+   }
+  },
+  {
+   "name": "ebenen-stapel",
+   "titel": "Ebenen im Raum",
+   "kurz": "Eine Seite in vier Ebenen zerlegt, die schräg übereinander im Raum schweben und sich mit der Maus neigen",
+   "rubrik": "raum",
+   "rubrikName": "3D und Tiefe",
+   "schlagworte": [
+    "3d",
+    "raum",
+    "ebenen",
+    "stapel",
+    "isometrisch",
+    "maus",
+    "aufbau",
+    "erklären",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, CSS 3D",
+   "y": 0,
+   "wofuer": "Erklären, woraus etwas besteht: die Teile einer Webseite, die Schichten eines Produkts, die Stufen eines Angebots. Der Besucher sieht den Aufbau, statt ihn zu lesen.",
+   "nichtFuer": [
+    "Mehr als vier Ebenen. Der Stapel ist für genau vier gezeichnet.",
+    "Seiten ohne Maus als einzige Erklärung. Am Handy bleibt der Stapel ruhig, dort tragen die Texte links."
+   ],
+   "einbau": [
+    "`zeile`, `titel` (ein Text oder zwei Takte) und wahlweise `text`.",
+    "`ebenen` sind genau vier Einträge mit `name` und `text`.",
+    "Was auf den Flächen zu sehen ist, steht in `Flaeche`. Wer etwas anderes zeigen will, zeichnet dort neu.",
+    "`hell` setzt den Abschnitt auf den Gegengrund."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 15,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/ebenen-stapel/ebenen-stapel.tsx",
+     "zeilen": 125,
+     "url": "/code-bibliothek/code/sektionen/ebenen-stapel/ebenen-stapel.tsx.html"
+    },
+    {
+     "pfad": "sektionen/ebenen-stapel/beispiel.tsx",
+     "zeilen": 18,
+     "url": "/code-bibliothek/code/sektionen/ebenen-stapel/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/ebenen-stapel-papier-14c62a24.webp",
+    "kuehl": "/code-bibliothek/bilder/ebenen-stapel-kuehl-29f2865e.webp",
+    "sand": "/code-bibliothek/bilder/ebenen-stapel-sand-f7e6df95.webp"
+   }
+  },
+  {
+   "name": "fliessende-linien",
+   "titel": "Fließende Linien",
+   "kurz": "Ein Abschnitt, hinter dessen Text Wellen in der Akzentfarbe langsam und verschieden schnell vorbeiziehen",
+   "rubrik": "hintergrund",
+   "rubrikName": "Hintergründe und Fließbewegungen",
+   "schlagworte": [
+    "hintergrund",
+    "linien",
+    "wellen",
+    "fließen",
+    "bewegung",
+    "svg",
+    "ruhe",
+    "abschnitt"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Ein ruhiger Abschnitt mit einer klaren Aussage, der trotzdem lebt: Übergang zwischen zwei Teilen einer Seite, eine Haltung, ein Versprechen. Die Wellen bewegen sich so langsam, dass sie nicht vom Lesen ablenken.",
+   "nichtFuer": [
+    "Abschnitte mit viel Text, Tabellen oder Formularen.",
+    "Mehrere solcher Abschnitte auf einer Seite."
+   ],
+   "einbau": [
+    "`zeile`, `titel` (ein Text oder zwei Takte), wahlweise `text` und `knopf` mit `text` und `href`.",
+    "`hell` setzt den Abschnitt auf den Gegengrund.",
+    "Anzahl und Höhe der Wellen stehen oben in `WELLEN` und in der Funktion `welle`."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/fliessende-linien/fliessende-linien.tsx",
+     "zeilen": 50,
+     "url": "/code-bibliothek/code/sektionen/fliessende-linien/fliessende-linien.tsx.html"
+    },
+    {
+     "pfad": "sektionen/fliessende-linien/beispiel.tsx",
+     "zeilen": 13,
+     "url": "/code-bibliothek/code/sektionen/fliessende-linien/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/fliessende-linien-papier-8e8e639c.webp",
+    "kuehl": "/code-bibliothek/bilder/fliessende-linien-kuehl-886b8f1d.webp",
+    "sand": "/code-bibliothek/bilder/fliessende-linien-sand-36b7ab04.webp"
+   }
+  },
+  {
+   "name": "karten-spirale",
+   "titel": "Karten-Spirale im Raum",
+   "kurz": "Karten auf einer Spirale im Raum, die vorderste steht in der Mitte, die anderen drehen sich nach hinten weg",
+   "rubrik": "raum",
+   "rubrikName": "3D und Tiefe",
+   "schlagworte": [
+    "3d",
+    "raum",
+    "spirale",
+    "karussell",
+    "karten",
+    "galerie",
+    "wischen",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, CSS 3D",
+   "y": 0,
+   "wofuer": "Fünf bis acht gleichwertige Dinge, die man nacheinander zeigen will: Bausteine, Leistungen, Arbeitsschritte, Arbeiten. Die Spirale macht aus einer Liste einen Raum, durch den man sich dreht.",
+   "nichtFuer": [
+    "Mehr als acht Karten. Dann wird die Spirale zu voll und die hinteren Karten zu klein.",
+    "Inhalte, die man vergleichen muss. Es ist immer nur eine Karte ganz zu lesen."
+   ],
+   "einbau": [
+    "`zeile`, `titel` (ein Text oder zwei Takte) und wahlweise `text` für den Kopf.",
+    "`karten` ist eine Liste mit `titel` und `text` je Karte.",
+    "Die Breite der Spirale steht in `--weite`: 140 px am Handy, 330 px ab dem Laptop.",
+    "`hell` setzt den Abschnitt auf den Gegengrund."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 15,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/karten-spirale/karten-spirale.tsx",
+     "zeilen": 114,
+     "url": "/code-bibliothek/code/sektionen/karten-spirale/karten-spirale.tsx.html"
+    },
+    {
+     "pfad": "sektionen/karten-spirale/beispiel.tsx",
+     "zeilen": 19,
+     "url": "/code-bibliothek/code/sektionen/karten-spirale/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/karten-spirale-papier-e3e484d5.webp",
+    "kuehl": "/code-bibliothek/bilder/karten-spirale-kuehl-fab80271.webp",
+    "sand": "/code-bibliothek/bilder/karten-spirale-sand-b134e79f.webp"
+   }
+  },
+  {
+   "name": "knopf-klammern",
+   "titel": "Knopf mit Eckklammern",
+   "kurz": "Ein Knopf mit vier Eckklammern, die beim Darüberfahren nach außen rücken wie ein Sucher, der scharf stellt",
+   "rubrik": "knopf",
+   "rubrikName": "Knöpfe und Links",
+   "schlagworte": [
+    "knopf",
+    "button",
+    "aufruf",
+    "cta",
+    "hover",
+    "klammern",
+    "ecken",
+    "technik"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Ein Knopf für Seiten, die nach Technik und Präzision aussehen sollen: Werkzeuge, Software, Daten. Die Klammern rahmen den Klick ein, ohne laut zu sein.",
+   "nichtFuer": [
+    "Ruhige, weiche Seiten. Dort wirken die Klammern zu streng.",
+    "Enge Zeilen. Die Klammern brauchen rund 14 px Platz um den Knopf herum."
+   ],
+   "einbau": [
+    "`href` ist das Ziel, der Text steht zwischen den Tags.",
+    "`zweit` macht daraus den Knopf mit Rand für den zweiten Weg.",
+    "`aktiv` hält die Klammern draußen, etwa für die aktuelle Seite."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/knopf-klammern/knopf-klammern.tsx",
+     "zeilen": 28,
+     "url": "/code-bibliothek/code/sektionen/knopf-klammern/knopf-klammern.tsx.html"
+    },
+    {
+     "pfad": "sektionen/knopf-klammern/beispiel.tsx",
+     "zeilen": 21,
+     "url": "/code-bibliothek/code/sektionen/knopf-klammern/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/knopf-klammern-papier-53f7bde2.webp",
+    "kuehl": "/code-bibliothek/bilder/knopf-klammern-kuehl-9efa72c5.webp",
+    "sand": "/code-bibliothek/bilder/knopf-klammern-sand-4abab4f7.webp"
+   }
+  },
+  {
+   "name": "knopf-glanz",
+   "titel": "Knopf mit Lichtkante",
+   "kurz": "Ein gefüllter Knopf, über den alle paar Sekunden eine schräge Lichtkante läuft, sofort auch beim Darüberfahren",
+   "rubrik": "knopf",
+   "rubrikName": "Knöpfe und Links",
+   "schlagworte": [
+    "knopf",
+    "button",
+    "glanz",
+    "licht",
+    "cta",
+    "aufruf",
+    "buchen",
+    "bewegung"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Der eine Knopf, um den es auf einer Seite geht: buchen, kaufen, anmelden. Das Licht zieht den Blick dorthin, ohne zu blinken.",
+   "nichtFuer": [
+    "Mehrere Knöpfe auf einem Bildschirm. Glänzt alles, glänzt nichts.",
+    "Knöpfe in Listen oder Tabellen."
+   ],
+   "einbau": [
+    "`href` ist das Ziel, der Text steht zwischen den Tags.",
+    "`abstand` ist die Pause zwischen zwei Lichtkanten in Millisekunden, Standard 3200."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/knopf-glanz/knopf-glanz.tsx",
+     "zeilen": 46,
+     "url": "/code-bibliothek/code/sektionen/knopf-glanz/knopf-glanz.tsx.html"
+    },
+    {
+     "pfad": "sektionen/knopf-glanz/beispiel.tsx",
+     "zeilen": 17,
+     "url": "/code-bibliothek/code/sektionen/knopf-glanz/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/knopf-glanz-papier-1d2a9251.webp",
+    "kuehl": "/code-bibliothek/bilder/knopf-glanz-kuehl-189d2c02.webp",
+    "sand": "/code-bibliothek/bilder/knopf-glanz-sand-607141a7.webp"
+   }
+  },
+  {
+   "name": "knopf-fuellung",
+   "titel": "Knopf, der sich füllt",
+   "kurz": "Ein Knopf mit Rand, der sich beim Darüberfahren mit Farbe füllt, von links, von unten oder aus der Mitte",
+   "rubrik": "knopf",
+   "rubrikName": "Knöpfe und Links",
+   "schlagworte": [
+    "knopf",
+    "button",
+    "aufruf",
+    "cta",
+    "hover",
+    "füllung",
+    "rand",
+    "link"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Der zweite Weg neben dem Hauptknopf: ruhig mit Rand, bis jemand darüberfährt. Dann füllt sich der Knopf und lädt zum Klick ein. Drei Richtungen für drei Stimmungen.",
+   "nichtFuer": [
+    "Den einen Hauptknopf einer Seite. Der steht gefüllt da, von Anfang an.",
+    "Lange Texte. Zwei bis drei Wörter passen am besten."
+   ],
+   "einbau": [
+    "`href` ist das Ziel, der Text steht zwischen den Tags.",
+    "`von` wählt die Richtung: `links` (Standard), `unten` oder `mitte`.",
+    "`aktiv` hält den gefüllten Zustand, etwa für die Seite, auf der man gerade ist."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/knopf-fuellung/knopf-fuellung.tsx",
+     "zeilen": 24,
+     "url": "/code-bibliothek/code/sektionen/knopf-fuellung/knopf-fuellung.tsx.html"
+    },
+    {
+     "pfad": "sektionen/knopf-fuellung/beispiel.tsx",
+     "zeilen": 24,
+     "url": "/code-bibliothek/code/sektionen/knopf-fuellung/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/knopf-fuellung-papier-1c8618be.webp",
+    "kuehl": "/code-bibliothek/bilder/knopf-fuellung-kuehl-1f21d4e4.webp",
+    "sand": "/code-bibliothek/bilder/knopf-fuellung-sand-28600110.webp"
+   }
+  },
+  {
+   "name": "kopf-enthuellung",
+   "titel": "Kopf mit Enthüllung",
+   "kurz": "Kopf einer Seite mit dem Bauplan einer Webseite, unter einer Linse an der Maus erscheint die fertige Seite",
+   "rubrik": "kopf",
+   "rubrikName": "Kopf (Hero)",
+   "schlagworte": [
+    "kopf",
+    "hero",
+    "maus",
+    "linse",
+    "enthüllen",
+    "bauplan",
+    "vorher",
+    "nachher",
+    "webdesign",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Der Kopf für alle, die aus einer Idee etwas Fertiges machen: Webdesign, Architektur, Produktentwicklung. Der Besucher sieht in einer Geste, was du lieferst.",
+   "nichtFuer": [
+    "Seiten, deren Kopf ein Foto zeigen soll. Die Zeichnung ist eine schematische Webseite.",
+    "Lange Überschriften. Zwei Zeilen am Laptop passen am besten."
+   ],
+   "einbau": [
+    "`zeile`, `titel` (ein Text oder zwei Takte), `text`, `knopf` und wahlweise `zweit` mit je `text` und `href`.",
+    "Die Zeichnung steht in `Seite`. Wer etwas anderes zeigen will, zeichnet dort neu, in beiden Fassungen gleich.",
+    "`hell` setzt den Kopf auf den Gegengrund."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 15,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/kopf-enthuellung/kopf-enthuellung.tsx",
+     "zeilen": 102,
+     "url": "/code-bibliothek/code/sektionen/kopf-enthuellung/kopf-enthuellung.tsx.html"
+    },
+    {
+     "pfad": "sektionen/kopf-enthuellung/beispiel.tsx",
+     "zeilen": 14,
+     "url": "/code-bibliothek/code/sektionen/kopf-enthuellung/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/kopf-enthuellung-papier-481d26ef.webp",
+    "kuehl": "/code-bibliothek/bilder/kopf-enthuellung-kuehl-bd97f203.webp",
+    "sand": "/code-bibliothek/bilder/kopf-enthuellung-sand-8d3257cd.webp"
+   }
+  },
+  {
+   "name": "kopf-gitterkugel",
+   "titel": "Kopf mit Gitterkugel",
+   "kurz": "Kopf einer Seite mit einer gezeichneten Kugel aus Punkten und Linien, die der Maus ausweicht",
+   "rubrik": "kopf",
+   "rubrikName": "Kopf (Hero)",
+   "schlagworte": [
+    "kopf",
+    "hero",
+    "kugel",
+    "gitter",
+    "canvas",
+    "maus",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, Canvas",
+   "y": 0,
+   "wofuer": "Der Kopf einer Seite, die nach Technik und Können aussehen soll, ohne ein Foto zu brauchen. Über dem Text schwebt eine Kugel aus 64 Punkten und ihren Verbindungen. Wer mit der Maus darüberfährt, schiebt die Punkte weg, und sie federn zurück.",
+   "nichtFuer": [
+    "Seiten, deren Kopf ein Foto oder einen Film zeigen soll.",
+    "Lange Überschriften mit mehr als zwei Zeilen am Laptop. Dann rückt der Text in die Kugel."
+   ],
+   "einbau": [
+    "`titel` in zwei Takten, der zweite steht in der Akzentfarbe. `zweit` ist der zweite Knopf und darf fehlen.",
+    "Die Kugel nimmt die Akzentfarbe des Abschnitts. Mit `hell` steht sie auf hellem Grund.",
+    "Lage und Größe der Kugel stehen oben in der Datei in `LAGE`."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 15,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/kopf-gitterkugel/kopf-gitterkugel.tsx",
+     "zeilen": 216,
+     "url": "/code-bibliothek/code/sektionen/kopf-gitterkugel/kopf-gitterkugel.tsx.html"
+    },
+    {
+     "pfad": "sektionen/kopf-gitterkugel/beispiel.tsx",
+     "zeilen": 14,
+     "url": "/code-bibliothek/code/sektionen/kopf-gitterkugel/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/kopf-gitterkugel-papier-8cd1ebe1.webp",
+    "kuehl": "/code-bibliothek/bilder/kopf-gitterkugel-kuehl-2fcb9ba3.webp",
+    "sand": "/code-bibliothek/bilder/kopf-gitterkugel-sand-a198a1f6.webp"
+   }
+  },
+  {
+   "name": "laufband",
+   "titel": "Laufband mit Begriffen",
+   "kurz": "Zwei Reihen mit Begriffen ziehen in entgegengesetzte Richtungen durchs Bild und halten an, wenn die Maus kommt",
+   "rubrik": "band",
+   "rubrikName": "Bänder und Trenner",
+   "schlagworte": [
+    "band",
+    "laufband",
+    "marquee",
+    "begriffe",
+    "leistungen",
+    "schlagworte",
+    "bewegung",
+    "endlos"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Viele kleine Begriffe auf einen Blick: Leistungen, Themen, Werkzeuge, Branchen. Das Band zeigt Fülle, ohne eine lange Liste zu sein, und trennt zwei große Abschnitte.",
+   "nichtFuer": [
+    "Wichtige Inhalte, die jeder lesen muss. Was vorbeizieht, wird überflogen.",
+    "Logos fremder Firmen ohne deren Erlaubnis."
+   ],
+   "einbau": [
+    "`reihen` sind zwei Listen mit Begriffen. Sechs bis zehn je Reihe wirken am besten.",
+    "`zeile` ist die kurze Zeile darüber und darf fehlen.",
+    "`hell` setzt das Band auf den Gegengrund."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/laufband/laufband.tsx",
+     "zeilen": 54,
+     "url": "/code-bibliothek/code/sektionen/laufband/laufband.tsx.html"
+    },
+    {
+     "pfad": "sektionen/laufband/beispiel.tsx",
+     "zeilen": 16,
+     "url": "/code-bibliothek/code/sektionen/laufband/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/laufband-papier-3eeab72d.webp",
+    "kuehl": "/code-bibliothek/bilder/laufband-kuehl-36e384dc.webp",
+    "sand": "/code-bibliothek/bilder/laufband-sand-9f74f1c6.webp"
+   }
+  },
+  {
+   "name": "pfeil-link",
+   "titel": "Link mit wanderndem Pfeil",
+   "kurz": "Ein Textlink, dessen Unterstrich sich von links zeichnet, während der Pfeil nach oben rechts hinausfährt und ein neuer nachkommt",
+   "rubrik": "knopf",
+   "rubrikName": "Knöpfe und Links",
+   "schlagworte": [
+    "link",
+    "textlink",
+    "pfeil",
+    "unterstrich",
+    "hover",
+    "zweiter weg",
+    "knopf"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Der zweite Weg neben einem Knopf, Links unter Karten und am Ende von Abschnitten. Er bleibt leise, bis man ihn berührt, und antwortet dann mit einer kleinen Bewegung.",
+   "nichtFuer": [
+    "Links mitten im Fließtext. Dort reicht ein schlichter Unterstrich.",
+    "Den Hauptweg einer Seite. Der bekommt einen Knopf."
+   ],
+   "einbau": [
+    "`href` ist das Ziel, der Text steht zwischen den Tags.",
+    "`gross` für Links unter großen Überschriften.",
+    "`aktiv` hält den Unterstrich, etwa für die aktuelle Seite."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/pfeil-link/pfeil-link.tsx",
+     "zeilen": 28,
+     "url": "/code-bibliothek/code/sektionen/pfeil-link/pfeil-link.tsx.html"
+    },
+    {
+     "pfad": "sektionen/pfeil-link/beispiel.tsx",
+     "zeilen": 24,
+     "url": "/code-bibliothek/code/sektionen/pfeil-link/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/pfeil-link-papier-991e44a0.webp",
+    "kuehl": "/code-bibliothek/bilder/pfeil-link-kuehl-0db0e2b4.webp",
+    "sand": "/code-bibliothek/bilder/pfeil-link-sand-11390f11.webp"
+   }
+  },
+  {
+   "name": "knopf-magnet",
+   "titel": "Magnetischer Knopf",
+   "kurz": "Ein runder Knopf, der sich zur Maus hinziehen lässt, die Schrift folgt etwas weniger und gibt ihm Tiefe",
+   "rubrik": "knopf",
+   "rubrikName": "Knöpfe und Links",
+   "schlagworte": [
+    "knopf",
+    "button",
+    "magnet",
+    "maus",
+    "cta",
+    "bewegung",
+    "tiefe",
+    "hover"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Der eine Knopf, der spielen darf: am Ende einer Seite, in einem Aufruf, auf einer Seite für Kreative. Er reagiert, bevor man ihn berührt, und lädt so zum Klick ein.",
+   "nichtFuer": [
+    "Mehrere Knöpfe dicht nebeneinander. Ihre Felder würden sich überlagern.",
+    "Formulare und Bezahlseiten. Dort soll ein Knopf ruhig stehen."
+   ],
+   "einbau": [
+    "`href` ist das Ziel, der Text steht zwischen den Tags.",
+    "`kraft` (0 bis 1) sagt, wie weit der Knopf der Maus folgt. Standard ist 0,35.",
+    "`vorfuehren` lässt ihn kreisen, bis eine Maus kommt. Für Vorschauen, auf der fertigen Seite eher nicht."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/knopf-magnet/knopf-magnet.tsx",
+     "zeilen": 67,
+     "url": "/code-bibliothek/code/sektionen/knopf-magnet/knopf-magnet.tsx.html"
+    },
+    {
+     "pfad": "sektionen/knopf-magnet/beispiel.tsx",
+     "zeilen": 15,
+     "url": "/code-bibliothek/code/sektionen/knopf-magnet/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/knopf-magnet-papier-7d9aa4b3.webp",
+    "kuehl": "/code-bibliothek/bilder/knopf-magnet-kuehl-ca74da5c.webp",
+    "sand": "/code-bibliothek/bilder/knopf-magnet-sand-87ef0b00.webp"
+   }
+  },
+  {
+   "name": "siegel",
+   "titel": "Rundes Siegel",
+   "kurz": "Ein rundes Siegel als Link, um dessen Mitte mit Pfeil ein Text langsam im Kreis läuft",
+   "rubrik": "knopf",
+   "rubrikName": "Knöpfe und Links",
+   "schlagworte": [
+    "siegel",
+    "stempel",
+    "badge",
+    "rund",
+    "kreis",
+    "link",
+    "aufruf",
+    "drehen",
+    "bewegung"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Ein Aufruf mit Charakter am Rand einer Seite: neben der Überschrift im Kopf, in der Ecke eines Bildes, am Ende einer Arbeit. Er fällt auf, ohne einen ganzen Knopf zu brauchen.",
+   "nichtFuer": [
+    "Den einzigen Weg zu einem wichtigen Ziel. Manche übersehen runde Links, darum gehört daneben ein klarer Knopf.",
+    "Lange Texte. Zwei bis vier Wörter, zweimal wiederholt, lesen sich am besten."
+   ],
+   "einbau": [
+    "`href` ist das Ziel, `text` läuft im Kreis. Mit Trennpunkt am Ende wiederholen, etwa `Jetzt anfragen · Jetzt anfragen · `.",
+    "`groesse` ist der Durchmesser in Pixeln, Standard 168.",
+    "Der Name für Vorleseprogramme kommt aus dem Text, die Trennpunkte fallen weg."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/siegel/siegel.tsx",
+     "zeilen": 34,
+     "url": "/code-bibliothek/code/sektionen/siegel/siegel.tsx.html"
+    },
+    {
+     "pfad": "sektionen/siegel/beispiel.tsx",
+     "zeilen": 13,
+     "url": "/code-bibliothek/code/sektionen/siegel/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/siegel-papier-163f0130.webp",
+    "kuehl": "/code-bibliothek/bilder/siegel-kuehl-51cbe748.webp",
+    "sand": "/code-bibliothek/bilder/siegel-sand-26288f2d.webp"
+   }
+  },
+  {
+   "name": "sternbild",
+   "titel": "Sternbild",
+   "kurz": "Dein System steht als heller Stern in der Mitte, darum liegen in Gruppen die Werkzeuge eines Teams, mit feinen Linien verbunden und zum Antippen",
+   "rubrik": "effekt",
+   "rubrikName": "Animation und Effekte",
+   "schlagworte": [
+    "sternbild",
+    "sterne",
+    "werkzeuge",
+    "schnittstellen",
+    "system",
+    "gruppen",
+    "antippen",
+    "svg",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Ein Angebot, das in der Mitte steht und alles verbindet, was ein Team schon nutzt: Kalender, Postfach, Telefon, Formulare, Tabellen. Links der Text, rechts das Bild: dein System als heller Stern, darum die Werkzeuge in Gruppen. Der Besucher tippt an, was bei ihm im Einsatz ist, und sieht sein eigenes Sternbild leuchten.",
+   "nichtFuer": [
+    "Mehr als sechs Gruppen oder mehr als 14 Einträge auf einer Seite des Bildes. Dann wächst das Bild über das Laptop-Fenster hinaus.",
+    "Lange Namen. Ein Eintrag hat Platz für rund 13 Buchstaben, eine Gruppe für rund zwölf, die Mitte für rund 14.",
+    "Eine Auswahl, die etwas auslösen soll. Das Antippen färbt nur das Bild. Es merkt sich nichts und schickt nichts weiter."
+   ],
+   "einbau": [
+    "`mitte` ist der Name in der Mitte. `gruppen` sind vier bis sechs Gruppen mit je einem `name` und drei bis sechs `eintraege`. Die erste Hälfte steht links, die zweite rechts.",
+    "`legende` hat drei kurze Texte: `mitte` für den Stern in der Mitte, `stern` für einen Stern außen, `gewaehlt` für eine gewählte Gruppe. Dahinter zählt die Sektion mit, wie viele Gruppen gewählt sind.",
+    "Die Überschrift kurz halten. Die linke Spalte ist schmal: Je Takt passen rund 16 Buchstaben in eine Zeile.",
+    "Der Abschnitt steht auf dem Grund des Stils. Mit `hell` wechselt er auf den anderen Grund.",
+    "Die Maße der zwei Bilder stehen oben in der Datei in `LAPTOP` und `HANDY`."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 21,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/sternbild/sternbild.tsx",
+     "zeilen": 412,
+     "url": "/code-bibliothek/code/sektionen/sternbild/sternbild.tsx.html"
+    },
+    {
+     "pfad": "sektionen/sternbild/beispiel.tsx",
+     "zeilen": 22,
+     "url": "/code-bibliothek/code/sektionen/sternbild/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/sternbild-papier-6187ef77.webp",
+    "kuehl": "/code-bibliothek/bilder/sternbild-kuehl-e91e6130.webp",
+    "sand": "/code-bibliothek/bilder/sternbild-sand-fc112b82.webp"
+   }
+  },
+  {
+   "name": "stufen-tafel",
+   "titel": "Tafel mit Stufen",
+   "kurz": "Scroll-Geschichte, in der eine Karte auf einer Tafel Stufe für Stufe weiterwandert, die anderen Karten ihr Platz machen und sie am Ziel aufleuchtet",
+   "rubrik": "film",
+   "rubrikName": "Film und Scroll-Film",
+   "schlagworte": [
+    "scroll-film",
+    "scroll-geschichte",
+    "tafel",
+    "stufen",
+    "ablauf",
+    "pipeline",
+    "kanban",
+    "karten",
+    "anfrage",
+    "auftrag",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 543,
+   "wofuer": "Ein Ablauf mit festen Stufen, den der Besucher miterleben soll: von der Anfrage zum Auftrag, von der Bewerbung zur Zusage, von der Bestellung zur Lieferung. Der Besucher scrollt, und eine Karte wandert auf der Tafel Stufe für Stufe weiter. Die anderen Karten machen ihr Platz. Am Ziel leuchtet sie auf, und ein Wort erscheint.",
+   "nichtFuer": [
+    "Die erste Sektion einer Seite. Beim Start wächst sie von der ruhigen Fassung zur langen Strecke, das verschiebt alles darunter.",
+    "Mehr als sechs Stufen oder mehr als drei Karten je Stufe. Am besten sind fünf Stufen.",
+    "Lange Namen. Eine Stufe hat Platz für rund zehn Buchstaben, eine Zeile auf der wandernden Karte für rund 15 Zeichen, das Wort am Ziel für rund zehn."
+   ],
+   "einbau": [
+    "`spalten` sind die Namen der Stufen. `karten` sind die anderen Karten auf der Tafel, jede mit ihrer `spalte` (gezählt ab 1).",
+    "`held` ist die Karte, die wandert: ein Name und zwei kurze Zeilen. `jubel` ist das Wort am Ziel.",
+    "Die Strecke ist 320 % der Fensterhöhe lang (Klasse `h-[320svh]`). Länger macht die Geschichte langsamer.",
+    "Die Sektion setzt ihren Grund selbst. Sie braucht keinen Abschnitt außen herum. Mit `hell` steht sie auf dem hellen Grund.",
+    "Liegt die Sektion in einem Kasten mit `overflow: hidden`, bleibt die Bühne nicht stehen.",
+    "Am Handy liegen die Stufen als Zeilen untereinander. Die wandernde Karte zeigt dort den Namen und die erste Zeile, auf einem sehr niedrigen Handy nur den Namen."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 19,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/stufen-tafel/stufen-tafel.tsx",
+     "zeilen": 281,
+     "url": "/code-bibliothek/code/sektionen/stufen-tafel/stufen-tafel.tsx.html"
+    },
+    {
+     "pfad": "sektionen/stufen-tafel/beispiel.tsx",
+     "zeilen": 27,
+     "url": "/code-bibliothek/code/sektionen/stufen-tafel/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/stufen-tafel-papier-dc27ba08.webp",
+    "kuehl": "/code-bibliothek/bilder/stufen-tafel-kuehl-4f22f341.webp",
+    "sand": "/code-bibliothek/bilder/stufen-tafel-sand-54ef1db4.webp"
+   }
+  },
+  {
+   "name": "tonspur-band",
+   "titel": "Tonspur-Band",
+   "kurz": "Ein ruhiges Band mit einer gezeichneten Tonspur, deren Balken wie bei einer Sprachaufnahme atmen",
+   "rubrik": "band",
+   "rubrikName": "Bänder und Trenner",
+   "schlagworte": [
+    "band",
+    "tonspur",
+    "wellenform",
+    "stimme",
+    "audio",
+    "podcast",
+    "canvas",
+    "bewegung"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, Canvas",
+   "y": 0,
+   "wofuer": "Alles, was mit Stimme zu tun hat: ein Podcast, eine Sprach-App, ein Audiokurs, eine Hörprobe. Die Tonspur zeigt ohne ein einziges Bild, dass es hier etwas zu hören gibt.",
+   "nichtFuer": [
+    "Echte Wiedergabe. Die Balken sind Schmuck und hängen an keiner Tondatei.",
+    "Seiten ohne Bezug zu Stimme oder Ton. Dann wirkt das Band beliebig."
+   ],
+   "einbau": [
+    "`text` und `knopf` dürfen fehlen. Dann ist es ein reiner Trenner mit Überschrift.",
+    "`balken` setzt die Zahl der Balken (Standard 72). Am Handy zeichnet das Band von selbst die Hälfte.",
+    "Die Höhe der Tonspur steht als Klasse an der Zeichenfläche."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/tonspur-band/tonspur-band.tsx",
+     "zeilen": 108,
+     "url": "/code-bibliothek/code/sektionen/tonspur-band/tonspur-band.tsx.html"
+    },
+    {
+     "pfad": "sektionen/tonspur-band/beispiel.tsx",
+     "zeilen": 13,
+     "url": "/code-bibliothek/code/sektionen/tonspur-band/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/tonspur-band-papier-4b620e87.webp",
+    "kuehl": "/code-bibliothek/bilder/tonspur-band-kuehl-3d498362.webp",
+    "sand": "/code-bibliothek/bilder/tonspur-band-sand-baf0a5a3.webp"
+   }
+  },
+  {
+   "name": "viele-werden-eins",
+   "titel": "Viele werden eins",
+   "kurz": "Scroll-Geschichte, in der viele verstreute Karten auf eine einzige zusammenfallen und der Grund von hell nach dunkel wechselt",
+   "rubrik": "film",
+   "rubrikName": "Film und Scroll-Film",
+   "schlagworte": [
+    "scroll-film",
+    "scroll-geschichte",
+    "vorher",
+    "nachher",
+    "werkzeuge",
+    "karten",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 493,
+   "wofuer": "Ein Angebot, das Durcheinander ersetzt: viele Werkzeuge, Listen oder Ansprechpartner werden zu einem. Der Besucher scrollt und sieht es geschehen. Erst füllt sich ein Fenster mit Karten, dann fallen sie in der Mitte zusammen, der Grund wird dunkel, und die eine Karte steht da.",
+   "nichtFuer": [
+    "Die erste Sektion einer Seite. Beim Start wächst sie von der ruhigen Fassung zur langen Strecke, das verschiebt alles darunter.",
+    "Mehr als elf Namen oder lange Namen. Auf einer Karte ist Platz für rund zwölf Buchstaben."
+   ],
+   "einbau": [
+    "`viele` sind die Namen der Karten, `kleinKnopf` steht auf jeder davon.",
+    "`vorher` und `nachher` haben je eine Überschrift und einen Satz. `eins` ist die Karte am Ende.",
+    "Die Strecke ist 340 % der Fensterhöhe lang (Klasse `h-[340svh]`). Länger macht die Geschichte langsamer.",
+    "Die Sektion setzt ihren Grund selbst. Sie braucht keinen Abschnitt außen herum."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 17,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/viele-werden-eins/viele-werden-eins.tsx",
+     "zeilen": 230,
+     "url": "/code-bibliothek/code/sektionen/viele-werden-eins/viele-werden-eins.tsx.html"
+    },
+    {
+     "pfad": "sektionen/viele-werden-eins/beispiel.tsx",
+     "zeilen": 15,
+     "url": "/code-bibliothek/code/sektionen/viele-werden-eins/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/viele-werden-eins-papier-4bea58c1.webp",
+    "kuehl": "/code-bibliothek/bilder/viele-werden-eins-kuehl-89146e1b.webp",
+    "sand": "/code-bibliothek/bilder/viele-werden-eins-sand-d84eb6a2.webp"
+   }
+  },
+  {
+   "name": "wandernder-verlauf",
+   "titel": "Wandernder Farbverlauf",
+   "kurz": "Ein Abschnitt, hinter dessen Text vier weiche Farbflecken auf eigenen Bahnen treiben, wie Licht auf Papier",
+   "rubrik": "hintergrund",
+   "rubrikName": "Hintergründe und Fließbewegungen",
+   "schlagworte": [
+    "hintergrund",
+    "verlauf",
+    "farbe",
+    "aurora",
+    "nordlicht",
+    "fließen",
+    "bewegung",
+    "abschnitt"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Ein Abschnitt mit Stimmung: eine Ankündigung, ein Neuanfang, der Übergang zu einem Angebot. Die Farbe kommt aus dem Stil, darum passt der Verlauf zu jeder Marke.",
+   "nichtFuer": [
+    "Seiten mit vielen bunten Bildern. Der Verlauf braucht ruhige Nachbarn.",
+    "Text direkt auf dem hellsten Fleck in langen Absätzen. Kurze Texte lesen sich gut, lange werden anstrengend."
+   ],
+   "einbau": [
+    "`zeile`, `titel` (ein Text oder zwei Takte), wahlweise `text`, `knopf` und `zweit` mit je `text` und `href`.",
+    "Lage, Farbe, Bahn und Tempo der Flecken stehen oben in `FLECKEN`.",
+    "`hell` setzt den Abschnitt auf den Gegengrund."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/wandernder-verlauf/wandernder-verlauf.tsx",
+     "zeilen": 52,
+     "url": "/code-bibliothek/code/sektionen/wandernder-verlauf/wandernder-verlauf.tsx.html"
+    },
+    {
+     "pfad": "sektionen/wandernder-verlauf/beispiel.tsx",
+     "zeilen": 14,
+     "url": "/code-bibliothek/code/sektionen/wandernder-verlauf/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/wandernder-verlauf-papier-74083641.webp",
+    "kuehl": "/code-bibliothek/bilder/wandernder-verlauf-kuehl-2bfbb76a.webp",
+    "sand": "/code-bibliothek/bilder/wandernder-verlauf-sand-0bcb75df.webp"
+   }
+  },
+  {
+   "name": "wissens-netz",
+   "titel": "Wissens-Netz",
+   "kurz": "Ein Gehirn aus Linien mit einem Netz aus Punkten. Zu jeder Frage leuchten die Fundstellen auf, verbinden sich und stehen als Liste in der Karte darunter",
+   "rubrik": "effekt",
+   "rubrikName": "Animation und Effekte",
+   "schlagworte": [
+    "netz",
+    "wissen",
+    "gehirn",
+    "punkte",
+    "fragen",
+    "fundstellen",
+    "reiter",
+    "svg",
+    "bewegung",
+    "glanzstück"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Ein Angebot, das verstreutes Wissen an einen Ort bringt: eine Ablage, ein Wissensspeicher, ein Assistent, der die eigenen Unterlagen liest. Oben stehen Kopf und Netz nebeneinander, darunter liegt die Karte „Du fragst“. Mit jeder Frage wandert das Licht in eine andere Gegend des Netzes. Dort leuchten die Fundstellen auf, verbinden sich und erscheinen im selben Takt als Liste in der Karte.",
+   "nichtFuer": [
+    "Mehr als fünf Fragen. Jede bekommt einen Streifen im Netz, und die Streifen werden sonst zu schmal.",
+    "Lange Texte in der Karte. Eine Frage hat Platz für rund 60 Zeichen (zwei Zeilen), eine Fundstelle für rund 20.",
+    "Themen, zu denen ein Gehirn als Bild nicht passt. Die Form steht fest in der Datei."
+   ],
+   "einbau": [
+    "`fragen`: je Frage ein `thema` (das Wort auf dem Knopf), die `frage` ohne Anführungszeichen und drei bis vier `fundstellen`. Für jede Fundstelle leuchtet ein Punkt.",
+    "`karte`: die drei Beschriftungen. `fragt` steht über der Frage, `liest` über den Fundstellen, `wahl` nennt Vorleseprogrammen die Knopfreihe.",
+    "`titel` in zwei Takten. Jeder Takt bekommt seine eigene Zeile, der zweite steht in der Akzentfarbe.",
+    "Mit `hell` wechselt der Grund.",
+    "Die Frage wechselt von selbst, bis jemand einen Knopf drückt. Danach bleibt die gewählte Frage stehen.",
+    "Das Tempo steht oben in der Datei: `DAUER` (so lange bleibt eine Frage), `SCHRITT` (von Fundstelle zu Fundstelle), `ANLAUF` und `WECHSEL`.",
+    "Die Form sind die Pfade `TEILE` und `WINDUNGEN`. Das Netz darin rechnet sich die Datei selbst aus (`RASTER`)."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 24,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/wissens-netz/wissens-netz.tsx",
+     "zeilen": 580,
+     "url": "/code-bibliothek/code/sektionen/wissens-netz/wissens-netz.tsx.html"
+    },
+    {
+     "pfad": "sektionen/wissens-netz/beispiel.tsx",
+     "zeilen": 30,
+     "url": "/code-bibliothek/code/sektionen/wissens-netz/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/wissens-netz-papier-6d760b03.webp",
+    "kuehl": "/code-bibliothek/bilder/wissens-netz-kuehl-dd7db2eb.webp",
+    "sand": "/code-bibliothek/bilder/wissens-netz-sand-305974e7.webp"
+   }
+  },
+  {
+   "name": "wort-wuerfel",
+   "titel": "Wort-Würfel",
+   "kurz": "Ein Wort in einer Überschrift dreht sich wie ein Würfel um seine Achse und zeigt das nächste Wort",
+   "rubrik": "effekt",
+   "rubrikName": "Animation und Effekte",
+   "schlagworte": [
+    "überschrift",
+    "wort",
+    "würfel",
+    "3d",
+    "drehen",
+    "text",
+    "wechsel",
+    "bewegung"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, CSS 3D",
+   "y": 0,
+   "wofuer": "Eine Überschrift, die mehrere Dinge sagen will, ohne lang zu werden: was du baust, für wen du arbeitest, wo du hilfst. Das wechselnde Wort hält den Blick.",
+   "nichtFuer": [
+    "Wörter, die man lesen muss, um die Seite zu verstehen. Wer zu spät hinschaut, sieht nur eines.",
+    "Mehr als sechs Wörter. Dann dauert eine Runde zu lange."
+   ],
+   "einbau": [
+    "`vor` steht vor dem Würfel, `nach` dahinter, `woerter` ist die Liste der wechselnden Wörter.",
+    "`takt` ist die Zeit je Wort in Millisekunden, Standard 2200.",
+    "Die Größe kommt aus der Überschrift. Wer sie ändert, ändert `fontSize` am `h2`."
+   ],
+   "format": "element",
+   "fenster": [
+    760,
+    430
+   ],
+   "zipKB": 13,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/wort-wuerfel/wort-wuerfel.tsx",
+     "zeilen": 50,
+     "url": "/code-bibliothek/code/sektionen/wort-wuerfel/wort-wuerfel.tsx.html"
+    },
+    {
+     "pfad": "sektionen/wort-wuerfel/beispiel.tsx",
+     "zeilen": 16,
+     "url": "/code-bibliothek/code/sektionen/wort-wuerfel/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/wort-wuerfel-papier-13dcc54c.webp",
+    "kuehl": "/code-bibliothek/bilder/wort-wuerfel-kuehl-f11ac552.webp",
+    "sand": "/code-bibliothek/bilder/wort-wuerfel-sand-9ce53210.webp"
+   }
+  },
+  {
+   "name": "zwei-kreise",
+   "titel": "Zwei Kreise, eine Schnittmenge",
+   "kurz": "Zwei Kreise zeichnen sich, schieben sich zusammen und zeigen in der Mitte, was beide gemeinsam haben",
+   "rubrik": "vergleich",
+   "rubrikName": "Vergleich und Vorher-Nachher",
+   "schlagworte": [
+    "vergleich",
+    "kreise",
+    "schnittmenge",
+    "auswahl",
+    "kriterien",
+    "passung",
+    "svg",
+    "bewegung"
+   ],
+   "bewegt": true,
+   "technik": "React 19, Tailwind 4, SVG",
+   "y": 0,
+   "wofuer": "Eine Auswahl nach zwei Maßstäben: Zahlen und Gefühl, Können und Haltung, Preis und Nähe. Links der Text, rechts das Bild dazu. In der Mitte steht das eine Wort, um das es geht.",
+   "nichtFuer": [
+    "Mehr als drei Punkte je Kreis oder lange Wörter. Je Zeile passen rund zwölf Buchstaben.",
+    "Drei und mehr Kreise."
+   ],
+   "einbau": [
+    "Je Kreis ein `titel` und genau drei `punkte`. `mitte` hat das Wort und eine kurze Zeile darunter.",
+    "Der Abschnitt ist von Haus aus hell. Mit `hell={false}` steht er auf dunklem Grund.",
+    "Die Beschreibung für Vorleseprogramme entsteht von selbst aus den Texten."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/zwei-kreise/zwei-kreise.tsx",
+     "zeilen": 104,
+     "url": "/code-bibliothek/code/sektionen/zwei-kreise/zwei-kreise.tsx.html"
+    },
+    {
+     "pfad": "sektionen/zwei-kreise/beispiel.tsx",
+     "zeilen": 15,
+     "url": "/code-bibliothek/code/sektionen/zwei-kreise/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/zwei-kreise-papier-fec0699f.webp",
+    "kuehl": "/code-bibliothek/bilder/zwei-kreise-kuehl-ff82ed92.webp",
+    "sand": "/code-bibliothek/bilder/zwei-kreise-sand-cfacd7ca.webp"
+   }
+  },
+  {
+   "name": "angebots-karten",
+   "titel": "Angebots-Karten nebeneinander",
+   "kurz": "Zwei oder drei Angebote nebeneinander mit Nutzen, Eckdaten, Preis und Knopf, eines hervorgehoben",
+   "rubrik": "angebot",
+   "rubrikName": "Angebot und Preise",
+   "schlagworte": [
+    "angebot",
+    "preise",
+    "karten",
+    "kurs",
+    "buchen",
+    "pakete"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Zwei oder drei buchbare Angebote auf einen Blick. Jedes hat eine kurze Zeile, Namen, einen Satz, drei Punkte, Preis und Knopf. Eines darf mit `hervor` auffallen.",
+   "nichtFuer": [
+    "Mehr als drei Angebote. Dann lieber eine Tabelle oder eine eigene Seite.",
+    "Lange Leistungslisten. Drei Punkte je Karte, einzeilig."
+   ],
+   "einbau": [
+    "Preise und Termine an EINER Stelle im Projekt pflegen und hier nur einsetzen.",
+    "`schluss` für den dritten Weg, zum Beispiel für Teams."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/angebots-karten/angebots-karten.tsx",
+     "zeilen": 91,
+     "url": "/code-bibliothek/code/sektionen/angebots-karten/angebots-karten.tsx.html"
+    },
+    {
+     "pfad": "sektionen/angebots-karten/beispiel.tsx",
+     "zeilen": 34,
+     "url": "/code-bibliothek/code/sektionen/angebots-karten/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/angebots-karten-papier-4f476b53.webp",
+    "kuehl": "/code-bibliothek/bilder/angebots-karten-kuehl-3b39646f.webp",
+    "sand": "/code-bibliothek/bilder/angebots-karten-sand-65116944.webp"
+   }
+  },
+  {
+   "name": "dreh-karten-treppe",
+   "titel": "Dreh-Karten als Treppe",
+   "kurz": "Zwei bis vier Stufen oder Leistungen als Karten zum Umdrehen, die Schrift bleibt scharf",
+   "rubrik": "ablauf",
+   "rubrikName": "Ablauf und Stufen",
+   "schlagworte": [
+    "stufen",
+    "karten",
+    "drehen",
+    "umdrehen",
+    "treppe",
+    "leistungen",
+    "einstieg"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Zwei bis vier Stufen, Pakete oder Leistungen. Vorn steht, woran man seine Stufe erkennt. Hinten steht der nächste Schritt mit dem Weg dorthin. Am Laptop steigen die Karten nach rechts an.",
+   "nichtFuer": [
+    "Mehr als vier Karten.",
+    "Lange Texte. Beide Seiten sind gleich hoch, zwei bis drei Zeilen je Seite."
+   ],
+   "einbau": [
+    "`kennung` ist das Wort vor der Zahl, zum Beispiel „Stufe“ oder „Schritt“.",
+    "`textMaus` sehen nur Besucher mit Maus, zum Beispiel den Hinweis aufs Darüberfahren."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 15,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/dreh-karten-treppe/dreh-karten-treppe.tsx",
+     "zeilen": 111,
+     "url": "/code-bibliothek/code/sektionen/dreh-karten-treppe/dreh-karten-treppe.tsx.html"
+    },
+    {
+     "pfad": "sektionen/dreh-karten-treppe/beispiel.tsx",
+     "zeilen": 40,
+     "url": "/code-bibliothek/code/sektionen/dreh-karten-treppe/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/dreh-karten-treppe-papier-3e19f85a.webp",
+    "kuehl": "/code-bibliothek/bilder/dreh-karten-treppe-kuehl-7ff110b4.webp",
+    "sand": "/code-bibliothek/bilder/dreh-karten-treppe-sand-77c84a86.webp"
+   }
+  },
+  {
+   "name": "fragen-zwei-spalten",
+   "titel": "Fragen in zwei Spalten",
+   "kurz": "Fragen und Antworten in zwei Spalten, ohne JavaScript, mit Angaben für Google und KI-Systeme",
+   "rubrik": "fragen",
+   "rubrikName": "Fragen und Antworten",
+   "schlagworte": [
+    "fragen",
+    "faq",
+    "antworten",
+    "schema",
+    "akkordeon",
+    "details"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Sechs bis zwölf Fragen mit kurzen Antworten. Am Laptop in zwei Spalten, alle zugeklappt: So passt der Abschnitt in ein Fenster.",
+   "nichtFuer": [
+    "Mehr als zwölf Fragen. Dann den Themen-Wähler nehmen.",
+    "Lange Antworten. Zwei bis drei Sätze, sonst gehört es in einen Artikel."
+   ],
+   "einbau": [
+    "`fragen` als Liste aus Frage und Antwort. Ein Zeilenumbruch in der Antwort wird als neue Zeile gezeigt.",
+    "Stehen die Fragen schon in den Angaben der Seite (FAQPage), `angaben={false}` setzen."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/fragen-zwei-spalten/fragen-zwei-spalten.tsx",
+     "zeilen": 64,
+     "url": "/code-bibliothek/code/sektionen/fragen-zwei-spalten/fragen-zwei-spalten.tsx.html"
+    },
+    {
+     "pfad": "sektionen/fragen-zwei-spalten/beispiel.tsx",
+     "zeilen": 21,
+     "url": "/code-bibliothek/code/sektionen/fragen-zwei-spalten/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/fragen-zwei-spalten-papier-6503043a.webp",
+    "kuehl": "/code-bibliothek/bilder/fragen-zwei-spalten-kuehl-3141d310.webp",
+    "sand": "/code-bibliothek/bilder/fragen-zwei-spalten-sand-356b28e2.webp"
+   }
+  },
+  {
+   "name": "fuer-wen",
+   "titel": "Für wen und für wen noch nicht",
+   "kurz": "Zwei Karten, die ehrlich sortieren: links für wen es passt, rechts für wen es zu früh ist",
+   "rubrik": "zielgruppe",
+   "rubrikName": "Für wen es passt",
+   "schlagworte": [
+    "zielgruppe",
+    "fuer-wen",
+    "passt",
+    "filter",
+    "qualifizieren"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Hilft dem Besucher zu entscheiden, ob das Angebot zu ihm passt. Links die auffällige Karte mit Knopf, rechts leiser der Filter mit einem anderen ersten Schritt.",
+   "nichtFuer": [
+    "Angebote für alle. Der Abschnitt lebt davon, dass du klar aussortierst."
+   ],
+   "einbau": [
+    "Beide Listen gleich lang halten, je vier bis fünf Punkte.",
+    "`ausweg` zeigt den besseren ersten Schritt für alle, die noch nicht passen."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/fuer-wen/fuer-wen.tsx",
+     "zeilen": 81,
+     "url": "/code-bibliothek/code/sektionen/fuer-wen/fuer-wen.tsx.html"
+    },
+    {
+     "pfad": "sektionen/fuer-wen/beispiel.tsx",
+     "zeilen": 35,
+     "url": "/code-bibliothek/code/sektionen/fuer-wen/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/fuer-wen-papier-9d706cba.webp",
+    "kuehl": "/code-bibliothek/bilder/fuer-wen-kuehl-737490a9.webp",
+    "sand": "/code-bibliothek/bilder/fuer-wen-sand-1f1ffcb1.webp"
+   }
+  },
+  {
+   "name": "handy-leiste",
+   "titel": "Handy-Leiste mit Knopf",
+   "kurz": "Leiste am unteren Rand, nur am Handy, erscheint sobald der Knopf im Kopf aus dem Bild ist",
+   "rubrik": "aufruf",
+   "rubrikName": "Aufruf und Leisten",
+   "schlagworte": [
+    "leiste",
+    "handy",
+    "knopf",
+    "unten",
+    "fest",
+    "ziel"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Lange Seiten mit einem Hauptziel. Am Handy bleibt der Weg zum Ziel immer in Reichweite des Daumens.",
+   "nichtFuer": [
+    "Seiten mit mehreren gleich wichtigen Zielen.",
+    "Den Laptop. Dort ist sie unsichtbar."
+   ],
+   "einbau": [
+    "`abId`: Kennung des Knopfs im Kopf. Die Leiste erscheint, sobald er aus dem Bild ist.",
+    "`ausIds`: Bereiche, bei denen sie verschwindet, meist das Ziel des Knopfs.",
+    "`endeId`: ab hier bleibt sie weg, meist der Schluss oder der Fuß der Seite."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/handy-leiste/handy-leiste.tsx",
+     "zeilen": 69,
+     "url": "/code-bibliothek/code/sektionen/handy-leiste/handy-leiste.tsx.html"
+    },
+    {
+     "pfad": "sektionen/handy-leiste/beispiel.tsx",
+     "zeilen": 30,
+     "url": "/code-bibliothek/code/sektionen/handy-leiste/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/handy-leiste-papier-131fc5af.webp",
+    "kuehl": "/code-bibliothek/bilder/handy-leiste-kuehl-4af2c58d.webp",
+    "sand": "/code-bibliothek/bilder/handy-leiste-sand-754c9e66.webp"
+   }
+  },
+  {
+   "name": "heute-und-danach",
+   "titel": "Heute und Danach",
+   "kurz": "Einige Zeilen, links der Alltag heute, rechts groß der Alltag danach",
+   "rubrik": "vergleich",
+   "rubrikName": "Vergleich und Vorher-Nachher",
+   "schlagworte": [
+    "vorher",
+    "nachher",
+    "heute",
+    "danach",
+    "nutzen",
+    "veraenderung"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Zeigt in drei bis sechs Zeilen, was sich für den Kunden ändert. Links klein der Alltag heute, rechts groß der Alltag danach.",
+   "nichtFuer": [
+    "Mehr als sechs Zeilen. Dann passt der Abschnitt nicht mehr ins Fenster.",
+    "Vergleiche mit Zahlen. Dafür ist eine Tabelle besser."
+   ],
+   "einbau": [
+    "`danachTitel` nennt den Zeitpunkt, zum Beispiel „Nach den ersten vier Wochen“."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/heute-und-danach/heute-und-danach.tsx",
+     "zeilen": 69,
+     "url": "/code-bibliothek/code/sektionen/heute-und-danach/heute-und-danach.tsx.html"
+    },
+    {
+     "pfad": "sektionen/heute-und-danach/beispiel.tsx",
+     "zeilen": 19,
+     "url": "/code-bibliothek/code/sektionen/heute-und-danach/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/heute-und-danach-papier-a3bf81bb.webp",
+    "kuehl": "/code-bibliothek/bilder/heute-und-danach-kuehl-5c4b3c12.webp",
+    "sand": "/code-bibliothek/bilder/heute-und-danach-sand-ac7b06cc.webp"
+   }
+  },
+  {
+   "name": "kopf-zwei-takt",
+   "titel": "Kopf mit Zwei-Takt-Überschrift",
+   "kurz": "Erster Blick einer Seite: Überschrift in zwei Takten, ein Satz, zwei Knöpfe, passt in ein Fenster",
+   "rubrik": "kopf",
+   "rubrikName": "Kopf (Hero)",
+   "schlagworte": [
+    "kopf",
+    "hero",
+    "einstieg",
+    "ueberschrift",
+    "zwei-takt",
+    "knoepfe"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Der erste Blick einer Seite. Erster Takt: was du anbietest. Zweiter Takt (in der Akzentfarbe): was es bringt. Darunter ein Satz und zwei Knöpfe.",
+   "nichtFuer": [
+    "Seiten, deren Hauptsache ein Film oder ein großes Bild ist. Dafür gibt es `hintergrund`, der Text bleibt aber die Hauptsache.",
+    "Unterseiten, die sofort Inhalt zeigen sollen."
+   ],
+   "einbau": [
+    "`titel` als zwei Texte übergeben. Ein einzelner Text bleibt einfarbig.",
+    "`knopfId` setzen, wenn die Handy-Leiste dazukommt.",
+    "Liegt eine feste Kopfzeile über der Seite, bleibt der Kopf durch seinen Innenabstand frei. Bei hohen Kopfzeilen prüfen."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/kopf-zwei-takt/kopf-zwei-takt.tsx",
+     "zeilen": 69,
+     "url": "/code-bibliothek/code/sektionen/kopf-zwei-takt/kopf-zwei-takt.tsx.html"
+    },
+    {
+     "pfad": "sektionen/kopf-zwei-takt/beispiel.tsx",
+     "zeilen": 15,
+     "url": "/code-bibliothek/code/sektionen/kopf-zwei-takt/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/kopf-zwei-takt-papier-e566aa8b.webp",
+    "kuehl": "/code-bibliothek/bilder/kopf-zwei-takt-kuehl-3cd53959.webp",
+    "sand": "/code-bibliothek/bilder/kopf-zwei-takt-sand-19f6ac79.webp"
+   }
+  },
+  {
+   "name": "themen-waehler",
+   "titel": "Themen-Wähler",
+   "kurz": "Viele Punkte nach Themen sortiert, am Laptop Knöpfe links und Feld rechts, am Handy ein Akkordeon ohne Sprung",
+   "rubrik": "fragen",
+   "rubrikName": "Fragen und Antworten",
+   "schlagworte": [
+    "themen",
+    "auswahl",
+    "akkordeon",
+    "tabs",
+    "fragen",
+    "katalog",
+    "inhalte"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Viele gleichartige Punkte, die niemand untereinander lesen will: ein Fragenkatalog, die Inhalte eines Kurses, Leistungen nach Bereich. Ab etwa 20 Punkten.",
+   "nichtFuer": [
+    "Weniger als zwölf Punkte. Dann reichen die Fragen in zwei Spalten.",
+    "Fragen mit Antworten. Hier stehen nur die Punkte."
+   ],
+   "einbau": [
+    "`punktZeile` steht mit der Anzahl über jeder Liste, zum Beispiel „Fragen zum Thema“.",
+    "Themen-Titel kurz halten, ein bis zwei Wörter."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 15,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/themen-waehler/themen-waehler.tsx",
+     "zeilen": 108,
+     "url": "/code-bibliothek/code/sektionen/themen-waehler/themen-waehler.tsx.html"
+    },
+    {
+     "pfad": "sektionen/themen-waehler/beispiel.tsx",
+     "zeilen": 21,
+     "url": "/code-bibliothek/code/sektionen/themen-waehler/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/themen-waehler-papier-9c9dc025.webp",
+    "kuehl": "/code-bibliothek/bilder/themen-waehler-kuehl-88f17c28.webp",
+    "sand": "/code-bibliothek/bilder/themen-waehler-sand-772832c7.webp"
+   }
+  },
+  {
+   "name": "werkzeug-karte",
+   "titel": "Werkzeug-Karte aus einer Datenzeile",
+   "kurz": "Je Werkzeug oder Download eine breite Karte mit Bild, Nutzen, Eckdaten und zwei Wegen, gebaut aus einer Liste",
+   "rubrik": "karten",
+   "rubrikName": "Karten und Kataloge",
+   "schlagworte": [
+    "werkzeug",
+    "karte",
+    "katalog",
+    "download",
+    "open-source",
+    "liste",
+    "schema"
+   ],
+   "bewegt": false,
+   "technik": "React 19, Tailwind 4",
+   "y": 0,
+   "wofuer": "Werkzeuge, Downloads oder Produkte, die nach und nach mehr werden. Ein neuer Eintrag in der Liste ergibt eine neue Karte.",
+   "nichtFuer": [
+    "Viele kleine Einträge. Ab etwa sechs lieber ein Raster."
+   ],
+   "einbau": [
+    "Die Liste der Werkzeuge an EINER Stelle im Projekt pflegen. Karten und Angaben für Suchmaschinen (`werkzeugAngaben`) bauen sich daraus.",
+    "Bild im Format 16 zu 10. Ohne Bild steht der Anfangsbuchstabe auf einer Fläche."
+   ],
+   "format": "sektion",
+   "fenster": [
+    1147,
+    650
+   ],
+   "zipKB": 14,
+   "pakete": [],
+   "dateien": [
+    {
+     "pfad": "sektionen/werkzeug-karte/werkzeug-karte.tsx",
+     "zeilen": 115,
+     "url": "/code-bibliothek/code/sektionen/werkzeug-karte/werkzeug-karte.tsx.html"
+    },
+    {
+     "pfad": "sektionen/werkzeug-karte/beispiel.tsx",
+     "zeilen": 25,
+     "url": "/code-bibliothek/code/sektionen/werkzeug-karte/beispiel.tsx.html"
+    }
+   ],
+   "bilder": {
+    "papier": "/code-bibliothek/bilder/werkzeug-karte-papier-dda7fee3.webp",
+    "kuehl": "/code-bibliothek/bilder/werkzeug-karte-kuehl-266acd27.webp",
+    "sand": "/code-bibliothek/bilder/werkzeug-karte-sand-69308e1b.webp"
+   }
+  }
+ ]
+}

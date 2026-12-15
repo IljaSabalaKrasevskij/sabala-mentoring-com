@@ -1,0 +1,26 @@
+<span class="cb-k">import</span> <span class="cb-nx">StufenTafel</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./stufen-tafel&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">StufenTafel</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Jede Anfrage im Blick&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Eine Anfrage. Fünf Stufen.&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Ein Auftrag.&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-s">&quot;Jede Anfrage ist eine Karte. Du siehst, wie sie Stufe für Stufe zum Auftrag wird.&quot;</span>
+      <span class="cb-na">spalten</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Anfrage&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Gespräch&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Termin&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Angebot&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Auftrag&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">karten</span><span class="cb-o">=</span><span class="cb-p">{[</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma B&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">1</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma C&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">1</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma D&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">2</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma E&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">2</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma F&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">2</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma G&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">3</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma H&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">3</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma I&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">4</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma J&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">5</span> <span class="cb-p">},</span>
+        <span class="cb-p">{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma K&quot;</span><span class="cb-p">,</span> <span class="cb-nx">spalte</span><span class="cb-o">:</span> <span class="cb-kt">5</span> <span class="cb-p">},</span>
+      <span class="cb-p">]}</span>
+      <span class="cb-na">held</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">name</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Firma A&quot;</span><span class="cb-p">,</span> <span class="cb-nx">zeilen</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Neu seit Montag&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Wert 4.800 €&quot;</span><span class="cb-p">]</span> <span class="cb-p">}}</span>
+      <span class="cb-na">jubel</span><span class="cb-o">=</span><span class="cb-s">&quot;Auftrag!&quot;</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

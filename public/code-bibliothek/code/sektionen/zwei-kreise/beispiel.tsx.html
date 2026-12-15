@@ -1,0 +1,14 @@
+<span class="cb-k">import</span> <span class="cb-nx">ZweiKreise</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;./zwei-kreise&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">Demo</span><span class="cb-p">()</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">ZweiKreise</span>
+      <span class="cb-na">zeile</span><span class="cb-o">=</span><span class="cb-s">&quot;Unsere Auswahl&quot;</span>
+      <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{[</span><span class="cb-s2">&quot;Passend nach Zahlen.&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Und nach Gefühl.&quot;</span><span class="cb-p">]}</span>
+      <span class="cb-na">text</span><span class="cb-o">=</span><span class="cb-s">&quot;Zwei Seiten müssen stimmen, bevor du etwas empfiehlst. Links steht, was sich messen lässt. Rechts steht, was man nur im Gespräch merkt.&quot;</span>
+      <span class="cb-na">links</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Zahlen&quot;</span><span class="cb-p">,</span> <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Erfahrung&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Branche&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Größe&quot;</span><span class="cb-p">]</span> <span class="cb-p">}}</span>
+      <span class="cb-na">rechts</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Gefühl&quot;</span><span class="cb-p">,</span> <span class="cb-nx">punkte</span><span class="cb-o">:</span> <span class="cb-p">[</span><span class="cb-s2">&quot;Werte&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Tempo&quot;</span><span class="cb-p">,</span> <span class="cb-s2">&quot;Stil&quot;</span><span class="cb-p">]</span> <span class="cb-p">}}</span>
+      <span class="cb-na">mitte</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">wort</span><span class="cb-o">:</span> <span class="cb-s2">&quot;Passt&quot;</span><span class="cb-p">,</span> <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-s2">&quot;beide Ja&quot;</span> <span class="cb-p">}}</span>
+    <span class="cb-p">/&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>

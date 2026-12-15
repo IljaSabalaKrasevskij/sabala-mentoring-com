@@ -1,0 +1,68 @@
+<span class="cb-k">import</span> <span class="cb-p">{</span> <span class="cb-nx">Knopf</span><span class="cb-p">,</span> <span class="cb-nx">TitelText</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Titel</span><span class="cb-p">,</span> <span class="cb-kr">type</span> <span class="cb-nx">Weg</span> <span class="cb-p">}</span> <span class="cb-kr">from</span> <span class="cb-s2">&quot;../_teile/teile&quot;</span><span class="cb-p">;</span>
+
+<span class="cb-cm">/* Kopf einer Seite: kurze Zeile, Überschrift in zwei Takten, ein Satz, zwei Knöpfe.</span>
+<span class="cb-cm">   Der Kopf ist mindestens so hoch wie das Fenster und wächst mit dem Inhalt. Er hat nie eine feste Höhe:</span>
+<span class="cb-cm">   Bei vergrößerter Schrift oder flachem Fenster würde sonst die Unterkante abgeschnitten.</span>
+<span class="cb-cm">   Der Text steht fertig im HTML. Zeile, Satz und Knöpfe steigen per CSS ein. Die Überschrift nicht:</span>
+<span class="cb-cm">   Sie ist der größte Inhalt der Seite und soll sofort gemalt werden.</span>
+<span class="cb-cm">   `hintergrund` nimmt ein Bild, einen Film oder eine Zeichnung des Projekts auf. Ohne ihn liegt ein Lichtfeld dahinter. */</span>
+
+<span class="cb-kd">const</span> <span class="cb-nx">EIN</span> <span class="cb-o">=</span> <span class="cb-p">(</span><span class="cb-nx">s</span><span class="cb-o">:</span> <span class="cb-kt">number</span><span class="cb-p">)</span> <span class="cb-p">=&gt;</span> <span class="cb-p">({</span> <span class="cb-s2">&quot;--s-d&quot;</span><span class="cb-o">:</span> <span class="cb-sb">`</span><span class="cb-si">${</span><span class="cb-nx">s</span><span class="cb-si">}</span><span class="cb-sb">s`</span> <span class="cb-p">})</span> <span class="cb-kr">as</span> <span class="cb-nx">React</span><span class="cb-p">.</span><span class="cb-nx">CSSProperties</span><span class="cb-p">;</span>
+
+<span class="cb-k">export</span> <span class="cb-k">default</span> <span class="cb-kd">function</span> <span class="cb-nx">KopfZweiTakt</span><span class="cb-p">({</span>
+  <span class="cb-nx">zeile</span><span class="cb-p">,</span>
+  <span class="cb-nx">schild</span><span class="cb-p">,</span>
+  <span class="cb-nx">titel</span><span class="cb-p">,</span>
+  <span class="cb-nx">text</span><span class="cb-p">,</span>
+  <span class="cb-nx">knopf</span><span class="cb-p">,</span>
+  <span class="cb-nx">zweit</span><span class="cb-p">,</span>
+  <span class="cb-nx">knopfId</span><span class="cb-p">,</span>
+  <span class="cb-nx">hintergrund</span><span class="cb-p">,</span>
+  <span class="cb-nx">hell</span> <span class="cb-o">=</span> <span class="cb-kc">false</span><span class="cb-p">,</span>
+<span class="cb-p">}</span><span class="cb-o">:</span> <span class="cb-p">{</span>
+  <span class="cb-nx">zeile</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Kleines Schild unter der Zeile, z. B. ein Format oder ein Ort. */</span>
+  <span class="cb-nx">schild?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">titel</span><span class="cb-o">:</span> <span class="cb-kt">Titel</span><span class="cb-p">;</span>
+  <span class="cb-nx">text</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">knopf</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span><span class="cb-p">;</span>
+  <span class="cb-nx">zweit?</span><span class="cb-o">:</span> <span class="cb-kt">Weg</span><span class="cb-p">;</span>
+  <span class="cb-cm">/* Kennung des Hauptknopfs. Die Handy-Leiste zeigt sich, sobald er aus dem Bild ist. */</span>
+  <span class="cb-nx">knopfId?</span><span class="cb-o">:</span> <span class="cb-kt">string</span><span class="cb-p">;</span>
+  <span class="cb-nx">hintergrund?</span><span class="cb-o">:</span> <span class="cb-kt">React.ReactNode</span><span class="cb-p">;</span>
+  <span class="cb-nx">hell?</span><span class="cb-o">:</span> <span class="cb-kt">boolean</span><span class="cb-p">;</span>
+<span class="cb-p">})</span> <span class="cb-p">{</span>
+  <span class="cb-k">return</span> <span class="cb-p">(</span>
+    <span class="cb-p">&lt;</span><span class="cb-nt">section</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-sb">`</span><span class="cb-si">${</span><span class="cb-nx">hell</span> <span class="cb-o">?</span> <span class="cb-s2">&quot;s-hell&quot;</span> <span class="cb-o">:</span> <span class="cb-s2">&quot;s-dunkel&quot;</span><span class="cb-si">}</span><span class="cb-sb"> relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-g-grund px-6 py-[10vh] text-center font-s-text text-g-text`</span><span class="cb-p">}&gt;</span>
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">aria</span><span class="cb-err">-</span><span class="cb-na">hidden</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;absolute inset-0 -z-10&quot;</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">{</span><span class="cb-nx">hintergrund</span> <span class="cb-o">??</span> <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_42%,color-mix(in_srgb,var(--s-akzent)_28%,transparent),transparent_70%)]&quot;</span> <span class="cb-p">/&gt;}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;s-steig font-s-zeile text-[12.5px] uppercase tracking-[0.26em] text-g-akzent&quot;</span><span class="cb-p">&gt;{</span><span class="cb-nx">zeile</span><span class="cb-p">}&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">{</span><span class="cb-nx">schild</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">(</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;s-steig mt-3 rounded-full border border-g-linie bg-g-flaeche px-3.5 py-1.5 font-s-zeile text-[12.5px] uppercase tracking-[0.14em] text-g-leise&quot;</span> <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">EIN</span><span class="cb-p">(</span><span class="cb-mf">0.05</span><span class="cb-p">)}&gt;</span>
+          <span class="cb-p">{</span><span class="cb-nx">schild</span><span class="cb-p">}</span>
+        <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+      <span class="cb-p">)}</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">h1</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;mt-5 max-w-[860px] text-balance font-s-titel&quot;</span> <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{{</span> <span class="cb-nx">fontSize</span><span class="cb-o">:</span> <span class="cb-s2">&quot;clamp(2.4rem, 5.2vw, 4.6rem)&quot;</span><span class="cb-p">,</span> <span class="cb-nx">lineHeight</span><span class="cb-o">:</span> <span class="cb-kt">1.05</span> <span class="cb-p">}}&gt;</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">TitelText</span> <span class="cb-na">titel</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">titel</span><span class="cb-p">}</span> <span class="cb-p">/&gt;</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">h1</span><span class="cb-p">&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">p</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;s-steig mt-5 max-w-xl text-pretty text-[1.06rem] leading-relaxed text-g-leise lap:text-[1.12rem]&quot;</span> <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">EIN</span><span class="cb-p">(</span><span class="cb-mf">0.12</span><span class="cb-p">)}&gt;</span>
+        <span class="cb-p">{</span><span class="cb-nx">text</span><span class="cb-p">}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">p</span><span class="cb-p">&gt;</span>
+
+      <span class="cb-p">&lt;</span><span class="cb-nt">div</span> <span class="cb-na">className</span><span class="cb-o">=</span><span class="cb-s">&quot;s-steig mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row&quot;</span> <span class="cb-na">style</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">EIN</span><span class="cb-p">(</span><span class="cb-mf">0.18</span><span class="cb-p">)}&gt;</span>
+        <span class="cb-p">&lt;</span><span class="cb-nt">Knopf</span> <span class="cb-na">id</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">knopfId</span><span class="cb-p">}</span> <span class="cb-na">href</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">knopf</span><span class="cb-p">.</span><span class="cb-nx">href</span><span class="cb-p">}&gt;</span>
+          <span class="cb-p">{</span><span class="cb-nx">knopf</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}</span>
+        <span class="cb-p">&lt;/</span><span class="cb-nt">Knopf</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">{</span><span class="cb-nx">zweit</span> <span class="cb-o">&amp;&amp;</span> <span class="cb-p">(</span>
+          <span class="cb-p">&lt;</span><span class="cb-nt">Knopf</span> <span class="cb-na">zweit</span> <span class="cb-na">href</span><span class="cb-o">=</span><span class="cb-p">{</span><span class="cb-nx">zweit</span><span class="cb-p">.</span><span class="cb-nx">href</span><span class="cb-p">}&gt;</span>
+            <span class="cb-p">{</span><span class="cb-nx">zweit</span><span class="cb-p">.</span><span class="cb-nx">text</span><span class="cb-p">}</span>
+          <span class="cb-p">&lt;/</span><span class="cb-nt">Knopf</span><span class="cb-p">&gt;</span>
+        <span class="cb-p">)}</span>
+      <span class="cb-p">&lt;/</span><span class="cb-nt">div</span><span class="cb-p">&gt;</span>
+    <span class="cb-p">&lt;/</span><span class="cb-nt">section</span><span class="cb-p">&gt;</span>
+  <span class="cb-p">);</span>
+<span class="cb-p">}</span>
