@@ -1,7 +1,7 @@
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import Image from "next/image";
 import Link from "next/link";
-import { Download, Wallet, Laptop, Gauge, Terminal, AppWindow, Globe, Mail, Brain, Share2, Presentation, Sparkles, ArrowRight, Puzzle } from "lucide-react";
+import { Download, Wallet, Laptop, Gauge, Terminal, AppWindow, Globe, Mail, Brain, Share2, Presentation, Sparkles, ArrowRight, Puzzle, Plug } from "lucide-react";
 import { CountUp } from "@/components/blog/CountUp";
 import { dropCapClass, GoldDivider, PullQuote } from "@/components/blog/BlogProse";
 import AcademyNewsletter from "@/components/akademie/AcademyNewsletter";
@@ -48,6 +48,7 @@ const start = [
   { href: "/blog/vibe-coding", icon: Sparkles, t: "Wie geht Vibe Coding?", d: "Schritt für Schritt mit Planmodus, Skills und Prüfung, dazu was Studien sagen." },
   { href: "/blog/claude-code-weniger-code-ponytail", icon: Gauge, t: "Wie komme ich weiter, bevor das Limit kommt?", d: "Ein kostenloses Plugin, das Claude weniger Code schreiben lässt." },
   { href: "/blog/claude-code-skills", icon: Puzzle, t: "Welche Skills lohnen sich?", d: "Was Skills sind, wie du sie installierst und zehn kostenlose für den Anfang." },
+  { href: "/blog/claude-code-plugins-mcp-hooks", icon: Plug, t: "Was sind Plugins, MCP und Hooks?", d: "Wie du Claude Code mit anderen Programmen verbindest und dabei sicher bleibst." },
 ];
 
 const vergleich = [
