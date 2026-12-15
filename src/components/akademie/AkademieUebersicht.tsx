@@ -159,9 +159,9 @@ function Termine({ sparringTermin }: { sparringTermin: string }) {
     </div></section>
     {/* Umfrage an der Stelle des abgesagten Workshops (Ilja, 15.12.2026). Verschwindet mit dem Ende der Umfrage. */}
     {umfrage && <section id="umfrage" className="ak-saison-abschnitt" aria-labelledby="ak-umfrage-titel"><div className="ak-innen ak-saison">
-      <div className="ak-saison-bild" style={{ aspectRatio: "4 / 5", maxWidth: 440 }}><Image src={UMFRAGE.bilder.start} alt="Ilja Krasevskij" fill sizes="(max-width: 900px) 100vw, 440px" style={{ objectPosition: "50% 22%" }} /><span>Gewinnspiel bis 17.1.2027</span></div>
+      <div className="ak-saison-bild" style={{ aspectRatio: "4 / 5", width: "100%", maxWidth: 440, justifySelf: "center" }}><Image src={UMFRAGE.bilder.start} alt="Ilja Krasevskij" fill sizes="(max-width: 900px) 100vw, 440px" style={{ objectPosition: "50% 22%" }} /><span>Gewinnspiel bis 17.1.2027</span></div>
       <div className="ak-saison-text"><p className="ak-kicker">Umfrage · rund 5 Minuten</p><h2 id="ak-umfrage-titel">Gewinne einen Gutschein<br /><em>für die KI-Akademie.</em></h2><p>Erzähl mir, wie du KI im Business nutzt und was du 2027 lernen willst. Unter allen, die mitmachen, verlose ich drei Gutscheine, einlösbar in allen meinen KI-Trainings.</p>
-        <ol className="mt-7 flex items-end gap-8">{UMFRAGE.gewinnspiel.preise.map((wert, i) => <li key={wert} className="grid gap-1"><b className="font-serif font-normal leading-none" style={{ fontSize: i ? 34 : 46, color: "var(--ak-gold)" }}>{wert} €</b><span className="text-[16px]" style={{ color: "var(--ak-muted)" }}>{i + 1}. Preis</span></li>)}</ol>
+        <ol className="flex items-end gap-8" style={{ marginTop: 30 }}>{UMFRAGE.gewinnspiel.preise.map((wert, i) => <li key={wert} className="grid gap-1"><b className="font-serif font-normal leading-none" style={{ fontSize: i ? 34 : 46, color: "var(--ak-gold)" }}>{wert} €</b><span className="text-[16px]" style={{ color: "var(--ak-muted)" }}>{i + 1}. Preis</span></li>)}</ol>
         <Knopf href="/umfrage?von=akademie">Zur Umfrage</Knopf></div>
     </div></section>}
   </>;
