@@ -95,11 +95,11 @@ const regeln = [
 
 // Reihenfolge aus der Doku „Claude Code erweitern“, Abschnitt zum schrittweisen Aufbau.
 const treppe = [
-  { wenn: "Claude macht dieselbe Sache zweimal falsch", dann: "eine Regel in der CLAUDE.md" },
-  { wenn: "Du tippst immer wieder denselben Auftrag", dann: "einen Skill" },
-  { wenn: "Du kopierst Daten aus einem Programm, das Claude nicht sieht", dann: "einen MCP-Server" },
-  { wenn: "Etwas soll jedes Mal passieren, ohne dass du fragst", dann: "einen Hook" },
-  { wenn: "Ein zweites Projekt braucht dasselbe", dann: "ein Plugin" },
+  { wenn: "Wenn Claude dieselbe Sache zweimal falsch macht", dann: "eine Regel in der CLAUDE.md" },
+  { wenn: "Wenn du immer wieder denselben Auftrag tippst", dann: "einen Skill" },
+  { wenn: "Wenn du Daten aus einem Programm kopierst, das Claude nicht sieht", dann: "einen MCP-Server" },
+  { wenn: "Wenn etwas jedes Mal passieren soll, ohne dass du fragst", dann: "einen Hook" },
+  { wenn: "Wenn ein zweites Projekt dasselbe braucht", dann: "ein Plugin" },
 ];
 
 const quellen = [
@@ -495,7 +495,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
         <div className="mx-auto mt-6 max-w-[820px] rounded-2xl border border-refined-gold/30 bg-pure-surface px-5 py-10 md:px-6 md:py-8">
           <Kreislauf
             mitte="Hier greifen Hooks ein."
-            schluss="Dazu kommen Momente wie Sitzungsstart, Mitteilungen und Zusammenfassen, insgesamt 35 (Stand Dezember 2026)."
+            schluss="Mit deinem nächsten Auftrag beginnt die nächste Runde."
             schritte={[
               { titel: "Auftrag", text: "Prüfen oder Wissen dazulegen." },
               { titel: "Vor dem Werkzeug", text: "Einen Befehl stoppen." },
@@ -507,7 +507,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
         <ScrollReveal>
           <div className={`${proseBlock} mx-auto mt-10 max-w-[820px]`}>
             <p>
-              In der <a href="https://code.claude.com/docs/de/hooks-guide" {...ext}>Hooks-Anleitung</a> heißen diese vier Momente <code>UserPromptSubmit</code>, <code>PreToolUse</code>, <code>PostToolUse</code> und <code>Stop</code>. Zwei Beispiele aus meinem Alltag:
+              In der <a href="https://code.claude.com/docs/de/hooks-guide" {...ext}>Hooks-Anleitung</a> heißen diese vier Momente <code>UserPromptSubmit</code>, <code>PreToolUse</code>, <code>PostToolUse</code> und <code>Stop</code>. Dazu kommen weitere wie Sitzungsstart, Mitteilungen und Zusammenfassen, insgesamt 35 (Stand Dezember 2026). Zwei Beispiele aus meinem Alltag:
             </p>
           </div>
         </ScrollReveal>
@@ -573,7 +573,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
               </li>
               <li className="border-t border-[#4A453D] pt-6 font-satoshi text-[17px] leading-relaxed text-[#E9E4DA]">
                 <strong className="block font-semibold text-white">Offiziell heißt nicht: von Anthropic gebaut.</strong>
-                Im offiziellen Katalog stehen am 15. Dezember 2026 316 Plugins. Nur 42 davon nennen Anthropic als Autor. Die meisten kommen von Partnern wie Google, SAP oder AWS und von anderen Autoren. Die Doku rät, jedes Plugin vor dem Installieren zu prüfen, egal aus welchem Katalog.
+                Im offiziellen Katalog stehen 316 Plugins (Stand 15. Dezember 2026). Nur 42 davon nennen Anthropic als Autor. Die meisten kommen von Partnern wie Google, SAP oder AWS und von anderen Autoren. Die Doku rät, jedes Plugin vor dem Installieren zu prüfen, egal aus welchem Katalog.
               </li>
             </ul>
           </div>
@@ -641,7 +641,7 @@ export default function ClaudeCodePluginsMcpHooksPage() {
                 <div className="flex items-start gap-4 rounded-xl border border-refined-gold/40 bg-cream p-5">
                   <span className="w-6 flex-shrink-0 font-instrument text-3xl leading-none text-[#7A5C18]">{i + 1}</span>
                   <p className="font-satoshi text-[16px] leading-relaxed text-[#57514A]">
-                    <span className="block">Wenn: {s.wenn}</span>
+                    <span className="block">{s.wenn}</span>
                     <strong className="mt-1 flex items-center gap-2 text-deep-charcoal">
                       <ArrowRight className="h-4 w-4 flex-shrink-0 text-[#7A5C18]" aria-hidden /> dann {s.dann}
                     </strong>
