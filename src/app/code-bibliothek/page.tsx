@@ -79,8 +79,9 @@ export default function CodeBibliothek() {
             <div className="cb-setzkasten-flaeche">
               {FAECHER.map((s) => (
                 <a key={s.name} href={`${SEITE}/${s.name}`} tabIndex={-1} className="cb-fach">
+                  {/* Niedrige Dringlichkeit: Sonst lädt React alle Kacheln vorab, und am Handy-Netz kommt die Überschrift erst nach 3 s. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.bilder.papier} alt="" width={1147} height={650} decoding="async" />
+                  <img src={s.bilder.papier} alt="" width={1147} height={650} decoding="async" fetchPriority="low" />
                 </a>
               ))}
             </div>
