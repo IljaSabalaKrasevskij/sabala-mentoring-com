@@ -377,7 +377,7 @@ export default function VibeCodingPage() {
           ))}
         </div>
         <p className="mx-auto mt-5 max-w-[820px] font-satoshi text-[15px] leading-relaxed text-[#57514A] [&_a]:py-3.5 [&_a]:text-[#7A5C18] [&_a]:underline [&_a]:decoration-refined-gold [&_a]:underline-offset-4">
-          Quellen: Suchdaten von DataForSEO (Google Deutschland, Schnitt der letzten zwölf Monate),{" "}
+          Quellen: Suchdaten von DataForSEO (Google Deutschland, Monatsschnitt der letzten zwölf Monate, von Google gerundet),{" "}
           <a href="https://survey.stackoverflow.co/2026/ai" {...ext}>Stack Overflow Developer Survey 2026</a>,{" "}
           <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/" {...ext}>Veracode 2026</a> und{" "}
           <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" {...ext}>METR 2025</a>.
