@@ -5,6 +5,7 @@ import AkademieBewegung from "./AkademieBewegung";
 import FliegendeBibliothek from "./FliegendeBibliothek";
 import AcademyNewsletter from "./AcademyNewsletter";
 import TrainingFakten from "./TrainingFakten";
+import { FRAGEN, teile } from "./hub-fragen";
 import { beratungFakten, secondBrainFakten, sparringsraumFakten, webkursFakten, type TrainingInfo } from "./training-fakten";
 import { offeneLaeufe, formatShortDate, type Cohort } from "./cohorts";
 import { naechsterSparringTermin } from "@/app/sparringsraum/daten";
@@ -55,9 +56,9 @@ function Reise() {
     <section className="ak-hero ak-innen" aria-labelledby="ak-titel">
       <div className="ak-hero-raster">
       <div className="ak-hero-text">
-        <p className="ak-kicker">Sabala KI-Akademie · Live lernen</p>
+        <p className="ak-kicker">Sabala KI-Akademie · KI-Kurse live</p>
         <h1 id="ak-titel">KI verstehen.<br /><em>Deine Ideen<br />selbst umsetzen.</em></h1>
-        <p className="ak-lead">Du willst mit KI etwas Eigenes schaffen. Hier lernst du live, dein Wissen zu nutzen, Webseiten zu bauen und Projekte umzusetzen.</p>
+        <p className="ak-lead">Du willst mit KI etwas Eigenes schaffen. In meinen KI-Kursen lernst du live, dein Wissen zu nutzen, Webseiten zu bauen und Projekte umzusetzen.</p>
         <p className="ak-format">Für Selbständige und Teams.<br />An deiner Aufgabe. Persönlich begleitet.</p>
         <div className="ak-aktionen"><Knopf href="#einstieg">Deinen Einstieg finden</Knopf><Knopf href="#termine" zweit>Kurse und Termine</Knopf></div>
       </div>
@@ -141,7 +142,7 @@ function Lernen() {
 function Persoenlich() {
   return <section id="persoenlich" className="ak-persoenlich ak-innen" aria-labelledby="ak-persoenlich-titel"><p className="ak-kicker">Deine Frage. Dein Team.</p><h2 id="ak-persoenlich-titel">Manches braucht<br /><em>einen eigenen Raum.</em></h2>
     <div className="ak-hilfe-raster"><article className="ak-einzel"><MessageCircle size={34} strokeWidth={1.3} aria-hidden /><h3>Eine Stunde.<br />Dein Anliegen.</h3><p>Du willst eine Entscheidung treffen, einen Ablauf verstehen oder eine konkrete Hürde lösen. Wir arbeiten zu zweit an deinem Bildschirm.</p><TrainingFakten angebot={beratungFakten} kompakt /><Knopf href="/beratung">Deine Beratungsstunde ansehen</Knopf></article>
-      <article className="ak-team"><div className="ak-team-bild" aria-hidden><Image src={`${WELT}/evening.png`} alt="" fill sizes="(max-width: 900px) 100vw, 600px" /></div><div className="ak-team-zeichnung" aria-hidden><span>Eure Aufgabe</span><Workflow size={76} strokeWidth={.8} /><span>Euer Weg</span></div><p className="ak-kicker">Für Unternehmen</p><h3>KI, die zu<br /><em>eurer Arbeit passt.</em></h3><p>Euer Team soll KI sinnvoll einsetzen? Wir klären eure Aufgaben, den Erfahrungsstand und das passende Training.</p><p>Inhalte, Gruppengröße, Dauer und Preis vereinbaren wir passend zu eurem Bedarf.</p><Knopf href="/#anfrage-team">Teamtraining anfragen</Knopf></article></div>
+      <article className="ak-team"><div className="ak-team-bild" aria-hidden><Image src={`${WELT}/evening.png`} alt="" fill sizes="(max-width: 900px) 100vw, 600px" /></div><div className="ak-team-zeichnung" aria-hidden><span>Eure Aufgabe</span><Workflow size={76} strokeWidth={.8} /><span>Euer Weg</span></div><p className="ak-kicker">Für Unternehmen</p><h3>KI, die zu<br /><em>eurer Arbeit passt.</em></h3><p>Euer Team soll KI sinnvoll einsetzen? Wir klären eure Aufgaben, den Erfahrungsstand und die passende KI-Schulung.</p><p>Inhalte, Gruppengröße, Dauer und Preis vereinbaren wir passend zu eurem Bedarf.</p><Knopf href="/#anfrage-team">Teamtraining anfragen</Knopf></article></div>
   </section>;
 }
 
@@ -167,16 +168,14 @@ function Termine({ sparringTermin }: { sparringTermin: string }) {
   </>;
 }
 
+/* Antwort mit Links: hub-fragen.ts schreibt sie als [Linktext](/ziel). */
+function Antwort({ text }: { text: string }) {
+  const t = teile(text); // [Text, Linktext, Ziel, Text, …]
+  return <>{t.map((s, i) => i % 3 === 1 ? <Link key={i} href={t[i + 1]}>{s}</Link> : i % 3 === 0 ? s : null)}</>;
+}
+
 function Fragen() {
-  const fragen = [
-    ["Welches Angebot passt zu meinem Vorwissen?", <>Du startest mit Claude Code? Der <Link href="/akademie">Kickstarter mit Second-Brain-Einrichtung</Link> führt dich durch Setup und erste Projekte. Für den Webseiten-Kurs bringst du erste Claude-Code-Erfahrung mit. Im Sparringsraum arbeitest du an einem laufenden Projekt. Bei einer einzelnen Frage passt die Beratungsstunde.</>],
-    ["Muss ich programmieren können?", <>Für den Kickstarter und den Webseiten-Kurs brauchst du keine Programmierkenntnisse. Du solltest bereit sein, selbst auszuprobieren und dein Ergebnis zu prüfen. Im Kickstarter gehen wir auch die ersten Schritte mit dem Terminal durch.</>],
-    ["Wie viel Zeit sollte ich einplanen?", <>Der Kickstarter hat zwei Workshops à drei Stunden und eine einstündige Fragestunde innerhalb von zwei Wochen. Der Webseiten-Kurs läuft sechs Wochen mit Workshops, Fragestunden und einer Einzelstunde. Plane zusätzlich Zeit für dein eigenes Projekt ein. Der Aufwand hängt davon ab, was du bauen willst.</>],
-    ["Brauche ich eigene Software-Abos?", <>Ja, abhängig vom Angebot. Für die Claude-Code-Kurse brauchst du einen geeigneten Claude-Zugang. Eigene Software-Abos, API-Verbrauch und Hosting sind zusätzlich zum Kurspreis zu bezahlen. Die <Link href="/akademie/vorbereitung">Vorbereitung zum Kickstarter</Link> verlinkt die aktuellen Zugangsmöglichkeiten.</>],
-    ["Was, wenn ich einen Live-Termin verpasse?", <>Plane im Kickstarter beide Workshops fest ein: Wir richten dein System gemeinsam ein. Dieser Kurs ist kein Aufzeichnungsprodukt. Beim Webseiten-Kurs und im Sparringsraum gehören Aufzeichnungen dazu. Die genauen Leistungen stehen auf der jeweiligen Angebotsseite.</>],
-    ["Kann ich auch mit Codex teilnehmen?", <>Im KI-Sparringsraum sind Claude Code und Codex willkommen. Der Kickstarter und der Webseiten-Kurs arbeiten gezielt mit Claude Code. In einer persönlichen Beratung klären wir, was zu deiner Aufgabe passt.</>],
-  ];
-  return <section id="fragen" className="ak-fragen ak-innen" aria-labelledby="ak-fragen-titel"><div className="ak-fragen-kopf"><p className="ak-kicker">Vor deinem Einstieg</p><h2 id="ak-fragen-titel">Was du<br /><em>wissen möchtest.</em></h2><p>Damit du das Angebot wählst, das zu deiner Aufgabe und deinem Alltag passt.</p><Knopf href="mailto:sabala@sabala-mentoring.com" zweit>Eine andere Frage stellen</Knopf></div><div className="ak-fragen-liste">{fragen.map(([frage, antwort], i) => <details key={i}><summary><span>{frage}</span><Plus size={24} aria-hidden /></summary><div className="ak-fragen-antwort">{antwort}</div></details>)}</div></section>;
+  return <section id="fragen" className="ak-fragen ak-innen" aria-labelledby="ak-fragen-titel"><div className="ak-fragen-kopf"><p className="ak-kicker">Vor deinem Einstieg</p><h2 id="ak-fragen-titel">Was du<br /><em>wissen möchtest.</em></h2><p>Damit du das Angebot wählst, das zu deiner Aufgabe und deinem Alltag passt.</p><Knopf href="mailto:sabala@sabala-mentoring.com" zweit>Eine andere Frage stellen</Knopf></div><div className="ak-fragen-liste">{FRAGEN.map(([frage, antwort]) => <details key={frage}><summary><span>{frage}</span><Plus size={24} aria-hidden /></summary><div className="ak-fragen-antwort"><Antwort text={antwort} /></div></details>)}</div></section>;
 }
 
 function Entdecken() {

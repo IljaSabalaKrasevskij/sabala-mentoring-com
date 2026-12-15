@@ -8,7 +8,7 @@ import SabalaLogo from "@/components/brand/SabalaLogo";
 const ANGEBOT = [
   { href: "/webseiten", label: "Webseiten", note: "Premium-Auftritt, der verkauft" },
   { href: "/mitentwickelt", label: "Mit dir entwickelt", note: "Co-Development & Agentensysteme" },
-  { href: "/akademie-hub", label: "KI-Akademie", note: "Dein Team wird KI-fit" },
+  { href: "/akademie-hub", label: "KI-Akademie", note: "KI-Kurse für dich und dein Team" },
   { href: "/ressourcen", label: "Ressourcen", note: "Startpaket und Werkzeuge, gratis" },
 ];
 
