@@ -59,11 +59,16 @@ export function BalkenDiagramm({
     onFocus: () => setAktiv(i),
     onBlur: () => setAktiv(null),
   });
-  const wachsen = (i: number, achseName: "scaleX" | "scaleY") => ({
-    initial: ruhig ? false : { [achseName]: 0 },
-    whileInView: { [achseName]: 1 },
-    viewport: { once: true, margin: "0px 0px -60px 0px" }, // nur unten, sonst bleibt die Säule am Handyrand flach
-    transition: { duration: 0.9, delay: 0.1 + i * 0.06, ease: EASE },
+  // Das ganze Diagramm löst einmal aus, die Balken folgen gestaffelt. Ein Balken mit scale 0 ist für den
+  // Beobachter ein Strich ohne Fläche: am Handyrand galt er nie als sichtbar und blieb flach (15.12.2026).
+  const bewegung = ruhig
+    ? { initial: false as const, animate: "an" }
+    : { initial: "aus", whileInView: "an", viewport: { once: true, margin: "0px 0px -60px 0px" } };
+  const wachsen = (i: number, achse: "scaleX" | "scaleY") => ({
+    variants: {
+      aus: achse === "scaleX" ? { scaleX: 0 } : { scaleY: 0 },
+      an: { ...(achse === "scaleX" ? { scaleX: 1 } : { scaleY: 1 }), transition: { duration: 0.9, delay: 0.1 + i * 0.06, ease: EASE } },
+    },
   });
   const hinweis = (d: Datenpunkt, lage: string) => (
     <span
@@ -75,7 +80,7 @@ export function BalkenDiagramm({
   );
 
   return (
-    <figure className="rounded-2xl border border-refined-gold/40 bg-cream p-5 sm:p-7 md:p-9">
+    <motion.figure {...bewegung} className="rounded-2xl border border-refined-gold/40 bg-cream p-5 sm:p-7 md:p-9">
       <figcaption>
         <h3 className="font-instrument text-2xl leading-snug text-deep-charcoal md:text-3xl">{titel}</h3>
         <p className="mt-2 font-satoshi text-[16px] leading-relaxed text-[#57514A]">{untertitel}</p>
@@ -171,6 +176,6 @@ export function BalkenDiagramm({
           </tbody>
         </table>
       </details>
-    </figure>
+    </motion.figure>
   );
 }
