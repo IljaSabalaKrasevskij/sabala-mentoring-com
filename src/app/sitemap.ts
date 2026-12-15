@@ -4,6 +4,8 @@ import type { MetadataRoute } from "next";
 
 const baseUrl = "https://sabala-mentoring.com";
 const blogDir = path.join(process.cwd(), "src/app/blog");
+// Bausteine der Code-Bibliothek. Gelesen wie die Blogordner, damit der Test ohne Next läuft.
+const bausteine: string[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/components/code-bibliothek/sektionen.json"), "utf8")).sektionen.map((s: { name: string }) => s.name);
 
 // Blogartikel kommen direkt aus den Ordnern unter src/app/blog. Die frueher gepflegte
 // Liste hatte 4 von 13 Artikeln: jeder neue Artikel fehlte, bis jemand daran dachte.
@@ -54,6 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/termin-buchen", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-11-12" },
     { path: "/blog", priority: 0.8, changeFrequency: "weekly", geaendert: "2026-11-12" },
     { path: "/ressourcen", priority: 0.7, changeFrequency: "monthly", geaendert: "2026-11-15" },
+    { path: "/code-bibliothek", priority: 0.8, changeFrequency: "weekly", geaendert: "2026-12-15" },
+    // Jeder Baustein der Code-Bibliothek hat eine eigene Seite. Neue Bausteine kommen mit dem Datum ihres Livegangs.
+    ...bausteine.map((name) => ({ path: `/code-bibliothek/${name}`, priority: 0.6, changeFrequency: "monthly" as const, geaendert: "2026-12-15" })),
     { path: "/mooni-voice", priority: 0.6, changeFrequency: "monthly", geaendert: "2026-11-11" },
     { path: "/impressum", priority: 0.3, changeFrequency: "yearly", geaendert: "2026-08-15" },
     { path: "/datenschutz", priority: 0.3, changeFrequency: "yearly", geaendert: "2026-11-17" },

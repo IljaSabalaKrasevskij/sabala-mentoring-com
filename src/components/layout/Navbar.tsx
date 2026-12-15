@@ -5,17 +5,21 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import SabalaLogo from "@/components/brand/SabalaLogo";
 
+/* Reihenfolge nach dem Seitenplan vom 13.12.2026: erst die Wege zum Lernen, dann gemeinsam bauen, dann Webseiten.
+   Die Code-Bibliothek ist frei und steht bei den Angeboten, weil sie zum Selberbauen führt. */
 const ANGEBOT = [
-  { href: "/webseiten", label: "Webseiten", note: "Premium-Auftritt, der verkauft" },
-  { href: "/mitentwickelt", label: "Mit dir entwickelt", note: "Co-Development & Agentensysteme" },
   { href: "/akademie-hub", label: "KI-Akademie", note: "KI-Kurse für dich und dein Team" },
-  { href: "/ressourcen", label: "Ressourcen", note: "Startpaket und Werkzeuge, gratis" },
+  { href: "/sparringsraum", label: "KI-Sparringsraum", note: "Zweimal im Monat live mit mir" },
+  { href: "/mitentwickelt", label: "Gemeinsam bauen", note: "Dein Projekt, mit mir entwickelt" },
+  { href: "/webseiten", label: "Webseiten", note: "Premium-Auftritt, der verkauft" },
+  { href: "/code-bibliothek", label: "Code-Bibliothek", note: "Freie Bausteine für Webseiten" },
 ];
 
 const MEHR = [
+  { href: "/case-studies", label: "Referenzen" },
   { href: "/blog", label: "Blog" },
+  { href: "/ressourcen", label: "Ressourcen" },
   { href: "/ueber-mich", label: "Über mich" },
-  { href: "/case-studies", label: "Case Studies" },
 ];
 
 export default function Navbar() {

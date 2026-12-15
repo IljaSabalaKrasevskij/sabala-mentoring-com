@@ -1,280 +1,414 @@
 import Image from "next/image";
-import WebkursKarte from "@/components/akademie/WebkursKarte";
-import { Brackets, GOLD_AUF_HELL, Knopf, Reveal, SektionsKopf, TEXT_AUF_HELL, TiltCard, Weiter } from "@/components/akademie/shared";
-import { CASE_STUDIES, CATEGORIES, type CategoryKey } from "@/lib/case-studies";
-import { KiSchulung, NeuImBlog, SecondBrain } from "./Angebote";
+import { ArrowUpRight } from "lucide-react";
+import { Brackets, GOLD_AUF_HELL, Knopf, Reveal, SektionsKopf, TEXT_AUF_DUNKEL, TEXT_AUF_HELL, TiltCard, Weiter } from "@/components/akademie/shared";
+import { ERSTER, SPARRING_TERMINE } from "@/app/sparringsraum/daten";
+import { SEITE as BIBLIOTHEK, SEKTIONEN } from "@/components/code-bibliothek/daten";
+import { UMFRAGE, umfrageLaeuft } from "@/components/umfrage/fragen";
+import { CASE_STUDIES } from "@/lib/case-studies";
 import IljaHeroJourney from "./IljaHeroJourney";
 import Kontakt from "./Kontakt";
-import MooniVoiceTeaser from "./MooniVoiceTeaser";
-import MooniWelt from "./MooniWelt";
 
-/* Startseite: Sabala Studios als Mischung aus drei Dingen (Iljas Vorgabe vom 11.11.2026):
-   „How to“ (ich zeige dir, wie es geht), „Build for you“ (ich baue es für dich, samt Webseiten-Service)
-   und Show Cases (was schon läuft). Ganz oben Iljas Kopf-Reise (Porträt mit Metall-Effekt unter der Maus,
-   am Laptop ein Film aus 176 Bildern), dann Mooni: in 3D mit den sechs Werten, danach als Werkzeug Mooni Voice.
-   Nach Mooni die Übersicht über alles, was Ilja anbietet, in seiner Reihenfolge (Wunsch vom 12.11.2026):
-   Second-Brain-Kurs · Warteliste Webdesign-Kurs · KI-Schulung für Firmen · Webdesign-Angebot · Blog · Show Cases.
-   Kopf-Reise · Kopf · Mooni in 3D · Mooni Voice · Übersicht · Der Mensch · Kontakt.
-   Hell und dunkel wechseln sich ab: Zwei Nachbarn haben nie denselben Grund.
+/* Startseite nach dem Seitenplan vom 13.12.2026 (mit Ilja abgestimmt, die Texte stehen wörtlich im Plan):
+   Kopf-Reise · Drei Eingänge · Sparringsraum mit Umfrage · Referenzen · Akademie · Der Mensch · Zum Mitnehmen · Kontakt.
+   Ganz oben bleibt Iljas Kopf-Reise. Hell und dunkel wechseln sich ab: Zwei Nachbarn haben nie denselben Grund.
 
-   Die Seite erfindet keine eigenen Zahlen und Preise: Show Cases kommen aus case-studies.ts, Kurs und
-   Beratungsstunde aus cohorts.ts, der Webdesign-Kurs aus webkurs/daten.ts, die Artikel aus blog-artikel.ts.
-   Der Kopf blendet per CSS ein (`.cs-rise`): sichtbar auch ohne JavaScript. */
+   Die Seite erfindet keine Zahlen: Termine aus sparringsraum/daten.ts, Gewinne und Ende der Umfrage aus umfrage/fragen.ts,
+   Referenzen aus case-studies.ts, die Zahl der Bausteine aus der Code-Bibliothek. Die Seite baut sich stündlich neu
+   (page.tsx), so verschwindet der Umfrage-Hinweis nach dem 17.1.2027 von selbst. Der Kopf blendet per CSS ein (`.cs-rise`). */
 
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
-const SCHATTEN = "shadow-[0_18px_44px_rgba(46,43,38,0.1)] hover:shadow-[0_34px_70px_rgba(46,43,38,0.22)]";
-
 const fall = (id: string) => CASE_STUDIES.find((c) => c.id === id)!;
+const nr = (i: number) => String(i + 1).padStart(2, "0");
 
-/* Drei echte Arbeiten als Stapel im Kopf. Mit der Maus kommt die Karte nach vorn und legt sich gerade hin. */
-const STAPEL = [
-  { fall: fall("social-media-cockpit"), art: "Eigenes Werkzeug", lage: "left-0 top-[6%] z-[1] w-[60%] -rotate-[7deg]" },
-  { fall: fall("rfqtopo"), art: "Kundenwebseite", lage: "right-0 top-0 z-[2] w-[60%] rotate-[5deg]" },
-  { fall: fall("stefan-pons"), art: "Kundenwebseite", lage: "bottom-0 left-[16%] z-[3] w-[66%] -rotate-[2deg]" },
+const WEGE = [
+  { titel: "KI lernen", text: "Lerne an konkreten Aufgaben und bring deine Fragen mit.", link: "KI-Akademie entdecken", href: "/akademie-hub" },
+  { titel: "Dein Projekt gemeinsam bauen", text: "Wir schauen auf deine Idee oder deinen bisherigen Stand und arbeiten am nächsten Schritt.", link: "Zusammenarbeit ansehen", href: "/mitentwickelt" },
+  { titel: "Eine Webseite bauen lassen", text: "Ich entwickle deinen Auftritt, vom ersten Seitenplan bis zur fertigen Webseite.", link: "Webseiten-Angebot ansehen", href: "/webseiten" },
 ];
 
-/* Je Rubrik der Show Cases ein Bild, das für sie steht. Die Zahl dahinter zählt die Seite selbst. */
-const RUBRIK_BILD: Record<CategoryKey, string> = {
-  webseiten: "yuna-sports-nutrition",
-  "agent-os": "sabala-mail",
-  "lead-gen": "vega-lead-gen-os",
-  weitere: "second-brain",
-};
-
-/* Die zwei Wege, bei denen Ilja baut. Der Satz stammt von der jeweiligen Seite. Die Überschrift von /webseiten
-   („Design, das verkauft. Und im Kopf bleibt.“) trägt seit dem 12.11.2026 der ganze Abschnitt. */
-const BAUEN = [
-  {
-    art: "Webseiten-Service",
-    titel: "Deine Webseite, von mir gebaut.",
-    text: "Premium-Webseiten aus eigenem Code: unter zwei Sekunden geladen, sichtbar bei Google und in KI-Antworten.",
-    zusatz: "Der erste Schritt ist eine kostenlose Potenzial-Analyse.",
-    bild: fall("cyber-sales").image!,
-    bildAlt: "Beispiel einer gebauten Kundenwebseite",
-    knopf: "Zum Webseiten-Service",
-    href: "/webseiten",
-  },
-  {
-    art: "Mit dir entwickelt",
-    titel: "Wir bauen es gemeinsam zu Ende.",
-    text: "Du hast ein Projekt angefangen und kommst nicht weiter. Wir bauen es gemeinsam fertig und richten KI so ein, dass sie in deinem Alltag trägt.",
-    zusatz: "Für Projekte, Dashboards und Agenten.",
-    bild: fall("operations-dashboard").image!,
-    bildAlt: "Beispiel eines gebauten KI-Dashboards",
-    knopf: "So läuft Co-Development",
-    href: "/mitentwickelt",
-  },
+/* Plan: Gesund mit Petra, Sabala Mail, Social Media Cockpit. Petras Seite hat noch keinen Eintrag unter den Referenzen,
+   darum steht hier vorerst YUNA, mit dem Satz aus ihrem Eintrag. */
+const REFERENZEN = [
+  { fall: fall("yuna-sports-nutrition"), art: "Webseite", titel: "YUNA Sports & Nutrition", text: "Eine Webseite, die das Niveau des Studios zeigt: eine Botschaft statt vier und Messung von Anfang an." },
+  { fall: fall("sabala-mail"), art: "Eigene Anwendung", titel: "Sabala Mail", text: "Meine Postfächer in einer Anwendung. KI hilft beim Einordnen und bereitet Antworten vor. Ich entscheide, was gesendet wird." },
+  { fall: fall("social-media-cockpit"), art: "Eigene Anwendung", titel: "Social Media Cockpit", text: "Beiträge vorbereiten, prüfen und einplanen. Der Weg vom Entwurf zur Veröffentlichung bleibt in einer Übersicht." },
 ];
 
-const DENKWEISE = [
-  { name: "Critical Thinking", satz: "Ich hinterfrage zuerst, damit du am Ende nicht für falsche Annahmen bezahlst." },
-  { name: "Creative Thinking", satz: "Ich suche den Weg, den noch keiner gegangen ist, statt eine Vorlage über dein Projekt zu legen." },
-  { name: "Analyse", satz: "Ich schaue auf Substanz und Daten, nicht auf den schnellen Effekt." },
+const NAECHSTES = [
+  { titel: "Dein Wissen mit KI nutzen", text: "Im Second-Brain-Kurs richtest du eine Wissensablage ein, mit der Claude arbeiten kann.", link: "Second-Brain-Kurs ansehen", href: "/akademie" },
+  { titel: "Deine eigene Webseite bauen", text: "Entwickle mit Claude Code deinen Auftritt und bring ihn auf deine eigene Domain.", link: "Webdesign-Kurs entdecken", href: "/akademie/webseiten-mit-claude-code" },
+  { titel: "Eine konkrete Frage klären", text: "Eine Stunde, in der wir uns deine Situation gemeinsam anschauen.", link: "Einzelberatung ansehen", href: "/beratung" },
 ];
+
+const MITNEHMEN = [
+  { titel: "Artikel", text: "In meinen Artikeln zeige ich dir einzelne Arbeitsschritte, erkläre Werkzeuge und teile Erfahrungen aus meinen Projekten.", link: "Artikel lesen", href: "/blog" },
+  { titel: "Kostenlose Werkzeuge", text: "Bei den kostenlosen Ressourcen findest du unter anderem das Claude-Code-Startpaket und Mooni Voice zum Diktieren.", link: "Kostenlose Werkzeuge entdecken", href: "/ressourcen" },
+];
+
+const TERMIN = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Berlin" });
+const KARTE_HELL = "rounded-2xl border border-[rgba(184,150,62,0.35)] bg-[#fffdf9] shadow-[0_18px_44px_rgba(46,43,38,0.08)]";
 
 function Kopf() {
   return (
     <section className="relative overflow-hidden" style={{ background: "var(--tech-bg)" }}>
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 70% at 78% 45%, rgba(184,150,62,0.22), transparent 70%)" }} />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 70% at 78% 45%, rgba(184,150,62,0.2), transparent 70%)" }} />
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 45% 50% at 8% 100%, rgba(184,150,62,0.1), transparent 70%)" }} />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-6 pb-14 pt-24 sm:px-[6vw] min-[56.25rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[56.25rem]:gap-10 min-[56.25rem]:pb-[8vh] min-[56.25rem]:pt-[max(11vh,5.4rem)]">
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-6 pb-14 pt-24 sm:px-[6vw] min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[56.25rem]:gap-14 min-[56.25rem]:pb-[8vh] min-[56.25rem]:pt-[max(11vh,5.4rem)]">
         <div>
-          <p className="cs-rise text-balance font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.18em] text-gold" style={EIN(0)}>
-            Sabala Studios · Ich baue mit KI. Du baust mit.
+          <p className="cs-rise font-mono text-[12.5px] uppercase tracking-[0.18em] text-gold" style={EIN(0)}>
+            Sabala Studios · Ilja Krasevskij
           </p>
-          <h1 className="cs-rise mt-4 text-balance font-serif text-cream" style={{ fontSize: "clamp(2.5rem, 4.5vw, 4.1rem)", lineHeight: 1.06, ...EIN(0.05) }}>
-            Ich zeige dir, wie es geht. <span className="text-gold-light">Oder ich baue es für dich.</span>
+          <h1 className="cs-rise mt-4 text-balance font-serif text-cream" style={{ fontSize: "clamp(2.6rem, 5vw, 4.4rem)", lineHeight: 1.04, ...EIN(0.05) }}>
+            Ich baue mit KI. <span className="text-gold-light">Du baust mit.</span>
           </h1>
-          <p className="cs-rise mt-6 max-w-xl text-pretty text-[1.08rem] leading-relaxed min-[56.25rem]:text-[1.14rem]" style={{ color: "rgba(250,248,245,0.86)", ...EIN(0.12) }}>
-            Webseiten, KI-Systeme und Trainings mit Claude Code. Alles, was du hier siehst, ist gebaut und im Einsatz.
+          <p className="cs-rise mt-6 max-w-xl text-pretty text-[1.08rem] leading-relaxed min-[56.25rem]:text-[1.14rem]" style={{ color: TEXT_AUF_DUNKEL, ...EIN(0.12) }}>
+            Eine eigene Webseite. Ein Werkzeug, das dir Arbeit abnimmt. Eine Idee, die du endlich umsetzen möchtest.
           </p>
-
-          <div className="cs-rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={EIN(0.18)}>
-            <Knopf href="#kurse">Selbst lernen</Knopf>
-            <Knopf zweit href="#bauen">
-              Bauen lassen
-            </Knopf>
-          </div>
-          <p className="cs-rise mt-3" style={EIN(0.24)}>
-            <Weiter href="#showcases">Erst ansehen: {CASE_STUDIES.length} Show Cases</Weiter>
+          <p className="cs-rise mt-3 max-w-xl text-pretty text-[1.08rem] leading-relaxed min-[56.25rem]:text-[1.14rem]" style={{ color: TEXT_AUF_DUNKEL, ...EIN(0.16) }}>
+            Ich zeige dir, wie du mit KI daran arbeitest. Und wenn du Unterstützung beim Bauen brauchst, entwickeln wir gemeinsam weiter.
+          </p>
+          <p className="cs-rise mt-6" style={EIN(0.2)}>
+            <Weiter href="#showcases">Erst ansehen: Referenzen und Anwendungen</Weiter>
           </p>
         </div>
 
-        {/* Ohne Einblenden: Am Handy ist ein Bild des Stapels der größte Inhalt im ersten Bildschirm. Google misst, wann es zu sehen ist.
-            Blendet der Stapel ein, ist er im allerersten Bild noch unsichtbar und zählt erst ein Bild später
-            (am 11.11.2026 an der Live-Seite gemessen: im Mittel 2,5 statt 2,2 Sekunden). */}
-        <div className="relative mx-auto aspect-[5/4] w-full max-w-[560px]">
-          <span aria-hidden className="pointer-events-none absolute -inset-8 rounded-[2rem]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.2), transparent 70%)" }} />
-          {STAPEL.map(({ fall: f, art, lage }) => (
+        <nav aria-label="Drei Wege zu Sabala Studios" className="grid gap-3">
+          {WEGE.map((w, i) => (
             <a
-              key={f.id}
-              href="/case-studies"
-              aria-label={`Show Case ansehen: ${f.title.de}`}
-              className={`absolute block overflow-hidden rounded-xl transition-[rotate,scale,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light maus:hover:z-10 maus:hover:rotate-0 maus:hover:scale-[1.07] ${lage}`}
-              style={{ border: "1.5px solid rgba(212,174,90,0.5)", boxShadow: "0 26px 60px rgba(0,0,0,0.6), 0 0 40px rgba(184,150,62,0.12)" }}
+              key={w.href}
+              href={w.href}
+              className="cs-rise group grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 rounded-2xl border border-[rgba(212,174,90,0.35)] bg-white/[0.03] p-5 transition-[border-color,background-color,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-gold hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light maus:hover:-translate-y-1 min-[56.25rem]:p-6"
+              style={EIN(0.22 + i * 0.07)}
             >
-              <span className="relative block aspect-[16/9]">
-                {/* Alle drei laden früh: Am Handy ist eines davon der größte Inhalt im ersten Bildschirm. */}
-                <Image src={f.image!} alt="" fill priority sizes="(max-width: 900px) 62vw, 370px" className="object-cover object-top" />
-              </span>
-              <span className="absolute bottom-2 left-2 rounded-full px-2.5 py-1 font-mono text-[12.5px] uppercase tracking-[0.12em] text-cream" style={{ background: "rgba(10,8,6,0.82)", border: "1px solid rgba(212,174,90,0.45)" }}>
-                {art}
+              <span className="pt-2 font-mono text-[12.5px] tracking-[0.2em] text-gold">{nr(i)}</span>
+              <span>
+                <span className="block font-serif text-[1.5rem] leading-tight text-cream min-[56.25rem]:text-[1.65rem]">{w.titel}</span>
+                <span className="mt-1.5 block text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
+                  {w.text}
+                </span>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[0.98rem] font-semibold text-gold-light">
+                  {w.link}
+                  <ArrowUpRight aria-hidden size={17} strokeWidth={2.2} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
               </span>
             </a>
           ))}
-        </div>
+        </nav>
       </div>
     </section>
   );
 }
 
-/* Show Cases: je Rubrik eine Karte mit Bild und Anzahl. Jede Karte springt auf /case-studies direkt in ihre Rubrik. */
-function ShowCases() {
+/* Sparringsraum und, bis zum 17.1.2027, die Umfrage. Beide auf demselben hellen Grund: Gold auf Sand wäre zu blass. */
+function Aktuell() {
+  const preise = UMFRAGE.gewinnspiel.preise;
   return (
-    <section id="showcases" className="relative scroll-mt-4 overflow-hidden px-6 py-[5.5vh]" style={{ background: "var(--cream)" }}>
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[45vh] w-[80vw] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at top, rgba(184,150,62,0.14), transparent 70%)" }} />
+    <section id="sparringsraum" className="relative scroll-mt-4 overflow-hidden px-6 py-[7vh]" style={{ background: "var(--cream)" }}>
+      <div aria-hidden className="pointer-events-none absolute -right-[12%] top-[8%] h-[60vh] w-[50vw]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.14), transparent 70%)" }} />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 min-[56.25rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div>
+          <SektionsKopf
+            links
+            hell
+            zeile="KI-Sparringsraum"
+            titel={
+              <>
+                Bring mit, <span style={{ color: GOLD_AUF_HELL }}>woran du gerade hängst.</span>
+              </>
+            }
+            text="Deine KI macht etwas anderes als erwartet? Dein Projekt steht seit Tagen an derselben Stelle?"
+          />
+          <Reveal>
+            <p className="mt-4 max-w-2xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+              Im KI-Sparringsraum schauen wir gemeinsam drauf. Du bringst deine Fragen mit, lernst an den Fällen der anderen und bekommst neue Werkzeuge gezeigt. Claude Code oder Codex sind willkommen.
+            </p>
+            <p className="mt-4 max-w-2xl text-[1.06rem] font-semibold leading-relaxed text-deep">Zweimal im Monat, jeweils 75 Minuten live per Zoom. Mit Aufzeichnung. Start am {ERSTER}.</p>
+            <div className="mt-7">
+              <Knopf href="/sparringsraum">Sparringsraum kennenlernen</Knopf>
+            </div>
+          </Reveal>
+        </div>
 
+        <Reveal delay={0.08}>
+          <div className={`relative p-7 ${KARTE_HELL}`}>
+            <Brackets color="rgba(184,150,62,0.7)" inset={12} size={14} />
+            <p className="font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
+              Die ersten Termine
+            </p>
+            <ol className="mt-3 divide-y divide-[rgba(184,150,62,0.25)]">
+              {SPARRING_TERMINE.slice(0, 4).map((t, i) => (
+                <li key={t} className="flex items-baseline justify-between gap-4 py-3">
+                  <span className="font-serif text-[1.35rem] text-deep">{TERMIN.format(new Date(`${t}T12:00:00+01:00`))}</span>
+                  {i === 0 && (
+                    <span className="font-mono text-[12.5px] uppercase tracking-[0.16em]" style={{ color: GOLD_AUF_HELL }}>
+                      Start
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-2 text-[0.98rem]" style={{ color: TEXT_AUF_HELL }}>
+              Live per Zoom, mit Aufzeichnung.
+            </p>
+          </div>
+        </Reveal>
+      </div>
+
+      {umfrageLaeuft() && (
+        <Reveal className="relative mx-auto mt-14 max-w-6xl">
+          <div id="umfrage" className={`grid scroll-mt-4 items-center gap-x-10 gap-y-6 p-7 min-[56.25rem]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] min-[56.25rem]:p-9 ${KARTE_HELL}`}>
+            <div>
+              <p className="font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
+                Umfrage · Teilnahme bis 17. Januar 2027
+              </p>
+              <h2 className="mt-3 text-balance font-serif text-deep" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", lineHeight: 1.08 }}>
+                Was möchtest du 2027 mit KI lernen?
+              </h2>
+              <p className="mt-3 max-w-2xl text-pretty text-[1.04rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+                Welche Aufgaben kosten dich Zeit? Was würdest du gern selbst bauen? Erzähl es mir in unserer Umfrage. Sie dauert rund fünf Minuten. Unter den Teilnehmern verlose ich drei Gutscheine für die KI-Akademie: {preise.slice(0, -1).join(", ")} und {preise.at(-1)} Euro.
+              </p>
+            </div>
+            <div className="grid gap-5 min-[56.25rem]:justify-items-end">
+              <ol className="flex items-end gap-6">
+                {preise.map((wert, i) => (
+                  <li key={wert} className="grid gap-1">
+                    <b className="font-serif leading-none text-deep" style={{ fontSize: i ? "1.6rem" : "2.2rem" }}>
+                      {wert} €
+                    </b>
+                    <span className="text-[0.88rem]" style={{ color: TEXT_AUF_HELL }}>
+                      {i + 1}. Preis
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <Knopf href="/umfrage">Meine Lernwünsche mitteilen</Knopf>
+            </div>
+          </div>
+        </Reveal>
+      )}
+    </section>
+  );
+}
+
+function Referenzen() {
+  return (
+    <section id="showcases" className="relative scroll-mt-4 overflow-hidden px-6 py-[7vh]" style={{ background: "var(--deep)" }}>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[60%]" style={{ background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(184,150,62,0.16), transparent 70%)" }} />
       <div className="relative mx-auto max-w-6xl">
         <SektionsKopf
-          hell
-          zeile={`${CASE_STUDIES.length} Show Cases`}
+          zeile="Referenzen und Anwendungen"
           titel={
             <>
-              Alles hier ist gebaut <span style={{ color: GOLD_AUF_HELL }}>und im Einsatz.</span>
+              So sieht es aus, <span className="text-gold-light">wenn aus einer Idee etwas wird.</span>
             </>
           }
         />
-
-        <div className="mt-7 grid grid-cols-2 gap-3 min-[56.25rem]:grid-cols-4 min-[56.25rem]:gap-5">
-          {CATEGORIES.map((r, i) => {
-            const bild = fall(RUBRIK_BILD[r.key]);
-            const zahl = CASE_STUDIES.filter((c) => c.category === r.key).length;
-            return (
-              <Reveal key={r.key} delay={i * 0.06} className="h-full">
-                <TiltCard hervor={1.03} max={6} radius={16} className={`h-full ${SCHATTEN}`}>
-                  <a href={`/case-studies#rubrik-${r.key}`} className="flex h-full flex-col overflow-hidden rounded-2xl bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" style={{ border: "1px solid rgba(184,150,62,0.32)" }}>
-                    <span className="relative block aspect-[16/10]" style={{ background: "var(--tech-bg)" }}>
-                      <Image src={bild.image!} alt="" fill sizes="(max-width: 900px) 46vw, 270px" className="object-cover object-top" />
+        <ul className="mt-10 grid gap-6 min-[45rem]:grid-cols-3">
+          {REFERENZEN.map((r, i) => (
+            <li key={r.fall.id}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <a href="/case-studies" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[rgba(212,174,90,0.3)] bg-white/[0.03] transition-[border-color,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light maus:hover:-translate-y-1">
+                  <span className="relative block aspect-[16/10] overflow-hidden">
+                    <Image src={r.fall.image!} alt="" fill sizes="(max-width: 720px) 92vw, 370px" className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+                    <span className="absolute bottom-3 left-3 rounded-full border border-[rgba(212,174,90,0.45)] bg-[rgba(10,8,6,0.82)] px-2.5 py-1 font-mono text-[12.5px] uppercase tracking-[0.12em] text-cream">{r.art}</span>
+                  </span>
+                  <span className="flex flex-1 flex-col p-6">
+                    <span className="font-serif text-[1.5rem] leading-tight text-cream">{r.titel}</span>
+                    <span className="mt-2 text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
+                      {r.text}
                     </span>
-                    <span className="flex flex-1 flex-col p-4 min-[56.25rem]:p-5">
-                      <span className="font-mono text-[12.5px] uppercase tracking-[0.16em]" style={{ color: GOLD_AUF_HELL }}>
-                        {zahl} {zahl === 1 ? "Projekt" : "Projekte"}
-                      </span>
-                      <span className="mt-1.5 font-serif text-[1.3rem] leading-tight text-deep">{r.label.de}</span>
-                      <span className="mt-1.5 hidden text-[0.95rem] leading-snug min-[56.25rem]:block" style={{ color: TEXT_AUF_HELL }}>
-                        {r.line.de}
-                      </span>
-                    </span>
-                  </a>
-                </TiltCard>
+                  </span>
+                </a>
               </Reveal>
-            );
-          })}
-        </div>
-
-        <p className="mt-4 text-center">
-          <Weiter hell href="/case-studies">
-            Alle Show Cases ansehen
-          </Weiter>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-center">
+          <Weiter href="/case-studies">Referenzen und Anwendungen ansehen</Weiter>
         </p>
       </div>
     </section>
   );
 }
 
-/* Bauen lassen: der Webseiten-Service und das gemeinsame Fertigbauen, je mit einem Bild aus echter Arbeit. */
-function Bauen() {
+function Naechstes() {
   return (
-    <section id="bauen" className="relative scroll-mt-4 overflow-hidden px-6 py-[5.5vh]" style={{ background: "linear-gradient(180deg, var(--cream) 0%, #faf2dd 55%, var(--cream) 100%)" }}>
+    <section id="kurse" className="relative scroll-mt-4 overflow-hidden px-6 py-[7vh]" style={{ background: "linear-gradient(180deg, var(--cream) 0%, #faf2dd 55%, var(--cream) 100%)" }}>
       <div className="relative mx-auto max-w-6xl">
         <SektionsKopf
           hell
-          zeile="Bauen lassen"
+          zeile="KI-Akademie"
           titel={
             <>
-              Design, das verkauft. <span style={{ color: GOLD_AUF_HELL }}>Und im Kopf bleibt.</span>
+              Was möchtest du <span style={{ color: GOLD_AUF_HELL }}>als Nächstes können?</span>
             </>
           }
         />
-
-        <div className="mt-7 grid items-stretch gap-5 min-[56.25rem]:grid-cols-2">
-          {BAUEN.map((b, i) => (
-            <Reveal key={b.art} delay={i * 0.08} className="h-full">
-              <TiltCard hervor={1.02} max={4} radius={16} className={`h-full ${SCHATTEN}`}>
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white" style={{ border: "1px solid rgba(184,150,62,0.32)" }}>
-                  <div className="relative h-[150px] shrink-0" style={{ background: "var(--tech-bg)" }}>
-                    <Image src={b.bild} alt={b.bildAlt} fill sizes="(max-width: 900px) 92vw, 540px" className="object-cover object-top" />
-                    <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,8,6,0) 45%, rgba(10,8,6,0.55) 100%)" }} />
-                    <span className="absolute bottom-3 left-4 rounded-full px-3 py-1 font-mono text-[12.5px] uppercase tracking-[0.16em] text-tech-bg" style={{ background: "var(--gold-light)" }}>
-                      {b.art}
+        <ul className="mt-10 grid gap-5 min-[45rem]:grid-cols-3">
+          {NAECHSTES.map((n, i) => (
+            <li key={n.href}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <TiltCard hervor={1.02} max={4} radius={16}>
+                  <div className={`relative flex h-full flex-col p-7 ${KARTE_HELL}`}>
+                    <span className="font-mono text-[12.5px] tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
+                      {nr(i)}
                     </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 md:p-6">
-                    <h3 className="font-serif text-[1.65rem] leading-tight text-deep">{b.titel}</h3>
-                    <p className="mt-2 text-[1.02rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
-                      {b.text}
+                    <h3 className="mt-3 font-serif text-[1.55rem] leading-tight text-deep">{n.titel}</h3>
+                    <p className="mt-2 flex-1 text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+                      {n.text}
                     </p>
-                    <p className="mt-1.5 text-[0.95rem] leading-snug text-deep">{b.zusatz}</p>
-                    <div className="mt-auto pt-4">
-                      <Knopf zweit={i > 0} hell={i > 0} href={b.href}>
-                        {b.knopf}
-                      </Knopf>
-                    </div>
+                    <p className="mt-4">
+                      <Weiter hell href={n.href}>
+                        {n.link}
+                      </Weiter>
+                    </p>
                   </div>
-                </article>
-              </TiltCard>
-            </Reveal>
+                </TiltCard>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
+        <Reveal className="mt-10 text-center">
+          <p className="mx-auto max-w-2xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+            Du suchst ein Training für dein Team? Wir arbeiten an den Aufgaben, die bei euch tatsächlich anfallen.
+          </p>
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+            <Weiter hell href="/#anfrage-team">
+              Teamtraining anfragen
+            </Weiter>
+            <Weiter hell href="/akademie-hub">
+              Alle Akademie-Angebote
+            </Weiter>
+          </p>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/* Sandton: Die Show Cases direkt davor stehen auf Creme. */
 function Mensch() {
   return (
-    <section className="relative overflow-hidden px-6 py-[6vh]" style={{ background: "var(--warm-light)" }}>
-      <div className="pointer-events-none absolute -left-[10%] top-[15%] h-[55vh] w-[55vw]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.16), transparent 70%)" }} />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-9 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-14">
+    <section className="relative overflow-hidden px-6 py-[7vh]" style={{ background: "var(--tech-bg)" }}>
+      <div aria-hidden className="pointer-events-none absolute -left-[10%] top-[10%] h-[60vh] w-[55vw]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.16), transparent 70%)" }} />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-14">
         {/* Die Breite hängt auch an der Fensterhöhe, damit der Abschnitt ins Laptop-Fenster passt. */}
         <Reveal className="relative mx-auto w-full" style={{ maxWidth: "min(330px, 52vh, 62vw)" }}>
-          <span className="pointer-events-none absolute -inset-6 rounded-3xl" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.2), transparent 70%)" }} />
           <TiltCard hervor={1.03} max={6} radius={16}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl" style={{ border: "1.5px solid rgba(184,150,62,0.45)", boxShadow: "0 30px 70px rgba(120,90,30,0.24), 0 8px 24px rgba(184,150,62,0.16)" }}>
-              <Brackets color="rgba(184,150,62,0.7)" inset={14} size={16} />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl" style={{ border: "1.5px solid rgba(212,174,90,0.5)", boxShadow: "0 30px 70px rgba(0,0,0,0.55), 0 0 40px rgba(184,150,62,0.14)" }}>
+              <Brackets color="rgba(229,193,125,0.8)" inset={14} size={16} />
               <Image src="/akademie/ilja-trainer-2026.jpg" alt="Ilja Krasevskij" fill sizes="(max-width: 768px) 62vw, 330px" className="object-cover object-center" />
             </div>
           </TiltCard>
         </Reveal>
 
         <div>
-          <SektionsKopf links hell zeile="Der Mensch dahinter" titel="Ich bin Ilja." text="Bevor ich für dich baue, denke ich erst mit dir, weil die beste Technik nichts wert ist, wenn die Idee dahinter nicht stimmt." />
-          <ul className="mt-5 space-y-3.5">
-            {DENKWEISE.map((d, i) => (
-              <li key={d.name}>
-                <Reveal delay={i * 0.06} className="flex items-start gap-4">
-                  <span aria-hidden className="mt-[0.7em] h-px w-8 shrink-0" style={{ background: "var(--gold)" }} />
-                  <p className="text-[1rem] leading-snug" style={{ color: TEXT_AUF_HELL }}>
-                    <span className="block font-mono text-[12.5px] uppercase tracking-[0.2em]" style={{ color: GOLD_AUF_HELL }}>
-                      {d.name}
-                    </span>
-                    <span className="mt-1 block">{d.satz}</span>
+          <SektionsKopf
+            links
+            zeile="Der Mensch dahinter"
+            titel={
+              <>
+                Ich bin Ilja. <span className="text-gold-light">Ich möchte wissen, wie weit eine Idee tragen kann.</span>
+              </>
+            }
+            text="Ich entwickle Webseiten und eigene Anwendungen. Vieles davon benutze ich täglich in meinem Geschäft."
+          />
+          <Reveal>
+            <p className="mt-4 max-w-2xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
+              Dieses Wissen bringe ich in unsere Zusammenarbeit mit. Ich frage nach, probiere aus und erkläre dir die Schritte so, dass du sie nachvollziehen kannst.
+            </p>
+            <p className="mt-5">
+              <Weiter href="/ueber-mich">Mehr über mich</Weiter>
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Zum Mitnehmen: Artikel, kostenlose Werkzeuge und die offene Code-Bibliothek. Die Karte der Bibliothek zeigt drei echte Bühnenbilder. */
+function Mitnehmen() {
+  const bilder = SEKTIONEN.filter((s) => s.format === "sektion")
+    .slice(0, 3)
+    .map((s) => s.bilder.papier);
+  return (
+    <section id="mitnehmen" className="relative scroll-mt-4 overflow-hidden px-6 py-[7vh]" style={{ background: "var(--cream)" }}>
+      <div aria-hidden className="pointer-events-none absolute -right-[8%] bottom-[-10%] h-[70vh] w-[60vw]" style={{ background: "radial-gradient(ellipse, rgba(184,150,62,0.16), transparent 70%)" }} />
+      <div className="relative mx-auto max-w-6xl">
+        <SektionsKopf
+          hell
+          zeile="Kostenlos"
+          titel={
+            <>
+              Nimm dir etwas <span style={{ color: GOLD_AUF_HELL }}>zum Ausprobieren mit.</span>
+            </>
+          }
+        />
+        <div className="mt-10 grid gap-5 min-[56.25rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <ul className="grid gap-5">
+            {MITNEHMEN.map((m, i) => (
+              <li key={m.href}>
+                <Reveal delay={i * 0.06} className={`h-full p-7 ${KARTE_HELL}`}>
+                  <h3 className="font-serif text-[1.5rem] leading-tight text-deep">{m.titel}</h3>
+                  <p className="mt-2 text-[1rem] leading-relaxed" style={{ color: TEXT_AUF_HELL }}>
+                    {m.text}
+                  </p>
+                  <p className="mt-4">
+                    <Weiter hell href={m.href}>
+                      {m.link}
+                    </Weiter>
                   </p>
                 </Reveal>
               </li>
             ))}
           </ul>
-          <p className="mt-3">
-            <Weiter hell href="/ueber-mich">
-              Mehr über mich
+
+          <Reveal delay={0.1} className="h-full">
+            <a
+              href={BIBLIOTHEK}
+              className="group relative grid h-full overflow-hidden rounded-2xl border border-[rgba(212,174,90,0.4)] p-7 transition-[border-color,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold maus:hover:-translate-y-1 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] min-[56.25rem]:gap-7 min-[56.25rem]:p-8"
+              style={{ background: "#211b13" }}
+            >
+              <span className="relative z-[1] flex flex-col">
+                <span className="font-mono text-[12.5px] uppercase tracking-[0.2em] text-gold-light">Neu · Offene Code-Bibliothek</span>
+                <span className="mt-3 font-serif text-[1.9rem] leading-[1.08] text-cream">{SEKTIONEN.length} freie Bausteine für deine Webseite.</span>
+                <span className="mt-3 text-[1rem] leading-relaxed" style={{ color: "#d6ccbd" }}>
+                  Kopf-Sektionen, Knöpfe, Bewegung und ganze Abschnitte aus meinen Webseiten. Jeder Baustein läuft live, der Code ist frei unter MIT-Lizenz.
+                </span>
+                <span className="mt-6 inline-flex min-h-[52px] items-center gap-3 self-start bg-gold px-6 py-3 text-[1rem] font-semibold tracking-[0.05em] text-tech-bg transition-colors group-hover:bg-gold-light">
+                  Zur Code-Bibliothek
+                  <ArrowUpRight aria-hidden size={18} strokeWidth={2.2} />
+                </span>
+              </span>
+              <span aria-hidden className="relative mt-8 block h-[200px] min-[56.25rem]:mt-0 min-[56.25rem]:h-auto">
+                {bilder.map((src, i) => (
+                  <span
+                    key={src}
+                    className="absolute block w-[78%] overflow-hidden rounded-lg border border-[rgba(212,174,90,0.45)] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+                    style={{ left: `${i * 11}%`, top: `${8 + i * 24}%`, rotate: `${(i - 1) * 4}deg`, zIndex: 3 - i }}
+                  >
+                    <span className="relative block aspect-[1147/650]">
+                      <Image src={src} alt="" fill sizes="(max-width: 900px) 70vw, 300px" className="object-cover" />
+                    </span>
+                  </span>
+                ))}
+              </span>
+            </a>
+          </Reveal>
+        </div>
+        <Reveal className="mt-10 text-center">
+          <p className="text-[1.06rem]" style={{ color: TEXT_AUF_HELL }}>
+            Neue Kurse und KI-Tipps kannst du auch per Mail bekommen.
+          </p>
+          <p className="mt-2">
+            <Weiter hell href="/akademie-hub#newsletter">
+              KI-Updates erhalten
             </Weiter>
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -286,15 +420,11 @@ export default function StartView() {
     <div className="flex-1">
       <IljaHeroJourney />
       <Kopf />
-      <MooniWelt />
-      <MooniVoiceTeaser />
-      <SecondBrain />
-      <WebkursKarte startseite />
-      <KiSchulung />
-      <Bauen />
-      <NeuImBlog />
-      <ShowCases />
+      <Aktuell />
+      <Referenzen />
+      <Naechstes />
       <Mensch />
+      <Mitnehmen />
       <Kontakt />
     </div>
   );
