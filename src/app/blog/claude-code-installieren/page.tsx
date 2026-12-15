@@ -10,8 +10,8 @@ const slug = "claude-code-installieren";
 const site = "https://sabala-mentoring.com";
 const url = `${site}/blog/${slug}`;
 const datePublished = "2026-11-11";
-const dateModified = "2026-11-24";
-const stand = "24. November 2026";
+const dateModified = "2026-12-15";
+const stand = "15. Dezember 2026";
 
 const cover = {
   src: `/blog/${slug}/cover.jpg`,
@@ -26,9 +26,10 @@ const wegweiser = {
   alt: "Skizze: ein kleiner Holzwegweiser mit leeren Pfeilen auf einem Schreibtisch, dahinter heftet jemand einen kurzen Zettel an eine Pinnwand",
 };
 
-const title = "Claude Code installieren: Anleitung für Mac und Windows";
+// ponytail: Monat im Titel bei jeder Prüfung der Anleitung mitziehen, sonst wirkt sie ab Januar veraltet
+const title = "Claude Code installieren (Dezember 2026): Mac, Windows, Linux";
 const description =
-  "Claude Code in zehn Minuten installieren: die Befehle für Mac und Windows, der Weg ohne Terminal, der erste Start und die häufigsten Fehler.";
+  "Claude Code installieren, Stand Dezember 2026: die Befehle für Mac, Windows und Linux, der Weg ohne Terminal, das Aktivieren und die häufigsten Fehler.";
 
 export const metadata = {
   title: { absolute: title },
@@ -58,7 +59,7 @@ type Schritt = { t: string; d: string; code?: string };
 
 const macSchritte: Schritt[] = [
   { t: "Terminal öffnen", d: "Drück Cmd und Leertaste, tipp Terminal und drück Enter. Es öffnet sich ein Fenster, in das du Befehle schreibst." },
-  { t: "Den Befehl einfügen", d: "Kopier die Zeile, füg sie ins Terminal ein und drück Enter. Der Installer legt Claude Code in deinem Benutzerordner ab.", code: "curl -fsSL https://claude.ai/install.sh | bash" },
+  { t: "Den Befehl einfügen", d: "Kopier die Zeile, füg sie ins Terminal ein und drück Enter. Der Installer legt Claude Code in deinem Benutzerordner ab. Er zeigt dabei keinen Fortschritt an, warte einfach, bis du wieder tippen kannst.", code: "curl -fsSL https://claude.ai/install.sh | bash" },
   { t: "Prüfen, ob es geklappt hat", d: "Öffne ein neues Terminal-Fenster und frag die Version ab. Steht dort eine Nummer, ist alles da.", code: "claude --version" },
   { t: "Im Projektordner starten", d: "Wechsel mit cd in den Ordner, in dem Claude arbeiten soll, und starte Claude Code.", code: "cd ~/Documents/meine-webseite\nclaude" },
   { t: "Anmelden", d: "Beim ersten Start öffnet sich der Browser. Du meldest dich mit deinem Claude-Konto an, danach geht es im Terminal weiter." },
@@ -77,15 +78,16 @@ const fehler: Schritt[] = [
     d: "Der Ordner mit Claude Code fehlt in deinem Pfad. Auf dem Mac trägt diese Zeile ihn ein, danach öffnest du ein neues Terminal. Auf Windows nimmst du den Ordner %USERPROFILE%\\.local\\bin in die Umgebungsvariable Path auf und öffnest PowerShell neu.",
     code: "echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.zshrc",
   },
+  { t: "irm oder bash wird nicht erkannt", d: "Du hast den Befehl für eine andere Shell kopiert. In PowerShell nimmst du den Befehl mit irm, in der Eingabeaufforderung (CMD) den mit install.cmd. Der Befehl mit curl und bash ist für Mac, Linux und WSL." },
   { t: "Eine Fehlermeldung mit < oder XmlDocument", d: "Statt des Installers kam eine Webseite zurück. Meist steckt ein Firmennetz, ein Proxy oder ein Filter dahinter. Probier es in einem anderen Netz oder frag deine IT." },
   { t: "Fehler 403 beim Herunterladen", d: "Das Netz blockiert den Download, oder du bist in einem Land, in dem Anthropic Claude nicht anbietet." },
-  { t: "Windows verlangt Git für Windows oder PowerShell", d: "Installier Git für Windows oder starte die Installation aus PowerShell heraus." },
+  { t: "Windows verlangt Git für Windows oder PowerShell", d: "Claude Code findet weder PowerShell noch Git Bash, meist fehlt PowerShell im Pfad. Installier PowerShell 7 oder Git für Windows und wähle bei Git die Option Add to PATH. Danach öffnest du das Terminal neu." },
   { t: "Im Zweifel: claude doctor", d: "Der Befehl prüft deine Installation und deine Einstellungen und schlägt Lösungen vor. Er ändert dabei nichts.", code: "claude doctor" },
 ];
 
 const voraussetzungen = [
   { icon: KeyRound, t: "Ein bezahltes Claude-Abo", d: "Pro, Max, Ultra, Team oder Enterprise. Der kostenlose Plan enthält Claude Code nicht. Alternativ geht ein API-Konto mit Abrechnung nach Verbrauch." },
-  { icon: Laptop, t: "Einen passenden Rechner", d: "macOS 13 oder neuer, Windows 10 ab Version 1809, Ubuntu ab 20.04 oder Debian ab 10, dazu mindestens 4 GB Arbeitsspeicher." },
+  { icon: Laptop, t: "Einen passenden Rechner", d: "macOS 13 oder neuer, Windows 10 ab Version 1809, Ubuntu ab 20.04, Debian ab 10 oder Alpine ab 3.19, dazu mindestens 4 GB Arbeitsspeicher und ein 64-Bit-Prozessor." },
   { icon: Globe, t: "Internet und ein unterstütztes Land", d: "Claude Code arbeitet online. Deutschland, Österreich und die Schweiz gehören zu den Ländern, in denen Anthropic Claude anbietet." },
   { icon: FolderOpen, t: "Einen Ordner für dein Projekt", d: "Claude arbeitet immer in einem Ordner. Leg dir zum Beispiel einen für deine Webseite an, bevor du startest." },
 ];
@@ -108,7 +110,7 @@ const befehle = [
 const faq = [
   {
     q: "Kann ich Claude Code kostenlos nutzen?",
-    a: "Nein. Der kostenlose Claude-Plan enthält Claude Code nicht. Am günstigsten ist Pro für 18 Euro im Monat, bei Jahreszahlung 15 Euro im Monat, jeweils ohne Mehrwertsteuer. Alternativ nutzt du ein API-Konto in der Claude Console und zahlst nach Verbrauch. Welcher Weg sich für dich rechnet, zeige ich im Artikel zu den Kosten von Claude Code.",
+    a: "Nein. Der kostenlose Claude-Plan enthält Claude Code nicht. Am günstigsten ist Pro für 21,42 Euro im Monat, bei Jahreszahlung 17,85 Euro im Monat, jeweils mit Mehrwertsteuer. Alternativ nutzt du ein API-Konto in der Claude Console und zahlst nach Verbrauch. Welcher Weg sich für dich rechnet, zeige ich im Artikel zu den Kosten von Claude Code.",
   },
   {
     q: "Wo kann ich Claude Code herunterladen?",
@@ -123,16 +125,24 @@ const faq = [
     a: "Nein. Du kopierst einen Befehl, fügst ihn ein und drückst Enter. Wer das Terminal gar nicht mag, nimmt die Claude-Desktop-App: Dort arbeitest du in einem normalen Fenster, und die Installation im Terminal fällt weg. Für die Arbeit danach hilft es, wenn du weißt, was Dateien und Ordner sind. Mehr Technik braucht es für den Anfang nicht.",
   },
   {
+    q: "Kann man Claude Code lokal installieren?",
+    a: "Ja. Claude Code installierst du auf deinem eigenen Rechner, und es arbeitet in deinen lokalen Ordnern. Die KI selbst läuft aber auf den Servern von Anthropic. Du brauchst deshalb eine Internetverbindung und ein Claude-Konto, ganz ohne Internet geht es nicht.",
+  },
+  {
     q: "Läuft Claude Code auf meinem Rechner?",
-    a: "Wenn du macOS 13 oder neuer hast, Windows 10 ab Version 1809 oder Windows 11, ja. Unter Linux laufen Ubuntu ab 20.04 und Debian ab 10. Anthropic nennt mindestens 4 GB Arbeitsspeicher und eine Internetverbindung. Ein besonders schneller Rechner ist nicht nötig, denn die eigentliche Rechenarbeit passiert auf den Servern von Anthropic.",
+    a: "Wenn du macOS 13 oder neuer hast, Windows 10 ab Version 1809 oder Windows 11, ja. Unter Linux laufen Ubuntu ab 20.04, Debian ab 10 und Alpine ab 3.19. Anthropic nennt mindestens 4 GB Arbeitsspeicher, einen 64-Bit-Prozessor und eine Internetverbindung. Ein besonders schneller Rechner ist nicht nötig, denn die eigentliche Rechenarbeit passiert auf den Servern von Anthropic.",
   },
   {
     q: "Brauche ich Node.js?",
-    a: "Nur wenn du über npm installierst, dann Node.js ab Version 22. Der empfohlene Installer, Homebrew, WinGet und die Desktop-App kommen ohne Node.js aus. Wenn du unsicher bist, nimm einfach den Befehl aus dieser Anleitung, dann musst du dich um Node.js nicht kümmern.",
+    a: "Nur wenn du über npm installierst, dann Node.js ab Version 18. Der empfohlene Installer, Homebrew, WinGet und die Desktop-App kommen ohne Node.js aus. Wenn du unsicher bist, nimm einfach den Befehl aus dieser Anleitung, dann musst du dich um Node.js nicht kümmern.",
   },
   {
     q: "Gibt es Claude Code in Deutschland, Österreich und der Schweiz?",
     a: "Ja. Alle drei Länder stehen auf der Liste der Regionen, in denen Anthropic Claude anbietet, und damit auch Claude Code. Du brauchst ein Konto, ein bezahltes Abo und eine Internetverbindung. Die vollständige Liste steht in den Richtlinien zu den unterstützten Regionen bei Anthropic.",
+  },
+  {
+    q: "Wie installiere ich ein Plugin für Claude Code?",
+    a: "Starte Claude Code und tipp /plugin. Auf der Registerkarte Discover siehst du die Plugins aus deinen Marktplätzen, auch aus dem offiziellen Marktplatz von Anthropic. Kennst du den Namen, geht es direkt, zum Beispiel mit /plugin install commit-commands@claude-plugins-official. Ein Plugin kann Hooks und MCP-Server mitbringen, also eigene Befehle auf deinem Rechner ausführen. Installier deshalb nur Plugins aus Quellen, denen du vertraust.",
   },
   {
     q: "Was ist der Unterschied zwischen Terminal und Desktop-App?",
@@ -147,7 +157,7 @@ const faq = [
 const articleSchemaJson = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Claude Code installieren: Schritt für Schritt für Mac und Windows",
+  headline: "Claude Code installieren: Schritt für Schritt für Mac, Windows und Linux",
   description,
   author: autor,
   publisher: { "@type": "Organization", name: "Sabala Mentoring", url: site },
@@ -257,7 +267,7 @@ export default function ClaudeCodeInstallierenPage() {
             <span className="text-[#E9E4DA]">9 Min Lesezeit</span>
           </div>
           <h1 className="mb-6 max-w-[1100px] font-instrument text-[clamp(2.5rem,5vw,5rem)] leading-[1.05] text-white">
-            Claude Code installieren: <span className="italic text-gold-light">Schritt für Schritt, für Mac und Windows.</span>
+            Claude Code installieren: <span className="italic text-gold-light">Schritt für Schritt, für Mac, Windows und Linux.</span>
           </h1>
           <p className="max-w-[760px] font-satoshi text-lg leading-relaxed text-[#E9E4DA] md:text-xl">
             Ein Befehl, eine Anmeldung, ein Ordner. Hier findest du die ganze Anleitung, die Abkürzung ohne Terminal und die Lösung für die Fehler, die fast jeder einmal sieht.
@@ -270,7 +280,7 @@ export default function ClaudeCodeInstallierenPage() {
         <div className="rounded-r-lg border-l-2 border-refined-gold bg-cream p-8 md:p-10">
           <p className="mb-5 font-mono text-[13px] uppercase tracking-widest text-[#7A5C18]">Die kurze Antwort vorab</p>
           <p className="font-satoshi text-lg leading-relaxed text-deep-charcoal">
-            Auf dem Mac fügst du im Terminal <code className={inlineCode}>curl -fsSL https://claude.ai/install.sh | bash</code> ein, auf Windows in PowerShell <code className={inlineCode}>irm https://claude.ai/install.ps1 | iex</code>. Danach öffnest du deinen Projektordner, tippst <code className={inlineCode}>claude</code> und meldest dich im Browser an. Du brauchst ein bezahltes Claude-Abo, der kostenlose Plan enthält Claude Code nicht.
+            Auf dem Mac und unter Linux fügst du im Terminal <code className={inlineCode}>curl -fsSL https://claude.ai/install.sh | bash</code> ein, auf Windows in PowerShell <code className={inlineCode}>irm https://claude.ai/install.ps1 | iex</code>. Danach öffnest du deinen Projektordner, tippst <code className={inlineCode}>claude</code> und meldest dich im Browser an. Du brauchst ein bezahltes Claude-Abo, der kostenlose Plan enthält Claude Code nicht.
           </p>
         </div>
       </section>
@@ -279,9 +289,9 @@ export default function ClaudeCodeInstallierenPage() {
       <section className="mx-auto w-full max-w-[1100px] px-6 pt-20 sm:px-12 md:px-24">
         <ScrollReveal>
           <div className={`${proseBlock} mx-auto max-w-[820px]`}>
-            <h2>Was brauchst du, bevor du anfängst?</h2>
+            <h2>Was brauchst du für Claude Code?</h2>
             <p className={dropCapClass}>
-              Rund 6.600 Mal im Monat sucht jemand in Deutschland, wie man Claude Code installiert, fast dreimal so oft wie vor einem Jahr. Aus meinen Kursen weiß ich, was am Anfang am meisten bremst: das Terminal, das schwarze Fenster, in das man Befehle tippt. Darum zeige ich dir hier beide Wege, den mit einem Befehl im Terminal und den ohne Terminal über die Desktop-App.
+              Zuletzt haben in Deutschland rund 1.600 Menschen im Monat gesucht, wie man Claude Code installiert. Ein Jahr davor waren es 170. Aus meinen Kursen weiß ich, was am Anfang am meisten bremst: das Terminal, das schwarze Fenster, in das man Befehle tippt. Darum zeige ich dir hier beide Wege, den mit einem Befehl im Terminal und den ohne Terminal über die Desktop-App.
             </p>
             <p>Vorher klären wir vier Dinge. Wenn die stehen, ist die eigentliche Installation eine Sache von Minuten.</p>
           </div>
@@ -356,10 +366,19 @@ export default function ClaudeCodeInstallierenPage() {
           </div>
         </ScrollReveal>
         <Schritte items={macSchritte} />
+      </section>
+
+      {/* LINUX */}
+      <section className="mx-auto w-full max-w-[820px] px-6 pt-20 sm:px-12 md:px-24">
         <ScrollReveal>
-          <div className={`${proseBlock} mt-8`}>
+          <div className={proseBlock}>
+            <h2>Wie installierst du Claude Code unter Linux?</h2>
             <p>
-              <strong>Und auf Linux?</strong> Dort gilt derselbe Befehl wie in Schritt 2. Anthropic nennt Ubuntu ab 20.04 und Debian ab 10, alles Weitere läuft wie auf dem Mac.
+              Genauso wie auf dem Mac: Öffne ein Terminal, füg den Befehl aus Schritt 2 ein und melde dich beim ersten Start im Browser an. Anthropic nennt Ubuntu ab 20.04, Debian ab 10 und Alpine ab 3.19. Auf Alpine brauchst du vorher <code>bash</code> und <code>curl</code>.
+            </p>
+            <p>
+              Du holst Programme lieber über die Paketverwaltung? Claude Code gibt es auch für apt, dnf und apk, also für Debian, Ubuntu, Fedora, RHEL und Alpine. Diese Wege aktualisieren sich nicht von selbst. Die Befehle stehen auf der{" "}
+              <a href="https://code.claude.com/docs/de/setup" target="_blank" rel="noopener noreferrer">Installationsseite von Anthropic</a>.
             </p>
           </div>
         </ScrollReveal>
@@ -400,14 +419,14 @@ export default function ClaudeCodeInstallierenPage() {
               Andere Wege: <span className="italic text-gold-light">Homebrew, WinGet und npm.</span>
             </h2>
             <p className="max-w-[760px] font-satoshi text-[17px] leading-relaxed text-[#E9E4DA]">
-              Wer schon mit einem Paketmanager arbeitet, kann Claude Code auch darüber holen. Diese Wege aktualisieren sich nicht von selbst, Updates holst du dir dann selbst.
+              Wer schon mit einem Paketmanager arbeitet, kann Claude Code auch darüber holen. Homebrew und WinGet aktualisieren sich nicht von selbst, Updates holst du dir dann selbst.
             </p>
             <div className="mt-8 overflow-x-auto rounded-2xl border border-refined-gold/40 bg-[#15120d] p-6 font-mono text-[15px] leading-relaxed md:p-8">
-              <p className="text-[#BDB5A6]"># Mac mit Homebrew</p>
+              <p className="text-[#BDB5A6]"># Mac mit Homebrew, Updates mit brew upgrade claude-code</p>
               <p className="mb-5 text-gold-light">brew install --cask claude-code</p>
               <p className="text-[#BDB5A6]"># Windows mit WinGet, Updates mit winget upgrade</p>
               <p className="mb-5 text-gold-light">winget install Anthropic.ClaudeCode</p>
-              <p className="text-[#BDB5A6]"># npm, braucht Node.js 22 oder neuer, nie mit sudo</p>
+              <p className="text-[#BDB5A6]"># npm, braucht Node.js 18 oder neuer, nie mit sudo</p>
               <p className="text-gold-light">npm install -g @anthropic-ai/claude-code</p>
             </div>
           </div>
@@ -420,9 +439,9 @@ export default function ClaudeCodeInstallierenPage() {
       <section className="mx-auto w-full max-w-[820px] px-6 sm:px-12 md:px-24">
         <ScrollReveal>
           <div className={proseBlock}>
-            <h2>Was passiert beim ersten Start?</h2>
+            <h2>Wie aktivierst du Claude Code?</h2>
             <p className={dropCapClass}>
-              Beim ersten Start in einem Ordner fragt Claude Code, ob du diesem Ordner vertraust. Bestätige das nur für Ordner, die du kennst, denn Claude darf darin lesen und, mit deiner Erlaubnis, schreiben und Befehle ausführen.
+              Über dein Claude-Konto. Beim ersten Start öffnet sich der Browser, du meldest dich an, und dein bezahltes Abo schaltet Claude Code frei. Danach fragt Claude Code in jedem neuen Ordner, ob du ihm vertraust. Bestätige das nur für Ordner, die du kennst, denn Claude darf darin lesen und, mit deiner Erlaubnis, schreiben und Befehle ausführen.
             </p>
             <p>
               Danach tippst du <code>/init</code>. Claude sieht sich deinen Ordner an und schreibt eine <strong>CLAUDE.md</strong>: eine kurze Datei mit den wichtigsten Regeln für dein Projekt, zum Beispiel wie es gebaut und getestet wird. Claude liest sie bei jedem Start. Gibt es schon eine, macht <code>/init</code> nur Verbesserungsvorschläge.
@@ -482,7 +501,7 @@ export default function ClaudeCodeInstallierenPage() {
           <div className={proseBlock}>
             <h2>Wie bleibt Claude Code aktuell?</h2>
             <p>
-              Hast du mit dem Befehl von oben installiert, aktualisiert sich Claude Code im Hintergrund von selbst, die neue Version ist beim nächsten Start da. Willst du sofort aktualisieren, tippst du <code>claude update</code>. Bei Homebrew, WinGet und npm holst du Updates selbst.
+              Hast du mit dem Befehl von oben installiert, aktualisiert sich Claude Code im Hintergrund von selbst, die neue Version ist beim nächsten Start da. Willst du sofort aktualisieren, tippst du <code>claude update</code>. Bei Homebrew, WinGet und den Paketverwaltungen unter Linux holst du Updates selbst.
             </p>
           </div>
         </ScrollReveal>

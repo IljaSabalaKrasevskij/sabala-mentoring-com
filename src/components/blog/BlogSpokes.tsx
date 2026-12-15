@@ -5,7 +5,7 @@ import Link from "next/link";
 const BLOG_INDEX: Record<string, { tag: string; title: string }> = {
   "seo-und-geo-fuer-personal-brands-2026": { tag: "SEO & GEO", title: "In Google und ChatGPT gefunden werden" },
   "claude-code-weniger-code-ponytail": { tag: "KI Academy", title: "Claude Code am Limit: weniger Code, mehr Strecke" },
-  "claude-code-installieren": { tag: "KI Academy", title: "Claude Code installieren: Mac und Windows" },
+  "claude-code-installieren": { tag: "KI Academy", title: "Claude Code installieren: Mac, Windows, Linux" },
   "claude-code-kosten": { tag: "Kosten", title: "Was kostet Claude Code? Alle Pläne" },
   "claude-code-skills": { tag: "KI Academy", title: "Claude Code Skills: zehn für den Anfang" },
   "second-brain-obsidian-claude": { tag: "Second Brain", title: "Second Brain mit Obsidian und Claude" },
