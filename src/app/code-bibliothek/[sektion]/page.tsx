@@ -19,8 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!s) return {};
   /* Titel samt „ · Sabala Studios“ höchstens 60 Zeichen. */
   const title = `${s.titel}: freier Baustein`.length <= 43 ? `${s.titel}: freier Baustein` : s.titel;
-  // Zusätze nur, wenn sie ganz in 160 Zeichen passen: Google zeigt diese Zeile, ein Schnitt mitten im Wort sähe kaputt aus.
-  const description = [" Live ansehen, Code kopieren, frei nutzen unter MIT-Lizenz.", " Für React 19 und Tailwind 4."].reduce((d, satz) => (d.length + satz.length <= 160 ? d + satz : d), `${s.kurz}.`);
+  // Google zeigt höchstens 160 Zeichen, darum nur ganze Sätze: der Lizenz-Hinweis lang oder kurz, die Technik nur, wenn noch Platz ist.
+  const lizenz = [" Live ansehen, Code kopieren, frei nutzen unter MIT-Lizenz.", " Frei nutzen unter MIT-Lizenz."].find((z) => s.kurz.length + 1 + z.length <= 160) ?? "";
+  const basis = `${s.kurz}.${lizenz}`;
+  const description = basis.length + 29 <= 160 ? `${basis} Für React 19 und Tailwind 4.` : basis;
   const url = `${SEITE}/${s.name}`;
   return {
     title,
