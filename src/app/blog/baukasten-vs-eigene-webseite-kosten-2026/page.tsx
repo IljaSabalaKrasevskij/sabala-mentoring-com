@@ -9,7 +9,7 @@ const url = `https://sabala-mentoring.com/blog/${slug}`;
 const datePublished = "2026-05-27";
 
 export const metadata = {
-  title: "Baukasten vs. eigene Webseite für Coaches: Die ehrliche 3-Jahres-Rechnung",
+  title: { absolute: "Baukasten vs. eigene Webseite für Coaches: Die ehrliche 3-Jahres-Rechnung" },
   description:
     "Webflow vs. Premium-Webseite. Echte Markt-Preise, 3- und 5-Jahres-Rechnung, Hidden Costs, Break-Even-Punkt. Wann sich Premium für Coaches wirklich lohnt.",
   alternates: { canonical: url },

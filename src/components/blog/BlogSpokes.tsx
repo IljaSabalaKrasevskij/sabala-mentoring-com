@@ -12,6 +12,7 @@ const BLOG_INDEX: Record<string, { tag: string; title: string }> = {
   "claude-code-plugins-mcp-hooks": { tag: "KI Academy", title: "Plugins, MCP und Hooks einfach erklärt" },
   "second-brain-obsidian-claude": { tag: "Second Brain", title: "Second Brain mit Obsidian und Claude" },
   "webseiten-bau-mit-claude-anfaenger": { tag: "KI Academy", title: "Webseiten-Bau mit Claude Code: der Anfänger-Guide" },
+  "webseiten-bausteine-code-bibliothek": { tag: "KI & Webseiten", title: "Code-Bibliothek: freie Webseiten-Bausteine" },
   "webseite-mit-ki-bauen-2026": { tag: "KI & Webseiten", title: "Webseite mit KI bauen: der Premium-Stack" },
   "was-kostet-ki-webseite": { tag: "Pricing", title: "Was eine KI-Webseite wirklich kostet" },
   "premium-webseite-oder-baukasten": { tag: "Premium & Brand", title: "Premium-Webseite oder Baukasten?" },

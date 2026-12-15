@@ -10,7 +10,7 @@ const url = `https://sabala-mentoring.com/blog/${slug}`;
 const datePublished = "2026-05-27";
 
 export const metadata = {
-  title: "EU AI Act ab August 2026: Was Coaches jetzt klären müssen",
+  title: { absolute: "EU AI Act ab August 2026: Was Coaches jetzt klären müssen" },
   description:
     "Der EU AI Act ist ab 2. August 2026 vollständig anwendbar. Was Coaches, Berater und Selbstständige in den nächsten 8 Wochen konkret tun müssen.",
   alternates: { canonical: url },

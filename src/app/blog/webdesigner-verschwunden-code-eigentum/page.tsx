@@ -10,7 +10,7 @@ const url = `https://sabala-mentoring.com/blog/${slug}`;
 const datePublished = "2026-05-27";
 
 export const metadata = {
-  title: "Wenn dein Webdesigner verschwindet: Code-Eigentum als Versicherung",
+  title: { absolute: "Wenn dein Webdesigner verschwindet: Code-Eigentum als Versicherung" },
   description:
     "Webseiten-Lock-in auf drei Ebenen erklärt: Plattform, Hosting, Person. Warum Code-Eigentum die einzige echte Versicherung gegen Webdesigner-Abhängigkeit ist.",
   alternates: { canonical: url },

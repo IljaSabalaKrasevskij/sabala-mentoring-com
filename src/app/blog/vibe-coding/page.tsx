@@ -396,6 +396,9 @@ export default function VibeCodingPage() {
             <p>
               Genau so arbeite ich. Was dabei entsteht, zeigen meine <Link href="/case-studies">Case Studies</Link>: vom Mailprogramm mit allen Postfächern bis zum Cockpit, in dem ich Beiträge für Social Media plane und freigebe.
             </p>
+            <p>
+              Für deine Webseite gibt es dabei eine Abkürzung: In der Code-Bibliothek liegen 30 freie Bausteine, die du per Vibe Coding einbaust. Wie das in vier Schritten geht, steht im Artikel über <Link href="/blog/webseiten-bausteine-code-bibliothek">freie Webseiten-Bausteine</Link>.
+            </p>
           </div>
         </ScrollReveal>
         <FuerDich>Nutz Vibe Coding für deine Webseite, kleine Werkzeuge und neue Ideen. Bei allem, was live geht, planst du eine Prüfung ein.</FuerDich>
