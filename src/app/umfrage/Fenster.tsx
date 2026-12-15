@@ -12,7 +12,8 @@ import { UMFRAGE } from "@/components/umfrage/fragen";
    dem Gerät): nur wenn die Herkunft nicht die eigene Seite ist und die Seite nicht neu geladen wurde. Ansehen zum Testen:
    /akademie-hub?umfrage=zeigen. Laptop: Fenster in der Mitte. Handy: kleine Karte unten ohne Fließtext, die Seite bleibt
    bedienbar (Google wertet Fenster ab, die am Handy den Inhalt verdecken).
-   Fester Platz bleibt der Abschnitt #umfrage auf der Seite. page.tsx zeigt das Fenster nur, solange die Umfrage läuft. */
+   Fester Platz bleibt der Abschnitt #umfrage auf der Seite. page.tsx zeigt das Fenster nur, solange die Umfrage läuft.
+   Ebene 58: am Handy unter dem offenen Menü der Navbar (Ebene 60, Knopf 70), über dem Seiteninhalt. */
 const WARTEN_MS = 6000;
 const ZIEL = "/umfrage?von=fenster";
 let gezeigt = false; // ponytail: gilt nur, solange der Tab lebt; reicht gegen ein zweites Fenster beim Weiterklicken
@@ -44,7 +45,7 @@ export default function UmfrageFenster() {
       tabIndex={-1}
       aria-labelledby="umfrage-fenster-titel"
       onClick={(e) => e.target === e.currentTarget && zu()}
-      className="fixed inset-x-3 bottom-3 top-auto z-[100] m-0 w-auto max-w-none overflow-hidden rounded-[22px] border border-[rgba(184,150,62,0.35)] bg-[#fffdf9] p-0 text-deep shadow-[0_24px_60px_-18px_rgba(46,43,38,0.55)] outline-none backdrop:bg-[rgba(24,19,13,0.6)] md:inset-0 md:m-auto md:h-fit md:w-[min(92vw,880px)]"
+      className="fixed inset-x-3 bottom-3 top-auto z-[58] m-0 w-auto max-w-none overflow-hidden rounded-[22px] border border-[rgba(184,150,62,0.35)] bg-[#fffdf9] p-0 text-deep shadow-[0_24px_60px_-18px_rgba(46,43,38,0.55)] outline-none backdrop:bg-[rgba(24,19,13,0.6)] md:inset-0 md:m-auto md:h-fit md:w-[min(92vw,880px)]"
     >
       <div className="grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div className="relative hidden min-h-[440px] md:block">
