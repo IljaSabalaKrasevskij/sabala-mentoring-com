@@ -260,7 +260,7 @@ export default function BlogWebseitenBauMitClaudePage() {
           </div>
         </ScrollReveal>
       </section>
-      <BlogSpokes slugs={["claude-code-weniger-code-ponytail", "webseite-mit-ki-bauen-2026", "claude-code-installieren"]} />
+      <BlogSpokes slugs={["vibe-coding", "webseite-mit-ki-bauen-2026", "claude-code-installieren"]} />
     </main>
   );
 }
