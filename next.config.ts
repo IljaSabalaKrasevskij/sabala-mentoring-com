@@ -54,6 +54,13 @@ const nextConfig: NextConfig = {
         destination: "https://sabala-mentoring.com/:path",
         permanent: true,
       },
+      // Iljas Side-Projekt Marble Knows: Der Newsletter verlinkt über unsere Domain, weil marbleknows.com neu ist
+      // (registriert 26.12.2026) und Mailanbieter Links auf ganz neue Domains streng behandeln. Vorübergehend (307).
+      {
+        source: "/marble-knows/:pfad*",
+        destination: "https://marbleknows.com/:pfad*",
+        permanent: false,
+      },
       // Next.js liefert die Startseite auch unter /index aus, GSC fuehrte sie als Duplikat.
       {
         source: "/index",
