@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { TiltCard } from "@/components/akademie/shared";
 import { KURS_PREIS } from "@/components/akademie/cohorts";
 import { WEBKURS_PREIS } from "@/components/webkurs/daten";
-import { KASSE_SB, KASSE_WEB, PREIS_SB, PREIS_WEB, euro } from "./angebot";
+import { ANGEBOT_BIS, KASSE_SB, KASSE_WEB, PREIS_SB, PREIS_WEB, euro } from "./angebot";
 
 /* Die bewegten Teile der Gutschein-Seite. Ohne JavaScript steht überall der Endwert, Bewegung kommt nur obendrauf.
    Bei „Bewegung reduzieren“ zählt nichts hoch und nichts schwebt (CSS in special-offer.css). */
@@ -211,7 +211,7 @@ export function Kaufleiste() {
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(212,174,90,0.45)] bg-[rgba(10,8,6,0.88)] backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${zeigen ? "translate-y-0" : "translate-y-full"}`}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        <p className="mr-auto hidden font-mono text-[12.5px] uppercase tracking-[0.2em] text-gold-light md:block">Special Offer 2026 · je 50 % gespart</p>
+        <p className="mr-auto hidden font-mono text-[12.5px] uppercase tracking-[0.2em] text-gold-light md:block">Bis {ANGEBOT_BIS} · je 50 % gespart</p>
         {GUTSCHEINE.map((g) => (
           <a
             key={g.id}

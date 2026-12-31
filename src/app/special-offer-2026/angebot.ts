@@ -7,7 +7,10 @@ export const KASSE_WEB = "https://sabala-mentoring.thrivecart.com/gutschein-2027
 // ponytail: Ilja ließ 197 oder 198 offen. 197 passt zur Preisleiter 97 / 397 und hält die Ersparnis über 50 %.
 export const PREIS_SB = 197;
 export const PREIS_WEB = WEBKURS_PREIS / 2;
-/* Das Angebot gilt nur 2026. Danach blendet die Akademie-Übersicht ihren Hinweis aus. */
-export const ANGEBOT_ENDE = Date.parse("2027-01-01T00:00:00+01:00");
+/* Ilja, 31.12.2026: verlängert bis Sonntag, 3. Januar. Danach steht auf der Angebotsseite „Aktion vorbei“, und die
+   Akademie-Übersicht blendet ihren Hinweis aus. Die Kassen in ThriveCart werden dort von Hand abgeschaltet. */
+export const ANGEBOT_ENDE = Date.parse("2027-01-04T00:00:00+01:00");
+export const ANGEBOT_BIS = "Sonntag, 3. Januar";
+export const angebotLaeuft = (jetzt = Date.now()) => jetzt < ANGEBOT_ENDE;
 /* Festes Leerzeichen: Zahl und € brechen nie getrennt um. */
 export const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
