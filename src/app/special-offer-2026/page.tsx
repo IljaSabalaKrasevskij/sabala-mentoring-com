@@ -11,7 +11,7 @@ import { GOLD_AUF_HELL, Knopf, Reveal, SektionsKopf, TEXT_AUF_DUNKEL, TEXT_AUF_H
 import { Mitgaben } from "@/components/webkurs/Abschnitte";
 import Schichten from "@/components/webkurs/Schichten";
 import { ANTWORT, RAHMEN, WEBKURS_PREIS } from "@/components/webkurs/daten";
-import { KASSE_SB, KASSE_WEB, PREIS_SB, PREIS_WEB, euro } from "./angebot";
+import { ANGEBOT_BIS, KASSE_SB, KASSE_WEB, PREIS_SB, PREIS_WEB, angebotLaeuft, euro } from "./angebot";
 import { GutscheinBox, HeroGutscheine, Kaufleiste, MailVorschau, Zaehler } from "./Bewegung";
 import "./special-offer.css";
 
@@ -19,10 +19,13 @@ import "./special-offer.css";
    Ilja nach der ersten Fassung: „beide Angebote beschrieben, jeweils 50 %, jeweils mit einem Button … richtig High-End,
    Motion Graphics, wirklich alles rausholen“. Darum stehen beide Kurse vollständig untereinander, mit den bewegten
    Abschnitten der Kursseiten (Terminal, Werkzeug-Karten, Skill-Tafel, sechs Schichten, Code-Bibliothek).
-   Hell und dunkel wechseln sich ab. Seit 27.11.2026 im Index und in der Sitemap (Ilja: Links für Google und Bing).
-   ponytail: nicht in llms.txt, kein JSON-LD. Das Angebot gilt nur 2026; danach löschen und per 301 auf /akademie-hub schicken. */
+   Hell und dunkel wechseln sich ab. Seit 27.11.2026 im Index.
+   Ab ANGEBOT_ENDE steht hier nur noch „Aktion vorbei“ mit den Kursen zum normalen Preis (Neubau alle fünf Minuten).
+   ponytail: kein redirect(), der kommt bei zwischengespeicherten Seiten ohne Zieladresse an. Später Ordner löschen und eine
+   feste Weiterleitung auf /akademie-hub in next.config.ts eintragen. */
 
 const SEITE = "/special-offer-2026";
+export const revalidate = 300;
 const EIN = (delay: number) => ({ "--cs-d": `${delay}s` }) as React.CSSProperties;
 const ERSPARNIS_BEIDE = KURS_PREIS - PREIS_SB + WEBKURS_PREIS - PREIS_WEB;
 
@@ -58,11 +61,12 @@ const LAUFBAND = ["Claude Code", "Obsidian", "Gemini Notebook", "Comet mit Perpl
 const SCHRITTE: [string, string][] = [
   ["Heute", "Du kaufst deinen Gutschein über die sichere Kasse. Die Rechnung kommt sofort."],
   ["Direkt danach", "Dein Gutscheincode kommt automatisch per Mail."],
-  ["2027", "Sobald die Termine stehen, wählst du deinen Termin und gibst den Code an der Kasse ein. Dein Platz ist bezahlt."],
+  ["2027", "Du wählst deinen Termin und gibst den Code an der Kasse ein. Dein Platz ist bezahlt."],
 ];
 
 const FRAGEN: [string, string][] = [
-  ["Wann sind die Kurse 2027?", "Die Termine stehen noch nicht fest. Sobald sie da sind, bekommst du sie per Mail und wählst deinen Termin."],
+  ["Wie lange gibt es den Gutschein?", `Bis ${ANGEBOT_BIS} 2027. Danach kosten die Kurse wieder ${euro(KURS_PREIS)} und ${euro(WEBKURS_PREIS)}, netto.`],
+  ["Wann sind die Kurse 2027?", "Der Claude Code Kickstarter startet am 13. Januar, 24. Februar und 24. März. Der Termin für den Webseiten-Kurs steht noch nicht fest, du erfährst ihn per Mail."],
   ["Wie bekomme ich meinen Gutscheincode?", "Automatisch: Direkt nach dem Kauf kommt eine Mail mit deinem Code und der Rechnung."],
   ["Kann ich mir den Termin aussuchen?", "Ja. Der Gutschein gilt für jeden Termin dieses Kurses in 2027."],
   ["Was ist, wenn 2027 kein Kurs stattfindet?", "Dann bekommst du dein Geld vollständig zurück."],
@@ -74,12 +78,16 @@ const FRAGEN: [string, string][] = [
 const title = "Special Offer 2026: Kurs-Gutschein für 2027";
 const description = `Zwei Angebote für 2027, je 50 % gespart: Claude Code Kickstarter für ${euro(PREIS_SB)} statt ${euro(KURS_PREIS)}, der Webseiten-Kurs für ${euro(PREIS_WEB)} statt ${euro(WEBKURS_PREIS)}, netto.`;
 
-export const metadata: Metadata = {
+const METADATEN: Metadata = {
   title,
   description,
   alternates: { canonical: SEITE },
   openGraph: { title, description, url: SEITE, type: "website", locale: "de_DE", siteName: "Sabala Studios", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Sabala Academy · Special Offer 2026" }] },
 };
+
+export function generateMetadata(): Metadata {
+  return angebotLaeuft() ? METADATEN : { title: "Kurs-Gutschein 2027: Aktion beendet", robots: { index: false } };
+}
 
 function Kopf() {
   const fakten = [
@@ -98,7 +106,7 @@ function Kopf() {
       <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-6 pb-12 pt-24 sm:px-[6vw] min-[56.25rem]:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] min-[56.25rem]:gap-10 min-[56.25rem]:pb-[6vh] min-[56.25rem]:pt-[max(8vh,5.4rem)]">
         <div>
           <p className="cs-rise font-mono text-[12.5px] uppercase leading-relaxed tracking-[0.2em] text-gold sm:tracking-[0.24em]" style={EIN(0)}>
-            Special Offer 2026 · Sabala Academy
+            Special Offer · nur noch bis {ANGEBOT_BIS}
           </p>
           <h1 className="cs-rise mt-4 font-serif text-cream" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.45rem)", lineHeight: 1.04, ...EIN(0.05) }}>
             <span className="block">Zwei Kurse für 2027.</span>{" "}
@@ -392,10 +400,10 @@ function FragenSchluss() {
         <div className="so-licht pointer-events-none absolute left-1/2 top-1/2 h-[140%] w-[90%] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(closest-side, rgba(212,174,90,0.2), transparent)" }} />
         <div className="relative">
           <SektionsKopf
-            zeile="Special Offer 2026"
+            zeile={`Special Offer · bis ${ANGEBOT_BIS}`}
             titel={
               <>
-                Nur 2026: <span className="text-gold-light">zwei Kurse zum halben Preis.</span>
+                Nur bis Sonntag: <span className="text-gold-light">zwei Kurse zum halben Preis.</span>
               </>
             }
             text="Such dir einen Kurs aus oder nimm beide. Dein Code kommt direkt nach dem Kauf automatisch per Mail."
@@ -419,7 +427,33 @@ function FragenSchluss() {
   );
 }
 
+/* Nach dem Ende: Wer erst jetzt auf die Mail klickt, erfährt, dass die Aktion vorbei ist, und findet beide Kurse zum normalen Preis. */
+function Vorbei() {
+  return (
+    <main className="flex-1">
+      <section className="flex min-h-[80vh] items-center px-6 pb-[12vh] pt-[max(16vh,8rem)] text-center" style={{ background: "var(--tech-bg)" }}>
+        <div className="mx-auto max-w-4xl">
+          <h1 className="font-serif text-cream" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.45rem)", lineHeight: 1.04 }}>
+            <span className="block">Die Gutscheine sind weg.</span> <span className="block text-gold-light">Die Kurse bleiben.</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-pretty text-[1.06rem] leading-relaxed" style={{ color: TEXT_AUF_DUNKEL }}>
+            Die Aktion lief bis {ANGEBOT_BIS}. Beide Kurse gibt es weiter, jetzt zum normalen Preis.
+          </p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Knopf href="/akademie">Kickstarter · {euro(KURS_PREIS)}</Knopf>
+            <Knopf zweit href="/akademie/webseiten-mit-claude-code">Webseiten-Kurs · {euro(WEBKURS_PREIS)}</Knopf>
+          </div>
+          <p className="mt-4 text-[0.9rem]" style={{ color: TEXT_AUF_DUNKEL }}>
+            Preise netto zzgl. MwSt. · für Unternehmen und Selbständige
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function SpecialOfferPage() {
+  if (!angebotLaeuft()) return <Vorbei />;
   return (
     <main className="flex-1">
       <Kopf />
@@ -431,8 +465,8 @@ export default function SpecialOfferPage() {
       <GutscheinAbschluss id="second-brain" />
       <WebkursKopf />
       <div className="wk">
-        {/* Ohne den letzten Satz der Kursseite („Der Termin steht noch nicht fest, die Warteliste ist offen.“). */}
-        <Schichten satz={ANTWORT.replace(/ Der Termin steht noch nicht fest.*$/, "")} />
+        {/* Ohne den letzten Satz der Kursseite („Die Warteliste ist unverbindlich.“). */}
+        <Schichten satz={ANTWORT.replace(/ Die Warteliste.*$/, "")} />
       </div>
       <Laufband />
       <div className="wk">
