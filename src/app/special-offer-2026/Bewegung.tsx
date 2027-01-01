@@ -21,7 +21,7 @@ export function Zaehler({ bis, art = "zahl", dauer = 1.6 }: { bis: number; art?:
   const still = useReducedMotion();
   const wert = useMotionValue(bis);
   const text = useTransform(wert, (v) => {
-    const n = Math.round(v);
+    const n = v === bis ? bis : Math.round(v); // Endwert ungerundet, sonst stünde bei 198,50 € dauerhaft 199 €
     return art === "prozent" ? `${n} %` : art === "euro" ? euro(n) : String(n);
   });
   useEffect(() => {
@@ -33,11 +33,11 @@ export function Zaehler({ bis, art = "zahl", dauer = 1.6 }: { bis: number; art?:
   return <motion.span ref={ref}>{text}</motion.span>;
 }
 
-type Gutschein = { id: "second-brain" | "webseiten-kurs"; name: string; zusatz: string; preis: number; statt: number; kasse: string };
+type Gutschein = { id: "second-brain" | "webseiten-kurs"; name: string; zusatz: string; preis: number; statt: number; kasse: string; gilt: string };
 
 const GUTSCHEINE: Gutschein[] = [
-  { id: "second-brain", name: "Claude Code Kickstarter", zusatz: "+ Second-Brain-Einrichtung", preis: PREIS_SB, statt: KURS_PREIS, kasse: KASSE_SB },
-  { id: "webseiten-kurs", name: "Webseiten-Kurs", zusatz: "mit Claude Code", preis: PREIS_WEB, statt: WEBKURS_PREIS, kasse: KASSE_WEB },
+  { id: "second-brain", name: "Claude Code Kickstarter", zusatz: "+ Second-Brain-Einrichtung", preis: PREIS_SB, statt: KURS_PREIS, kasse: KASSE_SB, gilt: "gilt für alle kommenden Second-Brain-Kurse (Claude Code Kickstarter)" },
+  { id: "webseiten-kurs", name: "Webseiten-Kurs", zusatz: "mit Claude Code", preis: PREIS_WEB, statt: WEBKURS_PREIS, kasse: KASSE_WEB, gilt: "gilt für jeden Termin 2027" },
 ];
 
 /* Eine Gutschein-Karte wie aus Papier mit Goldprägung: links Kurs und Preis, rechts der Abschnitt mit −50 %,
@@ -122,7 +122,7 @@ export function GutscheinBox({ id }: { id: Gutschein["id"] }) {
           Du sparst <span style={{ color: "#8a6a1f" }}><Zaehler bis={g.statt - g.preis} art="euro" /></span>.
         </p>
         <p className="mt-3 text-[1.05rem] leading-relaxed text-[rgba(46,43,38,0.82)]">
-          {euro(g.preis)} statt {euro(g.statt)}, netto zzgl. MwSt. Für Unternehmen und Selbständige. Dein Code kommt direkt nach dem Kauf automatisch per Mail und gilt für jeden Termin 2027.
+          {euro(g.preis)} statt {euro(g.statt)}, netto zzgl. MwSt. Für Unternehmen und Selbständige. Dein Code kommt direkt nach dem Kauf automatisch per Mail und {g.gilt}.
         </p>
         <a
           href={g.kasse}
@@ -219,7 +219,7 @@ export function Kaufleiste() {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={zeigen ? 0 : -1}
-            className="flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-gold px-3 text-center text-[0.92rem] font-semibold text-tech-bg transition-colors hover:bg-gold-light md:flex-none md:px-5"
+            className="flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-gold px-1 sm:px-3 text-center text-[0.92rem] font-semibold text-tech-bg transition-colors hover:bg-gold-light md:flex-none md:px-5"
           >
             {g.name} · {euro(g.preis)}
           </a>

@@ -10,7 +10,7 @@ import { beratungFakten, secondBrainFakten, sparringsraumFakten, webkursFakten, 
 import { offeneLaeufe, formatShortDate, type Cohort } from "./cohorts";
 import { naechsterSparringTermin } from "@/app/sparringsraum/daten";
 import { UMFRAGE } from "@/components/umfrage/fragen";
-import { ANGEBOT_BIS, ANGEBOT_ENDE, PREIS_SB, PREIS_WEB } from "@/app/special-offer-2026/angebot";
+import { ANGEBOT_BIS, ANGEBOT_ENDE, PREIS_SB, PREIS_WEB, euro } from "@/app/special-offer-2026/angebot";
 import "./akademie-uebersicht.css";
 import "./akademie-raeume.css";
 
@@ -156,7 +156,7 @@ function Termine({ sparringTermin }: { sparringTermin: string }) {
   ].sort((a, b) => a.datum.localeCompare(b.datum));
   return <><section id="termine" className="ak-termine" aria-labelledby="ak-termine-titel"><div className="ak-innen"><div className="ak-sektionskopf"><p className="ak-kicker">Dein Kalender</p><h2 id="ak-termine-titel">Wann geht’s<br /><em>für dich los?</em></h2><p>Alle Live-Termine finden online statt. Die Uhrzeiten gelten für Deutschland.</p></div>
     <div className="ak-terminliste">{termine.map(t => <Link key={`${t.datum}-${t.href}`} href={t.href}><time dateTime={t.datum}>{formatShortDate(t.datum)}</time><span><strong>{t.titel}</strong><span>{t.text}</span></span><ArrowUpRight aria-hidden /></Link>)}<Link href="/akademie/webseiten-mit-claude-code"><span className="ak-termin-datum">Termin folgt</span><span><strong>Webseiten-Kurs</strong><span>6 Wochen · Warteliste geöffnet</span></span><ArrowUpRight aria-hidden /></Link>{!sparringDatum && <Link href="/sparringsraum"><span className="ak-termin-datum">Termine folgen</span><span><strong>KI-Sparringsraum</strong><span>Zweimal monatlich · weitere Termine auf der Angebotsseite</span></span><ArrowUpRight aria-hidden /></Link>}</div>
-    {aktion && <aside className="ak-aktion"><div><p className="ak-kicker">Gutscheinaktion bis {ANGEBOT_BIS}</p><h3>Jetzt für 2027 planen.</h3><p>Claude Code Kickstarter: {PREIS_SB} €. Webseiten-Kurs: {PREIS_WEB} €. Jeweils netto zzgl. MwSt. Bedingungen und verfügbare Gutscheine findest du im Angebot.</p></div><Knopf href="/special-offer-2026">Gutscheine ansehen</Knopf></aside>}
+    {aktion && <aside className="ak-aktion"><div><p className="ak-kicker">Gutscheinaktion bis {ANGEBOT_BIS}</p><h3>Jetzt für 2027 planen.</h3><p>Claude Code Kickstarter: {euro(PREIS_SB)}, einlösbar bei allen kommenden Second-Brain-Kursen. Webseiten-Kurs: {euro(PREIS_WEB)}. Jeweils netto zzgl. MwSt. Bedingungen und verfügbare Gutscheine findest du im Angebot.</p></div><Knopf href="/special-offer-2026">Gutscheine ansehen</Knopf></aside>}
     </div></section>
     {/* Umfrage an der Stelle des abgesagten Workshops (Ilja, 15.12.2026). Verschwindet mit dem Ende der Umfrage. */}
     {umfrage && <section id="umfrage" className="ak-saison-abschnitt" aria-labelledby="ak-umfrage-titel"><div className="ak-innen ak-saison">
