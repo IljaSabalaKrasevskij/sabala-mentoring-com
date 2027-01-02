@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/claude-code/skill-paket", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-11-17" },
     { path: "/mitentwickelt", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-09-12" },
     { path: "/ueber-mich", priority: 0.9, changeFrequency: "monthly", geaendert: "2026-11-12" },
-    { path: "/case-studies", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
+    { path: "/case-studies", priority: 0.8, changeFrequency: "monthly", geaendert: "2027-01-02" },
     { path: "/akademie-hub", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-15" },
     { path: "/sparringsraum", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
     { path: "/akademie/webseiten-mit-claude-code", priority: 0.8, changeFrequency: "monthly", geaendert: "2026-12-14" },
