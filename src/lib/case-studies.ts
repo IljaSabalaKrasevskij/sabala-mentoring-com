@@ -252,6 +252,30 @@ export const CASE_STUDIES: CaseStudy[] = [
     image: "/case-studies/cyber-sales.jpg",
   },
   {
+    id: "marble-knows",
+    category: "webseiten",
+    title: {
+      de: "Marble Knows: Jeden Tag eine große Frage",
+      en: "Marble Knows: One Big Question a Day",
+    },
+    industry: { de: "Lernkanal für Familien · eigene Marke", en: "Learning Channel for Families · own brand" },
+    challenge: {
+      de: "Kinder stellen die größten Fragen: Wie alt ist die Erde? Warum riecht Regen so gut? Die Antwort soll in eine Minute passen, ein Kind soll sie verstehen, und stimmen muss sie auch. Dazu jeden Tag ein neuer Film, neben dem Tagesgeschäft und ganz ohne Kamera.",
+      en: "Kids ask the biggest questions: How old is the Earth? Why does rain smell so good? The answer has to fit into one minute, a child has to understand it, and it has to be right. Plus a new film every day, next to the day job, no camera.",
+    },
+    claudeUsage: {
+      de: "Claude Code baut jeden Film als Animation aus Code und folgt eigenen Anleitungen, den Skills. Jede Aussage braucht mindestens zwei Quellen. Auch die Webseite ist eigener Code: Antworten zum Lesen, Lernspiele, Lieder zum Nachspielen, Arbeitsblätter. Jeden Abend zeigt sie von selbst den neuen\u00a0Film.",
+      en: "Claude Code builds every film as animation from code and follows custom instructions called skills. Every claim needs at least two sources. The website is custom code too: answers to read, learning games, songs to play along and worksheets. Every evening it switches to the new film on its own.",
+    },
+    result: {
+      de: "Live auf marbleknows.com seit Dezember 2026, auf Englisch, ohne Werbung und ohne Tracking. Jeden Tag erscheint ein neuer Film, auch auf YouTube und Instagram. Über 70 Fragen haben schon ihre eigene Seite mit Quellen. Filme, Spiele und Arbeitsblätter sind kostenlos, auch für den Unterricht.",
+      en: "Live on marbleknows.com since December 2026, in English, with no ads and no tracking. A new film comes out every day, on YouTube and Instagram too. More than 70 questions already have their own page with sources. Films, games and worksheets are free, also for the classroom.",
+    },
+    tags: ["Claude Code", "Three.js", "YouTube", "Vercel"],
+    url: "https://marbleknows.com",
+    image: "/case-studies/marble-knows.jpg",
+  },
+  {
     id: "vega-lead-gen-os",
     category: "lead-gen",
     title: {
